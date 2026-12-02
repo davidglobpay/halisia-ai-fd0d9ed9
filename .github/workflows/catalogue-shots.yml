@@ -24,6 +24,15 @@ jobs:
           CI: "1"
           E2E_SERVER: prod
           PLAYWRIGHT_WORKERS: "1"
+      - name: Print screenshots as base64 (artifact storage is not reachable from the editing session)
+        if: always()
+        run: |
+          sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true
+          for f in test-results/catalogue/*.png; do
+            n=$(basename "$f" .png)
+            case "$n" in *-full) convert "$f" -resize 1400x -quality 78 /tmp/o.jpg ;; *) convert "$f" -resize 1800x -quality 82 /tmp/o.jpg ;; esac
+            echo "@@IMG $n"; base64 -w 0 /tmp/o.jpg; echo; echo "@@END $n"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
