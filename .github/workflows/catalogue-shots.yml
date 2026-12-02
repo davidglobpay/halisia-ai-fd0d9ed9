@@ -1,0 +1,32 @@
+name: Catalogue screenshots
+# Temporary: real screens of the app for the marketing catalogue.
+on:
+  push:
+    branches: [claude/catalogue-shots]
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+      - run: bunx vite build --mode production
+        env:
+          NITRO_PRESET: node-server
+          E2E_READABLE_SERVER_FN_IDS: "1"
+      - run: bunx playwright test tests/e2e/zz-catalogue-shots.spec.ts --project=chromium --retries=0
+        continue-on-error: true
+        env:
+          CI: "1"
+          E2E_SERVER: prod
+          PLAYWRIGHT_WORKERS: "1"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalogue-shots
+          path: test-results/catalogue
+          retention-days: 7
