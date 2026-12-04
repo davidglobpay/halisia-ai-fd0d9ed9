@@ -19,6 +19,7 @@ import { GlobeBackdrop } from "../components/halisia/globe-backdrop";
 import { BUILD_ID, BUILD_NOTE } from "../lib/build-info";
 import { NavGuide } from "../components/halisia/nav-guide";
 import { FileReadyPanel } from "../components/halisia/file-ready-panel";
+import { MarketingLayer } from "@/components/halisia/marketing-consent";
 import { Navbar } from "../components/halisia/navbar";
 import { ServicePricing } from "../components/halisia/service-pricing";
 import { supabase } from "../integrations/supabase/client";
@@ -221,6 +222,7 @@ function RootComponent() {
       <ServicePricing />
       <NavGuide />
       <FileReadyPanel />
+      <MarketingLayer />
     </QueryClientProvider>
   );
 }

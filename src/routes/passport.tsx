@@ -42,6 +42,7 @@ import {
   validateCoordinate,
   type LocationStatus,
 } from "@/lib/location-validation";
+import { track } from "@/lib/marketing";
 
 const STATUSES = [
   "verified_geometry",
@@ -256,6 +257,10 @@ function PassportPage() {
   const [pdfError, setPdfError] = useState("");
   const [openedAt, setOpenedAt] = useState("");
   useEffect(() => setOpenedAt(new Date().toISOString()), [lat, lng]);
+  const passportLoaded = intelQ.isSuccess;
+  useEffect(() => {
+    if (passportLoaded) track({ name: "view_profile", kind: "passport" });
+  }, [passportLoaded, lat, lng]);
   const county = ok ? countyForPoint(lat, lng) : null;
   const facts = county ? getCountyFacts(county.code) : null;
   const newsQ = useQuery({

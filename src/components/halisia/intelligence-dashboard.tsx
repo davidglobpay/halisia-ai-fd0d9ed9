@@ -50,6 +50,7 @@ import { ExecutiveSummary } from "@/components/halisia/executive-summary";
 import { LandIntelligenceScore } from "@/components/halisia/land-intelligence-score";
 import { getWave4Intel, type Wave4Intel } from "@/lib/wave4-intel.functions";
 import { ReadAloud } from "@/components/halisia/read-aloud";
+import { track } from "@/lib/marketing";
 
 // The weather and timeline charts pull in echarts (about 1 MB). They only
 // render once their tab is opened, so load them on demand instead of
@@ -256,6 +257,10 @@ export function IntelligenceDashboard({
     staleTime: 15 * 60 * 1000,
   });
   const devMode = useDevMode();
+  const profileLoaded = intelQ.isSuccess;
+  useEffect(() => {
+    if (profileLoaded) track({ name: "view_profile", kind: "location" });
+  }, [profileLoaded, lat, lng]);
 
   const counts = intelQ.data
     ? {

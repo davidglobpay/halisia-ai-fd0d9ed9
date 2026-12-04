@@ -10,6 +10,7 @@ import {
   type AccessLevel,
   type ChecklistChoice,
 } from "@/lib/scout-pricing";
+import { track } from "@/lib/marketing";
 
 type Search = {
   job?: string;
@@ -205,6 +206,7 @@ function ScoutPage() {
     } catch {
       /* optional draft */
     }
+    track({ name: "lead", method: "scout" });
     toast.success("Request created with a server-calculated quote");
     void load();
   };

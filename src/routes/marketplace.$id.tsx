@@ -33,6 +33,7 @@ import { ListingEditor, type ListingAiWithMeta } from "@/components/halisia/list
 import { ListingServices } from "@/components/halisia/listing-services";
 import { PassportLinks } from "@/components/halisia/land-passport/passport-links";
 import { SampleListingNotice } from "@/components/halisia/sample-listing-badge";
+import { track } from "@/lib/marketing";
 
 export const Route = createFileRoute("/marketplace/$id")({
   validateSearch: (s: Record<string, unknown>): { preview?: "1" } =>
@@ -656,7 +657,10 @@ function ContactSeller({ propertyId, sellerId }: { propertyId: string; sellerId:
         contact_email: user?.email ?? undefined,
         contact_phone: phone || undefined,
       }),
-    onSuccess: () => setSent(true),
+    onSuccess: () => {
+      track({ name: "lead", method: "enquiry" });
+      setSent(true);
+    },
   });
 
   if (!user) {

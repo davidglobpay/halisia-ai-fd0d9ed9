@@ -32,6 +32,7 @@ export const Route = createFileRoute("/auth")({
 type Mode = "signin" | "signup" | "forgot";
 
 import { POST_AUTH_KEY } from "@/lib/post-auth";
+import { track } from "@/lib/marketing";
 
 const emailSchema = z.string().trim().email("Enter a valid email").max(255);
 const passwordSchema = z.string().min(8, "At least 8 characters").max(72);
@@ -81,6 +82,7 @@ function AuthPage() {
           options: { emailRedirectTo: `${window.location.origin}${safeNext}` },
         });
         if (error) throw error;
+        track({ name: "sign_up" });
         setMsg({ tone: "ok", text: "Check your email to confirm your account." });
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(emailR.data, {
