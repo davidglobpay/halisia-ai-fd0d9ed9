@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { hasAnyTag, openConsentSettings } from "@/lib/marketing";
 
 /**
  * Plain description of how the app handles personal data today. Every
@@ -62,7 +63,19 @@ const SECTIONS: Array<{ id: string; title: string; points: string[] }> = [
     points: [
       "Lovable (hosting, AI gateway) and Supabase (database, sign-in, file storage) through Lovable Cloud.",
       "Google (Maps, Gemini AI models, text-to-speech for news audio).",
+      "Meta, Google and LinkedIn advertising tags, only if you accept advertising cookies (see below).",
       "Map and open-data providers receive only coordinates or place names, never your identity.",
+    ],
+  },
+  {
+    id: "advertising",
+    title: "Advertising cookies and WhatsApp",
+    points: [
+      "HALISIA can show a notice asking to use advertising cookies from Meta (Facebook and Instagram), Google and LinkedIn. Nothing from them loads unless you press Accept, and your choice is kept in this browser.",
+      "If you accept, those companies receive the address of the pages you open — for Meta this can include a place you searched — and short signals: that you created an account, opened a location profile or Land Passport, sent an enquiry, requested a Scout or tapped WhatsApp. HALISIA does not send them your email, phone number, deed details or the coordinates it looks up.",
+      "If you arrived from an ad, the campaign name in the link is kept in this browser after you accept, so a WhatsApp chat can say which campaign it came from.",
+      "You can change your choice with the Cookie settings button below. Choosing No thanks after accepting reloads the page without the cookies.",
+      "The WhatsApp button opens a chat with HALISIA in WhatsApp, run by Meta. Replies there may come from an automated assistant, which WhatsApp labels as AI, before a person takes over.",
     ],
   },
   {
@@ -101,6 +114,16 @@ function PrivacyPage() {
             </ul>
           </section>
         ))}
+        {hasAnyTag() && (
+          <button
+            type="button"
+            onClick={openConsentSettings}
+            data-testid="cookie-settings"
+            className="mt-10 min-h-10 rounded-full border border-border px-4 text-sm font-medium"
+          >
+            Cookie settings
+          </button>
+        )}
         <p className="mt-12 text-xs text-muted-foreground">
           Questions:{" "}
           <a href="mailto:hello@halisia.ai" className="underline">

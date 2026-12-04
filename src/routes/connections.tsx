@@ -40,6 +40,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { listMyRoles, PROFESSIONAL_ROLES, ROLE_LABELS } from "@/lib/roles";
 import { KenyaMotif, SegmentedTabs } from "@/components/halisia/ds";
 import { toast } from "sonner";
+import { track } from "@/lib/marketing";
 
 export const Route = createFileRoute("/connections")({
   head: () => ({
@@ -600,6 +601,7 @@ function ProDetail({ pro, onClose }: { pro: ProProfile; onClose: () => void }) {
       });
     },
     onSuccess: () => {
+      track({ name: "lead", method: "enquiry" });
       setBrief("");
       setSlot("");
       toast.success("Contact request sent", {
