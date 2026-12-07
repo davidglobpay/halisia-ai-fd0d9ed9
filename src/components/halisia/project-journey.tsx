@@ -24,6 +24,8 @@ import {
 } from "@/lib/project-tasks";
 import { listProjectApprovals } from "@/lib/project-approvals";
 import { loadDelivery } from "@/lib/project-delivery";
+import { loadSite } from "@/lib/project-site";
+import { HANDOVER_PACK, handoverTaskKey, snags } from "@/lib/build-manage";
 import { stepsFromApprovals } from "@/lib/approvals";
 
 const STATUS_TONE: Record<TaskStatus, string> = {
@@ -56,6 +58,10 @@ export function ProjectJourney({
     queryKey: ["project-delivery", projectId],
     queryFn: () => loadDelivery(projectId),
   });
+  const siteQ = useQuery({
+    queryKey: ["project-site", projectId],
+    queryFn: () => loadSite(projectId),
+  });
   const [error, setError] = useState<string | null>(null);
   const [openPhase, setOpenPhase] = useState<string | null>(null);
   const [newTask, setNewTask] = useState("");
@@ -64,6 +70,7 @@ export function ProjectJourney({
   const available = tasksQ.data?.available ?? false;
   const approvalRows = approvalsQ.data?.rows;
   const delivery = deliveryQ.data;
+  const site = siteQ.data;
   const allSignals = useMemo<ProjectSignals>(
     () => ({
       ...signals,
@@ -72,8 +79,21 @@ export function ProjectJourney({
       contractsSigned:
         delivery?.contracts.filter((c) => ["signed", "active", "completed"].includes(c.status))
           .length ?? 0,
+      stagesPaid:
+        delivery &&
+        delivery.milestones.length > 0 &&
+        delivery.milestones.every((m) => m.status === "paid")
+          ? 1
+          : 0,
+      snagsCleared: site && snags(site.logs).cleared ? 1 : 0,
+      handoverPack: HANDOVER_PACK.every((d) =>
+        rows.some((r) => r.step_key === handoverTaskKey(d.key) && r.status === "done"),
+      )
+        ? 1
+        : 0,
+      maintenancePlan: site?.maintenance.length ?? 0,
     }),
-    [signals, delivery],
+    [signals, delivery, site, rows],
   );
   const states = useMemo(
     () =>

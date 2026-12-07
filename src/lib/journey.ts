@@ -33,6 +33,14 @@ export type ProjectSignals = {
   contracts?: number;
   /** Contracts signed, under way or completed. */
   contractsSigned?: number;
+  /** 1 when every contract stage is paid. */
+  stagesPaid?: number;
+  /** 1 when snags were logged and all are fixed. */
+  snagsCleared?: number;
+  /** 1 when every handover pack item is ticked. */
+  handoverPack?: number;
+  /** Items in the maintenance plan. */
+  maintenancePlan?: number;
 };
 
 export type Detector = keyof ProjectSignals;
@@ -360,6 +368,7 @@ export const JOURNEY: JourneyPhase[] = [
         title: "Pay certified stages",
         why: "Pay only for work the supervisor has certified.",
         who: "Quantity surveyor and lender",
+        detect: "stagesPaid",
       },
     ],
   },
@@ -401,6 +410,7 @@ export const JOURNEY: JourneyPhase[] = [
         title: "Snagging inspection",
         why: "List every defect for the contractor to fix before handover.",
         who: "You, architect and contractor",
+        detect: "snagsCleared",
       },
       {
         key: "handover_occupation",
@@ -413,6 +423,7 @@ export const JOURNEY: JourneyPhase[] = [
         title: "Collect the handover pack",
         why: "As-built drawings, warranties, manuals, keys and certificates.",
         who: "Contractor",
+        detect: "handoverPack",
       },
     ],
   },
@@ -448,6 +459,7 @@ export const JOURNEY: JourneyPhase[] = [
         title: "Maintenance plan",
         why: "Routine servicing so small faults do not become big repairs.",
         who: "Property manager",
+        detect: "maintenancePlan",
       },
     ],
   },
