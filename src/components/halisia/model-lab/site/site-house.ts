@@ -35,6 +35,7 @@ import {
   masonryFootprint,
 } from "./house-spec";
 import type { SiteStructure } from "./site-params";
+import type { Entry } from "./entry-stair";
 
 /* ------------------------------------------------------------------ types */
 
@@ -101,6 +102,8 @@ export type SiteHouse = {
   style: DesignStyle;
   /** Walls, openings and roof as built, for the architectural drawings (masonry only). */
   drawing?: HouseDrawing;
+  /** Outer edge of the front door step and the way out (masonry only). */
+  entry?: Entry;
 };
 
 export function bedroomsOf(typology: string): number {
@@ -1978,6 +1981,7 @@ function buildMasonry(typology: string, floorAreaM2: number | null, style: Desig
     lights: makeLights(group, lightPoints),
     lampMaterial: mats.lamp,
     style,
+    entry: { x: doorX, z: W / 2 + 0.6, dx: 0, dz: 1 },
     drawing: {
       walls: ctx.drawn ?? [],
       wallHeightM: H,

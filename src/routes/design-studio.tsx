@@ -476,7 +476,7 @@ function DesignStudioPage() {
             api={api}
             name={generated ? `generated-${generatedUse}` : concept.id}
           />
-          <XrStatus />
+          <XrStatus model={generated ? null : { glbUrl: concept.modelUrl, name: concept.name }} />
           <section className="border-t border-foreground/10 pt-4 text-xs leading-relaxed text-muted-foreground">
             <h2 className="font-semibold uppercase tracking-[0.18em] text-foreground">
               Evidence boundary

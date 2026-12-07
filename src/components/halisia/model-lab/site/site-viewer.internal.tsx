@@ -54,6 +54,16 @@ import {
 } from "./site-terrain";
 import { eatInstant, solarPosition, sunDirection } from "./solar";
 import { tourPose, type TourSite } from "./film-tour";
+import {
+  LANDING_TOP_M,
+  buildEntryStair,
+  feetOnEntry,
+  planStair,
+  walkStart,
+  type Entry,
+  type StairPlan,
+} from "./entry-stair";
+import { scaleLabel, startXr, xrSupport, type XrStage, type XrStatus } from "@/lib/xr-stage";
 
 const EYE_M = 1.6;
 const BODY_M = 1.75;
@@ -84,6 +94,8 @@ type Engine = {
   /** Ground fall under the footprint, metres (null when no terrain was read). */
   dropM: number | null;
   floorY: number;
+  /** Front door step and, on sloping ground, the stair down from it. */
+  stair: { entry: Entry; plan: StairPlan | null } | null;
   colliders: THREE.Box3[];
   ground: THREE.Group | null;
   /** Neighbouring buildings from OpenStreetMap, on the terrain. */
@@ -219,6 +231,12 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
   const [sun, setSun] = useState<{ az: number; el: number } | null>(null);
   const [webglError, setWebglError] = useState<string | null>(null);
   const [vrSupported, setVrSupported] = useState<boolean | null>(null);
+  const [arSupported, setArSupported] = useState(false);
+  const arStage = useRef<XrStage | null>(null);
+  const arStarting = useRef(false);
+  const arOverlay = useRef<HTMLDivElement>(null);
+  const [arState, setArState] = useState<XrStatus | null>(null);
+  const [arError, setArError] = useState<string | null>(null);
   const [inVr, setInVr] = useState(false);
   const [vrError, setVrError] = useState<string | null>(null);
   const [platform, setPlatform] = useState<LabPlatform>("desktop");
@@ -295,6 +313,27 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
       e.plan = plan;
       e.dropM = terrainKnown ? hi - lo : null;
       e.floorY = floorY;
+      // Front steps where the floor stands above the ground at the door.
+      e.stair = null;
+      if (built.entry) {
+        const en = built.entry;
+        const groundOut = (out: number) =>
+          t ? heightAt(t, en.x + en.dx * out, en.z + en.dz * out) : 0;
+        let sp = planStair(floorY + LANDING_TOP_M - groundOut(1.2));
+        if (sp) sp = planStair(floorY + LANDING_TOP_M - groundOut(sp.runM));
+        if (sp) {
+          const foot = groundOut(sp.runM);
+          e.root.add(
+            buildEntryStair(
+              en,
+              sp,
+              foot - floorY,
+              new THREE.MeshStandardMaterial({ color: 0xa6a298, roughness: 0.95 }),
+            ),
+          );
+        }
+        e.stair = { entry: en, plan: sp };
+      }
       e.colliders = built.colliders.map((b) =>
         b.clone().translate(new THREE.Vector3(0, floorY, 0)),
       );
@@ -410,6 +449,7 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
       plan: null,
       dropM: null,
       floorY: 0,
+      stair: null,
       colliders: [],
       ground: null,
       neighbours: null,
@@ -516,7 +556,7 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
       const ctrl = renderer.xr.getController(i);
       ctrl.addEventListener("select", () => {
         const e = eng.current;
-        if (!e) return;
+        if (!e || arStage.current) return;
         tmpM.identity().extractRotation(ctrl.matrixWorld);
         raycaster.ray.origin.setFromMatrixPosition(ctrl.matrixWorld);
         raycaster.ray.direction.set(0, 0, -1).applyMatrix4(tmpM);
@@ -528,10 +568,14 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     const onSessionStart = () => {
       const e = eng.current;
       if (!e) return;
-      e.baseRef = renderer.xr.getReferenceSpace();
-      const z = (e.built?.widthM ?? 10) / 2 + 6;
-      teleportTo(new THREE.Vector3(0, e.terrain ? heightAt(e.terrain, 0, z) : 0, z));
       setInVr(true);
+      if (arStarting.current) return; // AR places the model itself
+      e.baseRef = renderer.xr.getReferenceSpace();
+      // Stand at the foot of the front steps (or in front of the house).
+      const w = e.stair ? walkStart(e.stair.entry, e.stair.plan) : null;
+      const x = w?.x ?? 0;
+      const z = w?.z ?? (e.built?.widthM ?? 10) / 2 + 6;
+      teleportTo(new THREE.Vector3(x, e.terrain ? heightAt(e.terrain, x, z) : 0, z));
     };
     const onSessionEnd = () => {
       if (eng.current) eng.current.baseRef = null;
@@ -546,6 +590,7 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
         .then(setVrSupported)
         .catch(() => setVrSupported(false));
     else setVrSupported(false);
+    void xrSupport().then((s) => setArSupported(s.ar));
 
     /* ---- loop */
     const clock = new THREE.Clock();
@@ -620,6 +665,10 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
           const dz = (fwd.z * f + right.z * s) * WALK_SPEED * dt;
           const p = e.camera.position;
           const feetAt = (x: number, z: number) => {
+            const onSteps = e.stair
+              ? feetOnEntry(e.stair.entry, e.stair.plan, e.floorY, x, z)
+              : null;
+            if (onSteps !== null) return onSteps;
             const g = e.terrain ? heightAt(e.terrain, x, z) : 0;
             return insideHouse(e, x, z) ? Math.max(g, e.floorY + 0.12) : g;
           };
@@ -645,6 +694,7 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
           if (e.scene.environmentIntensity > 0.1) e.scene.environmentIntensity = e.envDay;
         }
       }
+      arStage.current?.update();
       const fin = e.hq && !renderer.xr.isPresenting ? e.finisher : null;
       if (fin) fin.render(e.camera);
       else renderer.render(e.scene, e.camera);
@@ -908,6 +958,11 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
       if (jump) {
         e.camera.position.set(jump.x, e.floorY + 0.12 + EYE_M, jump.z);
         e.yaw = jump.yaw;
+      } else if (e.stair) {
+        // Start at the foot of the front steps, facing the door.
+        const w = walkStart(e.stair.entry, e.stair.plan);
+        e.camera.position.set(w.x, (e.terrain ? heightAt(e.terrain, w.x, w.z) : 0) + EYE_M, w.z);
+        e.yaw = w.yaw;
       } else {
         const z = (e.built?.widthM ?? 10) / 2 + 6;
         e.camera.position.set(0, (e.terrain ? heightAt(e.terrain, 0, z) : 0) + EYE_M, z);
@@ -928,11 +983,48 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     if (!e || !xr) return;
     try {
       const session = await xr.requestSession("immersive-vr", {
-        optionalFeatures: ["local-floor"],
+        optionalFeatures: ["local-floor", "hand-tracking"],
       });
       await e.renderer.xr.setSession(session);
     } catch (err) {
       setVrError(`VR could not start: ${(err as Error)?.message ?? "session rejected"}`);
+    }
+  }, []);
+
+  /** Your own house in AR: a model on a table, or full size on open ground. */
+  const enterAr = useCallback(async (mode: "ar-table" | "ar-full") => {
+    const e = eng.current;
+    if (!e || arStage.current) return;
+    setArError(null);
+    const controllers = new Set<THREE.Object3D>([0, 1].map((i) => e.renderer.xr.getController(i)));
+    const size = e.built ? Math.max(e.built.lengthM, e.built.widthM) : 12;
+    arStarting.current = true;
+    try {
+      arStage.current = await startXr(mode, {
+        renderer: e.renderer,
+        scene: e.scene,
+        camera: e.camera,
+        content: e.scene.children.filter((o) => !controllers.has(o)),
+        hideInAr: [e.sky],
+        hideInFullAr: [e.ground, e.neighbours, e.infra, e.person].filter(
+          (x): x is NonNullable<typeof x> => !!x,
+        ),
+        vrStart: new THREE.Vector3(0, e.floorY, 0),
+        arCentre: new THREE.Vector3(0, e.floorY, 0),
+        arRadiusM: Math.max(25, size * 1.8),
+        overlay: arOverlay.current,
+        onChange: (st) => {
+          if (st.ended) {
+            arStage.current = null;
+            setArState(null);
+          } else setArState(st);
+        },
+      });
+    } catch (err) {
+      arStage.current = null;
+      setArError(`AR could not start: ${(err as Error)?.message ?? "the device said no"}`);
+    } finally {
+      arStarting.current = false;
     }
   }, []);
 
@@ -1340,6 +1432,67 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
             Enter VR
           </KitButton>
         )}
+        {arSupported && (
+          <>
+            <KitButton
+              size="sm"
+              data-testid="site-ar-table"
+              onClick={() => void enterAr("ar-table")}
+              disabled={inVr}
+            >
+              AR on a table
+            </KitButton>
+            <KitButton
+              size="sm"
+              variant="secondary"
+              data-testid="site-ar-full"
+              onClick={() => void enterAr("ar-full")}
+              disabled={inVr}
+            >
+              AR full size
+            </KitButton>
+          </>
+        )}
+        {arError && (
+          <p role="alert" className="w-full text-xs text-destructive">
+            {arError}
+          </p>
+        )}
+        {/* Over the camera image during phone AR (dom-overlay). */}
+        <div ref={arOverlay} className={arState ? "" : "hidden"}>
+          {arState && (
+            <div className="fixed inset-x-3 bottom-6 z-50 rounded-2xl bg-black/70 p-3 text-sm text-white">
+              <p data-testid="site-ar-hint">{arState.hint}</p>
+              <p className="mt-1 text-xs opacity-80">
+                {arState.mode === "ar-table" ? `Scale ${scaleLabel(arState.scale)}` : "Full size"} ·
+                Visualisation only, not a survey or boundary.
+              </p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  className="min-h-10 rounded-full bg-white/20 px-3"
+                  onClick={() => arStage.current?.rotate(45)}
+                >
+                  Turn 45°
+                </button>
+                <button
+                  type="button"
+                  className="min-h-10 rounded-full bg-white/20 px-3"
+                  onClick={() => arStage.current?.replace()}
+                >
+                  Move
+                </button>
+                <button
+                  type="button"
+                  className="min-h-10 rounded-full bg-white px-3 text-black"
+                  onClick={() => arStage.current?.end()}
+                >
+                  Exit AR
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
       <label className="flex min-h-11 items-center gap-3 text-sm" data-testid="site-hq">
