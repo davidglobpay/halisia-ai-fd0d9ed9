@@ -766,7 +766,10 @@ export default function PlotViewerInternal(props: PlotViewerProps) {
     });
 
     return () => {
-      void renderer.xr.getSession()?.end().catch(() => {});
+      void renderer.xr
+        .getSession()
+        ?.end()
+        .catch(() => {});
       renderer.setAnimationLoop(null);
       ro.disconnect();
       window.removeEventListener("resize", resize);
