@@ -56,7 +56,11 @@ describe("journey link", () => {
       detected: true,
       via: "approvals tracker",
     });
-    const own = resolveSteps(new Map<string, TaskStatus>([["approvals_eia", "doing"]]), none, linked);
+    const own = resolveSteps(
+      new Map<string, TaskStatus>([["approvals_eia", "doing"]]),
+      none,
+      linked,
+    );
     expect(own.get("approvals_eia")).toMatchObject({ status: "doing", detected: false });
   });
 });
