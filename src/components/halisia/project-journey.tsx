@@ -23,6 +23,7 @@ import {
   updateCustomTask,
 } from "@/lib/project-tasks";
 import { listProjectApprovals } from "@/lib/project-approvals";
+import { loadDelivery } from "@/lib/project-delivery";
 import { stepsFromApprovals } from "@/lib/approvals";
 
 const STATUS_TONE: Record<TaskStatus, string> = {
@@ -51,6 +52,10 @@ export function ProjectJourney({
     queryKey: ["project-approvals", projectId],
     queryFn: () => listProjectApprovals(projectId),
   });
+  const deliveryQ = useQuery({
+    queryKey: ["project-delivery", projectId],
+    queryFn: () => loadDelivery(projectId),
+  });
   const [error, setError] = useState<string | null>(null);
   const [openPhase, setOpenPhase] = useState<string | null>(null);
   const [newTask, setNewTask] = useState("");
@@ -58,13 +63,25 @@ export function ProjectJourney({
   const rows = useMemo(() => tasksQ.data?.rows ?? [], [tasksQ.data]);
   const available = tasksQ.data?.available ?? false;
   const approvalRows = approvalsQ.data?.rows;
+  const delivery = deliveryQ.data;
+  const allSignals = useMemo<ProjectSignals>(
+    () => ({
+      ...signals,
+      boq: delivery?.boq?.total_kes != null ? 1 : 0,
+      contracts: delivery?.contracts.length ?? 0,
+      contractsSigned:
+        delivery?.contracts.filter((c) => ["signed", "active", "completed"].includes(c.status))
+          .length ?? 0,
+    }),
+    [signals, delivery],
+  );
   const states = useMemo(
     () =>
-      resolveSteps(savedStepStatuses(rows), signals, {
+      resolveSteps(savedStepStatuses(rows), allSignals, {
         statuses: stepsFromApprovals(approvalRows ?? []),
         via: "approvals tracker",
       }),
-    [rows, signals, approvalRows],
+    [rows, allSignals, approvalRows],
   );
   const progress = phaseProgress(states);
   const overall = overallProgress(states);
