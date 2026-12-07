@@ -13,6 +13,7 @@ import {
 } from "@/lib/projects";
 import { EvidenceTrail } from "@/components/halisia/evidence-trail";
 import { ProjectJourney } from "@/components/halisia/project-journey";
+import { ApprovalsTracker } from "@/components/halisia/approvals-tracker";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/project/$id")({
@@ -210,6 +211,8 @@ function ProjectPage() {
           bids: links?.bids.length ?? 0,
         }}
       />
+
+      <ApprovalsTracker projectId={id} canEdit={isOwner} />
 
       <section
         className="glass mt-4 rounded-2xl border border-white/10 p-4"
