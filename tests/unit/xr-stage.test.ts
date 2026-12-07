@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { scaleLabel, sessionInit, tableScale, xrSupport } from "@/lib/xr-stage";
-import { sceneViewerIntent } from "@/components/halisia/design-studio/studio-export";
+import { sceneViewerIntent } from "@/components/halisia/design-studio/scene-viewer";
 
 describe("table model scale", () => {
   it("fits the chosen radius on the table", () => {
