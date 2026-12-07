@@ -25,6 +25,14 @@ import { buildBuildingMassing } from "./building-massing";
 import { buildSiteFeatures } from "./site-features";
 import { describeMeasurement, footprintDims, measureBetween } from "@/lib/measure-3d";
 import {
+  scaleLabel,
+  startXr,
+  xrSupport,
+  type XrMode,
+  type XrStage,
+  type XrStatus,
+} from "@/lib/xr-stage";
+import {
   buildInfrastructure,
   buildNeighbours,
   type ContextStyle,
@@ -367,6 +375,60 @@ export default function PlotViewerInternal(props: PlotViewerProps) {
   } | null>(null);
   const propsRef = useRef(props);
   propsRef.current = props;
+  /* ---------------- AR and VR */
+  const xrRef = useRef<XrStage | null>(null);
+  const xrOverlayRef = useRef<HTMLDivElement>(null);
+  const [xrOk, setXrOk] = useState<{ vr: boolean; ar: boolean }>({ vr: false, ar: false });
+  const [xrState, setXrState] = useState<XrStatus | null>(null);
+  const [xrError, setXrError] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    void xrSupport().then((s) => live && setXrOk(s));
+    return () => {
+      live = false;
+    };
+  }, []);
+  const enterXr = async (mode: XrMode) => {
+    const st = stateRef.current;
+    if (!st || xrRef.current) return;
+    setXrError(null);
+    const hx = st.house?.position.x ?? 0;
+    const hz = st.house?.position.z ?? 0;
+    const size = st.built
+      ? Math.max(st.built.lengthM, st.built.widthM)
+      : st.massing
+        ? Math.max(st.massing.lengthM, st.massing.widthM)
+        : 12;
+    const standZ = hz + size / 2 + 8;
+    try {
+      xrRef.current = await startXr(mode, {
+        renderer: st.renderer,
+        scene: st.scene,
+        camera: st.camera,
+        content: [...st.scene.children],
+        hideInFullAr: [st.ground, st.neighbours, st.infra, st.plot].filter(
+          (x): x is NonNullable<typeof x> => !!x,
+        ),
+        teleportTargets: [st.ground, st.house, st.features].filter(
+          (x): x is NonNullable<typeof x> => !!x,
+        ),
+        vrStart: new THREE.Vector3(hx, heightRef.current(hx, standZ), standZ),
+        vrYaw: 0,
+        arCentre: new THREE.Vector3(hx, heightRef.current(hx, hz), hz),
+        arRadiusM: Math.max(35, size * 2.2),
+        overlay: xrOverlayRef.current,
+        onChange: (s) => {
+          if (s.ended) {
+            xrRef.current = null;
+            setXrState(null);
+          } else setXrState(s);
+        },
+      });
+    } catch (err) {
+      xrRef.current = null;
+      setXrError(`Could not start: ${(err as Error)?.message ?? "the device said no"}`);
+    }
+  };
   const [imagery, setImagery] = useState<Imagery | null>(null);
   const [imageryState, setImageryState] = useState<"loading" | "ok" | "partial" | "failed">(
     "loading",
@@ -694,16 +756,18 @@ export default function PlotViewerInternal(props: PlotViewerProps) {
     renderer.domElement.addEventListener("pointerup", onUp);
     renderer.domElement.addEventListener("pointercancel", onUp);
 
-    let raf = 0;
-    const tick = () => {
-      raf = requestAnimationFrame(tick);
-      controls.update();
+    // The renderer's own loop: it keeps running inside a headset, where the
+    // page's animation frames stop.
+    renderer.xr.enabled = true;
+    renderer.setAnimationLoop(() => {
+      xrRef.current?.update();
+      if (!renderer.xr.isPresenting) controls.update();
       renderer.render(scene, camera);
-    };
-    tick();
+    });
 
     return () => {
-      cancelAnimationFrame(raf);
+      void renderer.xr.getSession()?.end().catch(() => {});
+      renderer.setAnimationLoop(null);
       ro.disconnect();
       window.removeEventListener("resize", resize);
       renderer.domElement.removeEventListener("pointerdown", onDown);
@@ -1017,6 +1081,16 @@ export default function PlotViewerInternal(props: PlotViewerProps) {
   return (
     <div className="relative h-full w-full">
       <div ref={hostRef} className="h-full w-full" />
+      <XrControls
+        ok={xrOk}
+        state={xrState}
+        error={xrError}
+        overlayRef={xrOverlayRef}
+        onEnter={enterXr}
+        onTurn={(d) => xrRef.current?.rotate(d)}
+        onMove={() => xrRef.current?.replace()}
+        onExit={() => xrRef.current?.end()}
+      />
       {props.measuring && (
         <div
           role="status"
@@ -1157,5 +1231,98 @@ function BuildingCard({
         Footprint measured from the mapped outline. Use the tape measure for anything else.
       </p>
     </div>
+  );
+}
+
+/**
+ * AR and VR buttons, shown only where the browser offers them, and the
+ * panel that stays on screen over the camera image during phone AR.
+ */
+function XrControls({
+  ok,
+  state,
+  error,
+  overlayRef,
+  onEnter,
+  onTurn,
+  onMove,
+  onExit,
+}: {
+  ok: { vr: boolean; ar: boolean };
+  state: XrStatus | null;
+  error: string | null;
+  overlayRef: { current: HTMLDivElement | null };
+  onEnter: (m: XrMode) => void;
+  onTurn: (deg: number) => void;
+  onMove: () => void;
+  onExit: () => void;
+}) {
+  const btn =
+    "min-h-9 rounded-full bg-card/95 px-3 text-xs font-medium text-card-foreground shadow ring-1 ring-border";
+  return (
+    <>
+      {!state && (ok.vr || ok.ar) && (
+        <div className="absolute left-2 top-2 z-10 flex flex-wrap gap-1.5" data-testid="pp-xr">
+          {ok.ar && (
+            <button type="button" className={btn} onClick={() => onEnter("ar-table")}>
+              AR on a table
+            </button>
+          )}
+          {ok.ar && (
+            <button type="button" className={btn} onClick={() => onEnter("ar-full")}>
+              AR full size
+            </button>
+          )}
+          {ok.vr && (
+            <button type="button" className={btn} onClick={() => onEnter("vr")}>
+              Enter VR
+            </button>
+          )}
+        </div>
+      )}
+      {error && !state && (
+        <p
+          role="alert"
+          className="absolute left-2 top-14 z-10 rounded-lg bg-card/95 px-2 py-1 text-xs text-destructive"
+        >
+          {error}
+        </p>
+      )}
+      {/* Shown over the camera image during phone AR (dom-overlay). */}
+      <div ref={overlayRef} className={state && state.mode !== "vr" ? "" : "hidden"}>
+        {state && state.mode !== "vr" && (
+          <div className="fixed inset-x-3 bottom-6 z-50 rounded-2xl bg-black/70 p-3 text-sm text-white">
+            <p data-testid="pp-xr-hint">{state.hint}</p>
+            <p className="mt-1 text-xs opacity-80">
+              {state.mode === "ar-table" ? `Scale ${scaleLabel(state.scale)}` : "Full size"} ·
+              Visualisation only, not a survey or boundary.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <button
+                type="button"
+                className="min-h-10 rounded-full bg-white/20 px-3"
+                onClick={() => onTurn(45)}
+              >
+                Turn 45°
+              </button>
+              <button
+                type="button"
+                className="min-h-10 rounded-full bg-white/20 px-3"
+                onClick={onMove}
+              >
+                Move
+              </button>
+              <button
+                type="button"
+                className="min-h-10 rounded-full bg-white px-3 text-black"
+                onClick={onExit}
+              >
+                Exit AR
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </>
   );
 }

@@ -78,10 +78,26 @@ export function RenderExportPanel({ api, name }: { api: StudioViewerApi | null; 
 
 type XrNav = { xr?: { isSessionSupported: (m: string) => Promise<boolean> } };
 
-/** Detects WebXR support honestly and routes to the Model Lab AR/VR viewer. */
-export function XrStatus() {
+/** Which phone AR viewer this device has: Quick Look (Apple) or Scene Viewer (Android). */
+function phoneAr(): "ios" | "android" | null {
+  if (typeof navigator === "undefined") return null;
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1))
+    return "ios";
+  if (/Android/.test(ua)) return "android";
+  return null;
+}
+
+/**
+ * Detects WebXR support honestly, offers the phone's own AR viewer for the
+ * selected concept's massing model, and routes to the Model Lab AR/VR viewer.
+ * The massing files are read as published; this panel never changes them.
+ */
+export function XrStatus({ model }: { model?: { glbUrl: string; name: string } | null }) {
   const [ar, setAr] = useState<boolean | null>(null);
   const [vr, setVr] = useState<boolean | null>(null);
+  const [phone, setPhone] = useState<"ios" | "android" | null>(null);
+  useEffect(() => setPhone(phoneAr()), []);
   useEffect(() => {
     const xr = (navigator as unknown as XrNav).xr;
     if (!xr) {
@@ -106,6 +122,39 @@ export function XrStatus() {
           ? "Open the Model Lab to place these buildings in AR or walk through in VR."
           : "This browser cannot start AR/VR. The Model Lab offers a 3D viewer and phone model-viewer fallback."}
       </p>
+      {model && phone === "ios" ? (
+        <a
+          rel="ar"
+          href={new URL(model.glbUrl.replace(/\.glb$/, ".usdz"), window.location.origin).toString()}
+          className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline"
+          data-testid="studio-quicklook"
+        >
+          {/* Quick Look opens only from a link that wraps an image. */}
+          <img
+            alt=""
+            width={1}
+            height={1}
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E"
+          />
+          View {model.name} massing in AR
+        </a>
+      ) : null}
+      {model && phone === "android" ? (
+        <a
+          href={sceneViewerIntent(model.glbUrl)}
+          rel="nofollow noopener"
+          className="inline-flex min-h-11 items-center font-semibold text-primary underline"
+          data-testid="studio-sceneviewer"
+        >
+          View {model.name} massing in AR
+        </a>
+      ) : null}
+      {model && phone ? (
+        <p className="text-muted-foreground">
+          The AR model is the concept's simple massing at its default size, not your entered
+          dimensions.
+        </p>
+      ) : null}
       <Link
         to="/model-lab"
         className="inline-flex min-h-11 items-center font-semibold text-primary underline"
@@ -114,4 +163,13 @@ export function XrStatus() {
       </Link>
     </section>
   );
+}
+
+/** Google Scene Viewer needs an absolute https address for the model. */
+export function sceneViewerIntent(glbUrl: string, origin?: string): string {
+  const base =
+    origin ??
+    (typeof window !== "undefined" ? window.location.origin : "https://halisia-ai.lovable.app");
+  const abs = /^https?:\/\//i.test(glbUrl) ? glbUrl : new URL(glbUrl, base).toString();
+  return `intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(abs)}&mode=ar_preferred#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(abs)};end;`;
 }

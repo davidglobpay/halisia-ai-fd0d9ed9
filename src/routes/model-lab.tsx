@@ -26,6 +26,7 @@ import { humanBytes } from "@/components/halisia/model-lab/loader";
 import SiteViewer from "@/components/halisia/model-lab/site/site-viewer";
 import { parseSiteParams } from "@/components/halisia/model-lab/site/site-params";
 import { structureLabel } from "@/components/halisia/model-lab/site/house-spec";
+import { QuickLookMaker } from "@/components/halisia/model-lab/quick-look-maker";
 
 type ModelLabSearch = { type?: string; lat?: string; lng?: string; area?: string };
 
@@ -528,6 +529,13 @@ function ModelLabPage() {
               <KitButton size="sm" onClick={() => api?.enterVr()} disabled={inSession}>
                 Enter VR
               </KitButton>
+            ) : null}
+            {platform === "ios" ? (
+              <QuickLookMaker
+                glbUrl={selected.glbUrl}
+                groundOffsetM={selected.groundOffsetM}
+                name={selected.name}
+              />
             ) : null}
             {inSession ? (
               <KitButton size="sm" variant="destructive" onClick={() => api?.exitXr()}>
