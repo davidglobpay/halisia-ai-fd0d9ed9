@@ -793,7 +793,8 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
       if (alive) setTerrain(t);
     });
     if (params.lat !== null && params.lng !== null) {
-      const { lat, lng } = params;
+      const lat = params.lat;
+      const lng = params.lng;
       void loadContextTerrain(lat, lng, SITE_SPAN_M / 2, browserTileFetcher)
         .catch(() => null)
         .then((c) => {
@@ -928,7 +929,6 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
       const low = Math.min(...contextTerrain.heights.flat()) * relief;
       apron.position.y = Math.min(apron.position.y, low - 2);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [terrain, contextTerrain, contextImagery, relief, ctxStyle, imagery]);
 
   /* ---------------- ground mesh, then the house on it */
