@@ -1,0 +1,37 @@
+name: Visual quality audit
+# Temporary: land context, finishes studio and a path-traced render in Chrome.
+on:
+  push:
+    branches: [claude/quality-audit-20261208]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+      - run: sudo apt-get install -y -qq imagemagick >/dev/null
+      - run: bunx vite build --mode production
+        env:
+          NITRO_PRESET: node-server
+          E2E_READABLE_SERVER_FN_IDS: "1"
+      - run: bunx playwright test tests/e2e/zz-quality-audit.spec.ts --project=chromium --retries=0
+        continue-on-error: true
+        env:
+          CI: "1"
+          E2E_SERVER: prod
+          PLAYWRIGHT_WORKERS: "1"
+      - name: Print results and screenshots
+        if: always()
+        run: |
+          for f in test-results/quality-audit/*.json; do echo "@@JSON $(basename $f .json)"; cat "$f"; echo; done
+          for f in test-results/quality-audit/*.png test-results/quality-audit/*.jpg test-results/quality-audit/*.webp; do
+            [ -f "$f" ] || continue
+            n=$(basename "$f"); n=${n%.*}
+            convert "$f" -resize 1100x -quality 80 /tmp/o.jpg
+            echo "@@IMG $n"; base64 -w 0 /tmp/o.jpg; echo; echo "@@END $n"
+          done
