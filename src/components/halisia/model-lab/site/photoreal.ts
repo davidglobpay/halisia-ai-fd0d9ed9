@@ -57,6 +57,18 @@ export function unsupportedForTracing(o: THREE.Object3D): boolean {
   return mats.some((m) => !((m as THREE.MeshStandardMaterial).color instanceof THREE.Color));
 }
 
+/**
+ * Sky for path tracing from the haze colour the viewer sets for the time of
+ * day: a deeper blue overhead, the haze at the horizon, darker below.
+ */
+export function skyColours(haze: THREE.Color | null): { top: THREE.Color; bottom: THREE.Color } {
+  const h = haze ? haze.clone() : new THREE.Color(0xc9d7e3);
+  return {
+    top: h.clone().lerp(new THREE.Color(0x3d78c2), 0.55),
+    bottom: h.clone().multiplyScalar(0.45),
+  };
+}
+
 export type PhotorealProgress = { samples: number; target: number; stage: "prepare" | "render" };
 
 /**
@@ -89,7 +101,7 @@ export async function renderPhotoreal(
     signal: AbortSignal;
   },
 ): Promise<Blob> {
-  const { WebGLPathTracer, PhysicalCamera } =
+  const { WebGLPathTracer, PhysicalCamera, GradientEquirectTexture } =
     await import("@/vendor/three-gpu-pathtracer/index.js");
   const { renderer, scene, camera } = rig;
   const W = opts.width;
@@ -104,6 +116,8 @@ export async function renderPhotoreal(
   const prevRatio = renderer.getPixelRatio();
   const prevSize = renderer.getSize(new THREE.Vector2());
   const prevFog = scene.fog;
+  const prevEnv = scene.environment;
+  const prevBg = scene.background;
 
   const cam = new PhysicalCamera(camera.fov, W / H, camera.near, camera.far);
   cam.position.copy(camera.position);
@@ -124,6 +138,18 @@ export async function renderPhotoreal(
     if (o.visible && unsupportedForTracing(o)) hidden.push(o);
   });
   for (const o of hidden) o.visible = false;
+  // The path tracer needs an equirectangular sky; the viewer keeps a pre-filtered
+  // cube one. Use a gradient sky tinted like the current haze (the sun is a real light).
+  const sky = skyColours(
+    prevFog instanceof THREE.Fog || prevFog instanceof THREE.FogExp2 ? prevFog.color : null,
+  );
+  const grad = new GradientEquirectTexture(256);
+  grad.topColor.copy(sky.top);
+  grad.bottomColor.copy(sky.bottom);
+  grad.exponent = 1.6;
+  grad.update();
+  scene.environment = grad;
+  scene.background = grad;
 
   const pt = new WebGLPathTracer(renderer);
   try {
@@ -169,6 +195,9 @@ export async function renderPhotoreal(
   } finally {
     pt.dispose();
     for (const o of hidden) o.visible = true;
+    scene.environment = prevEnv;
+    scene.background = prevBg;
+    grad.dispose();
     scene.fog = prevFog;
     renderer.setPixelRatio(prevRatio);
     renderer.setSize(prevSize.x, prevSize.y, false);
