@@ -40,6 +40,10 @@ export type SitePackInput = {
   notes: string[];
   /** The full drawing set (plans, elevations, sections, roof, foundation, schedules). */
   drawings?: Omit<DrawingSetInput, "title" | "place" | "issued"> | null;
+  /** The live 3D view (https), linked from page 1 so the PDF leads to the interactive model. */
+  liveUrl?: string | null;
+  /** QR code image (PNG data URL) for `liveUrl`, for phones and printed copies. */
+  qrDataUrl?: string | null;
 };
 
 const m2 = (v: number) => `${v.toFixed(1)} m²`;
@@ -113,6 +117,27 @@ export function buildSitePackPdf(o: SitePackInput): jsPDF {
     `Bedrooms: ${h.bedrooms || "none (open-plan bedsitter)"}`,
   ].filter((x): x is string => !!x);
   facts.forEach((f) => t(`·  ${f}`, 9.5));
+
+  // Interactive 3D, AR and VR: a PDF cannot carry them outside Acrobat, so link the live view.
+  if (o.liveUrl && /^https:\/\//.test(o.liveUrl)) {
+    gap(8);
+    const qr = 78;
+    ensure(qr + 12);
+    const top = y;
+    if (o.qrDataUrl) doc.addImage(o.qrDataUrl, "PNG", W - M - qr, top, qr, qr, undefined, "FAST");
+    t("Walk through it in 3D, AR or VR", 12, true);
+    t(
+      "Open the live view to orbit, walk inside, change the lighting and time of day, place it in AR on a phone, or enter VR on a headset.",
+      8.5,
+      false,
+      PDF.stone2,
+    );
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.5);
+    doc.setTextColor(PDF.green[0], PDF.green[1], PDF.green[2]);
+    doc.textWithLink("Open the live 3D view", M, y + 9, { url: o.liveUrl });
+    y = Math.max(y + 14, top + qr + 4);
+  }
 
   // ---- Page 2: the measured plan and room schedule.
   newPage();

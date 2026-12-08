@@ -99,6 +99,8 @@ export type SiteHouse = {
   lights: THREE.PointLight[];
   /** Shared glowing material of every lamp shade; its emissive intensity is the switch. */
   lampMaterial: THREE.MeshStandardMaterial;
+  /** Where task lights belong (house-local): table lamps and under the kitchen wall units. */
+  taskPoints: THREE.Vector3[];
   style: DesignStyle;
   /** Walls, openings and roof as built, for the architectural drawings (masonry only). */
   drawing?: HouseDrawing;
@@ -701,6 +703,8 @@ type Ctx = {
   oz: number;
   /** Ceiling light points (house-local), collected while furnishing. */
   lights?: THREE.Vector3[];
+  /** Task light points (table lamps, under-cabinet), collected while furnishing. */
+  taskLights?: THREE.Vector3[];
   /** Ceiling height above the floor finish, for light fittings. */
   ceilingY?: number;
   /** Main lighting style for fittings. */
@@ -1045,12 +1049,19 @@ function kitchenRun(ctx: Ctx, r: Rect, side: Side, y: number, maxLen = 4) {
     addBox(ctx, 0.55, 0.02, 0.4, m.dark, runC - runLen * 0.2, y + 0.905, d);
     addBox(ctx, runLen, 0.7, 0.34, m.cabinet, runC, y + 1.85, edge + s * 0.18);
     addBox(ctx, 0.7, 1.85, 0.68, m.white, fridgeC, y + 0.925, edge + s * 0.35, true);
+    // Under-cabinet light over the worktop.
+    ctx.taskLights?.push(
+      new THREE.Vector3(ctx.ox + runC, ctx.oy + y + 1.45, ctx.oz + edge + s * 0.3),
+    );
   } else {
     addBox(ctx, 0.6, 0.86, runLen, m.cabinet, d, y + 0.43, runC, true);
     addBox(ctx, 0.62, 0.04, runLen + 0.02, m.counter, d, y + 0.88, runC);
     addBox(ctx, 0.4, 0.02, 0.55, m.dark, d, y + 0.905, runC - runLen * 0.2);
     addBox(ctx, 0.34, 0.7, runLen, m.cabinet, edge + s * 0.18, y + 1.85, runC);
     addBox(ctx, 0.68, 1.85, 0.7, m.white, edge + s * 0.35, y + 0.925, fridgeC, true);
+    ctx.taskLights?.push(
+      new THREE.Vector3(ctx.ox + edge + s * 0.3, ctx.oy + y + 1.45, ctx.oz + runC),
+    );
   }
 }
 
@@ -1343,6 +1354,7 @@ function tableLamp(ctx: Ctx, x: number, z: number, y: number) {
   const s = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 0.18, 16, 1, true), m.lamp);
   s.position.set(ctx.ox + x, ctx.oy + y + 0.36, ctx.oz + z);
   ctx.group.add(s);
+  ctx.taskLights?.push(new THREE.Vector3(ctx.ox + x, ctx.oy + y + 0.4, ctx.oz + z));
 }
 
 /** A 1.75 m standing person, for scale. Stands with its feet at y = 0. */
@@ -1698,6 +1710,7 @@ function buildMasonry(typology: string, floorAreaM2: number | null, style: Desig
   const group = new THREE.Group();
   const colliders: THREE.Box3[] = [];
   const lightPoints: THREE.Vector3[] = [];
+  const taskPoints: THREE.Vector3[] = [];
   const FLOOR = 0.12;
   const ctx: Ctx = {
     group,
@@ -1707,6 +1720,7 @@ function buildMasonry(typology: string, floorAreaM2: number | null, style: Desig
     oy: 0,
     oz: 0,
     lights: lightPoints,
+    taskLights: taskPoints,
     ceilingY: H - 0.02 - FLOOR,
     lighting: style.lighting,
     ceilingKind: style.ceiling,
@@ -1979,6 +1993,7 @@ function buildMasonry(typology: string, floorAreaM2: number | null, style: Desig
     groundRects: [{ x0: -L / 2, x1: L / 2, z0: -W / 2, z1: W / 2, level: 0 }],
     structure: "masonry_stone",
     lights: makeLights(group, lightPoints),
+    taskPoints,
     lampMaterial: mats.lamp,
     style,
     entry: { x: doorX, z: W / 2 + 0.6, dx: 0, dz: 1 },
@@ -2142,6 +2157,7 @@ function buildContainers(
   const mats = makeMats(style);
   const large = style.windows === "large";
   const lightPoints: THREE.Vector3[] = [];
+  const taskPoints: THREE.Vector3[] = [];
   const group = new THREE.Group();
   const colliders: THREE.Box3[] = [];
   const cutaway: THREE.Object3D[] = [];
@@ -2179,6 +2195,7 @@ function buildContainers(
       oy: level * H,
       oz: pos.z,
       lights: lightPoints,
+      taskLights: taskPoints,
       ceilingY: H - 0.2,
       lighting: style.lighting,
       ceilingKind: style.ceiling,
@@ -2400,6 +2417,7 @@ function buildContainers(
     groundRects,
     structure,
     lights: makeLights(group, lightPoints),
+    taskPoints,
     lampMaterial: mats.lamp,
     style,
   };
