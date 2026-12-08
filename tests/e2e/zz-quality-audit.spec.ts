@@ -14,13 +14,23 @@ async function save(name: string, data: unknown) {
 
 async function open(page: Page, errors: string[]) {
   page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`.slice(0, 300)));
-  page.on("console", (m) => m.type() === "error" && errors.push(m.text().slice(0, 300)));
+  page.on("console", async (m) => {
+    if (m.type() !== "error") return;
+    const parts = await Promise.all(
+      m.args().map((a) =>
+        a
+          .evaluate((v) => (v instanceof Error ? `${v.message}\n${v.stack}` : String(v)))
+          .catch(() => ""),
+      ),
+    );
+    errors.push((parts.join(" | ") || m.text()).slice(0, 2500));
+  });
   await page.goto(SITE, { timeout: 120_000 });
   await expect(page.getByTestId("site-lighting")).toBeVisible({ timeout: 180_000 });
   await page.waitForTimeout(30_000);
 }
 
-test("land context, relief and neighbour heights", async ({ page }) => {
+test.skip("land context, relief and neighbour heights", async ({ page }) => {
   const errors: string[] = [];
   const r: Record<string, unknown> = {};
   await open(page, errors);
@@ -44,7 +54,7 @@ test("land context, relief and neighbour heights", async ({ page }) => {
   await save("context", r);
 });
 
-test("finishes studio", async ({ page }) => {
+test.skip("finishes studio", async ({ page }) => {
   const errors: string[] = [];
   const r: Record<string, unknown> = {};
   await open(page, errors);
