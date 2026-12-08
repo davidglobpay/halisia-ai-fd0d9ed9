@@ -15,6 +15,8 @@ export default tseslint.config(
       ".lovable/preview-supabase.config.ts",
       "src/integrations/supabase/previewAuthStorage.ts",
       "src/integrations/supabase/types.ts",
+      // Third-party libraries copied in unchanged (see src/vendor/README.md).
+      "src/vendor/**",
     ],
   },
   {

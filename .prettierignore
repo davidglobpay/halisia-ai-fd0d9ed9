@@ -10,6 +10,8 @@ routeTree.gen.ts
 src/integrations/supabase/types.ts
 src/integrations/supabase/previewAuthStorage.ts
 src/lib/testfixtures/konza-lr-fixture.ts
+# Third-party libraries copied in unchanged
+src/vendor
 
 # Generated browser-test artifacts
 test-results
