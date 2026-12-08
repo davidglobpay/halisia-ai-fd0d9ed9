@@ -12,6 +12,7 @@ import {
   updateProject,
 } from "@/lib/projects";
 import { EvidenceTrail } from "@/components/halisia/evidence-trail";
+import { ProjectJourney } from "@/components/halisia/project-journey";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/project/$id")({
@@ -197,6 +198,18 @@ function ProjectPage() {
           )}
         </p>
       </section>
+
+      <ProjectJourney
+        projectId={id}
+        canEdit={isOwner}
+        signals={{
+          hasPlace,
+          savedReports: links?.saved.filter((s) => /report|passport/i.test(s.kind)).length ?? 0,
+          listings: links?.listings.length ?? 0,
+          financing: links?.financing.length ?? 0,
+          bids: links?.bids.length ?? 0,
+        }}
+      />
 
       <section
         className="glass mt-4 rounded-2xl border border-white/10 p-4"
