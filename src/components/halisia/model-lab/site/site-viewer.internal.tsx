@@ -23,13 +23,7 @@ import { disposeSubtree } from "../disposal";
 import { QUICK_LOOK_UNAVAILABLE_MESSAGE, labPlatformFromUA, type LabPlatform } from "../device";
 import { planFoundation, type FoundationPlan } from "./foundation";
 import { SCHEMATIC_LABEL, structureLabel } from "./house-spec";
-import {
-  buildFoundation,
-  buildSiteHouse,
-  scaleFigure,
-  setHouseLights,
-  type SiteHouse,
-} from "./site-house";
+import { buildFoundation, buildSiteHouse, scaleFigure, type SiteHouse } from "./site-house";
 import { describeStyle, loadInspiration, type DesignStyle } from "./design-style";
 import { InspirationPanel } from "./inspiration-panel";
 import { buildNeighbourGroup, localNeighbours } from "./site-neighbours";
@@ -53,7 +47,12 @@ import {
   type SiteTerrain,
 } from "./site-terrain";
 import { eatInstant, solarPosition, sunDirection } from "./solar";
-import { tourPose, type TourSite } from "./film-tour";
+import { tourLength, tourPose, type TourSite } from "./film-tour";
+import { SimulationPanel, type FilmJob } from "./simulation-panel";
+import { recordCanvas, renderFilm, type FilmPreset } from "./sim-export";
+import { bytesToBase64, interactive3dHtml } from "@/lib/interactive-3d";
+import { DEFAULT_LIGHTING, LightingRig, type LightingState } from "./lighting-rig";
+import { LightingPanel } from "./lighting-panel";
 import {
   LANDING_TOP_M,
   buildEntryStair,
@@ -119,6 +118,8 @@ type Engine = {
   hqChosen: boolean;
   /** A standing person beside the house, for scale. */
   person: THREE.Group;
+  /** Ambient, direct, task and feature lights for the current house. */
+  rig: LightingRig | null;
 };
 
 type Imagery = { canvas: HTMLCanvasElement; tint: number; zoom: number } | null;
@@ -257,10 +258,21 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
   styleRef.current = style;
   /** True between dusk and dawn: the house lights are on. */
   const nightRef = useRef(false);
+  /** Interior and exterior lighting: layers, dimmers, colour. */
+  const [lighting, setLighting] = useState<LightingState>(DEFAULT_LIGHTING);
+  const lightingRef = useRef(lighting);
+  lightingRef.current = lighting;
   const [seeInside, setSeeInside] = useState(false);
   const [cinematic, setCinematic] = useState(false);
   const [info, setInfo] = useState<{ house: SiteHouse; plan: FoundationPlan } | null>(null);
   const [usdzUrl, setUsdzUrl] = useState<string | null>(null);
+  /** A film or 360° export in progress; the live view pauses while it renders. */
+  const [filmJob, setFilmJob] = useState<FilmJob>(null);
+  const [simMsg, setSimMsg] = useState<string | null>(null);
+  const [busy3d, setBusy3d] = useState(false);
+  const [rigCounts, setRigCounts] = useState<ReturnType<LightingRig["counts"]> | null>(null);
+  const exportingRef = useRef(false);
+  const filmAbort = useRef<AbortController | null>(null);
   const [glbState, setGlbState] = useState<"idle" | "busy" | "done" | "error">("idle");
   const [packState, setPackState] = useState<"idle" | "busy" | "done" | "error">("idle");
   const [fileError, setFileError] = useState<string | null>(null);
@@ -304,7 +316,9 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
       e.root.add(buildFoundation(built, plan, floorY - lo + EMBED_M));
       e.root.position.set(0, floorY, 0);
       for (const o of built.cutaway) o.visible = !seeInsideRef.current;
-      setHouseLights(built, nightRef.current);
+      e.rig = new LightingRig(built, window.matchMedia("(pointer: coarse)").matches);
+      e.rig.apply(lightingRef.current, nightRef.current);
+      setRigCounts(e.rig.counts());
       const px = built.lengthM / 2 + 1.2;
       const pz = built.widthM / 2 + 1.6;
       e.person.position.set(px, t ? heightAt(t, px, pz) : 0, pz);
@@ -465,6 +479,7 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
       hq: !coarsePointer,
       hqChosen: false,
       person,
+      rig: null,
     };
     // The real photographed sky replaces the studio light when it arrives.
     let alive = true;
@@ -620,7 +635,8 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     document.addEventListener("visibilitychange", restartWatch);
     renderer.setAnimationLoop(() => {
       const e = eng.current;
-      if (!e) return;
+      // A film export drives the renderer itself, frame by frame.
+      if (!e || exportingRef.current) return;
       const now = performance.now();
       if (renderer.xr.isPresenting) restartWatch();
       else {
@@ -916,6 +932,11 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     if (cinematic && mode === "orbit") frameOrbit(e, true);
   }, [cinematic, reduced, mode]);
 
+  /* ---------------- lighting controls */
+  useEffect(() => {
+    eng.current?.rig?.apply(lighting, nightRef.current);
+  }, [lighting]);
+
   /* ---------------- sun */
   useEffect(() => {
     const lat = params.lat ?? -1.2921;
@@ -935,7 +956,7 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     e.sky.visible = up;
     // House lights come on from just before sunset.
     nightRef.current = pos.elevationDeg < 4;
-    if (e.built) setHouseLights(e.built, nightRef.current);
+    e.rig?.apply(lightingRef.current, nightRef.current);
     e.finisher?.setNight(nightRef.current);
     const bg = up ? 0xc9d7e3 : 0x141c2a;
     (e.scene.background as THREE.Color).setHex(bg);
@@ -1103,14 +1124,7 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     e.controls.enabled = false;
     tourRef.current = {
       start: performance.now(),
-      site: {
-        lengthM: h.lengthM,
-        widthM: h.widthM,
-        heightM: h.heightM,
-        floorY: e.floorY,
-        doorX: h.drawing?.doorX ?? null,
-        groundAt: (x, z) => (e.terrain ? heightAt(e.terrain, x, z) : 0),
-      },
+      site: tourSiteOf(e, h),
       onEnd: stopTour,
     };
     setTouring(true);
@@ -1140,6 +1154,120 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     }
   }, [fileBase]);
 
+  /* ---------------- films, 360° VR and 3D downloads */
+  const makeFilm = useCallback(
+    async (preset: FilmPreset) => {
+      const e = eng.current;
+      if (!e?.built || e.renderer.xr.isPresenting) return;
+      stopTour();
+      setCinematic(false);
+      setMode("orbit");
+      setSeeInside(false);
+      const ctl = new AbortController();
+      filmAbort.current = ctl;
+      setSimMsg(null);
+      setFilmJob({ preset, progress: null });
+      exportingRef.current = true;
+      try {
+        const blob = await renderFilm(
+          e,
+          tourSiteOf(e, e.built),
+          preset,
+          (p) => setFilmJob({ preset, progress: p }),
+          ctl.signal,
+        );
+        deliverBlob(blob, `${fileBase}-film-${preset.key}.mp4`);
+        setSimMsg(
+          `Saved ${preset.label} (${Math.round(blob.size / 1_000_000)} MB). Ready to upload to ${preset.platforms}.`,
+        );
+      } catch (err) {
+        setSimMsg(
+          (err as Error)?.name === "AbortError"
+            ? "Export cancelled."
+            : `The film could not be made: ${(err as Error)?.message ?? "unknown error"}`,
+        );
+      } finally {
+        exportingRef.current = false;
+        filmAbort.current = null;
+        setFilmJob(null);
+        const cur = eng.current;
+        if (cur) frameOrbit(cur);
+      }
+    },
+    [fileBase, stopTour],
+  );
+
+  const recordFilmFallback = useCallback(async () => {
+    const e = eng.current;
+    if (!e?.built) return;
+    const site = tourSiteOf(e, e.built);
+    const ctl = new AbortController();
+    filmAbort.current = ctl;
+    setFilmJob({
+      preset: {
+        key: "live",
+        label: "live recording",
+        platforms: "YouTube",
+        width: 0,
+        height: 0,
+        bitrate: 10_000_000,
+      },
+      progress: null,
+    });
+    startTour();
+    try {
+      const blob = await recordCanvas(e.renderer.domElement, tourLength(site), ctl.signal);
+      deliverBlob(blob, `${fileBase}-film.${blob.type.includes("mp4") ? "mp4" : "webm"}`);
+      setSimMsg("Saved the recorded film.");
+    } catch (err) {
+      setSimMsg(`The film could not be recorded: ${(err as Error)?.message ?? "unknown error"}`);
+    } finally {
+      filmAbort.current = null;
+      setFilmJob(null);
+    }
+  }, [fileBase, startTour]);
+
+  const saveInteractive = useCallback(async () => {
+    const e = eng.current;
+    if (!e?.built) return;
+    setBusy3d(true);
+    setSimMsg(null);
+    try {
+      const glb = (await withOriginAtFloor((root) =>
+        new GLTFExporter().parseAsync(root, { binary: true, maxTextureSize: 1024 }),
+      )) as ArrayBuffer;
+      const html = interactive3dHtml({
+        title: `${typologyName(params.typology)} · ${structureLabel(params.structure)}`,
+        subtitle:
+          params.lat !== null && params.lng !== null
+            ? `Site ${params.lat.toFixed(5)}, ${params.lng.toFixed(5)}`
+            : undefined,
+        glbBase64: bytesToBase64(new Uint8Array(glb)),
+        liveUrl: window.location.href,
+      });
+      deliverBlob(new Blob([html], { type: "text/html" }), `${fileBase}-3d.html`);
+      setSimMsg("Saved the interactive 3D page. Open it in any browser; share it like any file.");
+    } catch (err) {
+      setSimMsg(`The 3D page could not be made: ${(err as Error)?.message ?? "export failed"}`);
+    } finally {
+      setBusy3d(false);
+    }
+  }, [fileBase, params]);
+
+  const saveUsdz = useCallback(async () => {
+    setBusy3d(true);
+    setSimMsg(null);
+    try {
+      const usdz = await withOriginAtFloor((root) => new USDZExporter().parseAsync(root));
+      deliverBlob(new Blob([usdz as BlobPart], { type: "model/vnd.usdz+zip" }), `${fileBase}.usdz`);
+      setSimMsg("Saved the AR file. On an iPhone or iPad, open it from Files to place it in AR.");
+    } catch (err) {
+      setSimMsg(`The AR file could not be made: ${(err as Error)?.message ?? "export failed"}`);
+    } finally {
+      setBusy3d(false);
+    }
+  }, [fileBase]);
+
   const savePack = useCallback(async () => {
     const e = eng.current;
     if (!e?.built || !e.plan) return;
@@ -1152,8 +1280,14 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
       const title = `${typologyName(params.typology)} · ${structureLabel(params.structure)}${
         h.levels > 1 ? " (stacked two high)" : ""
       }`;
+      const liveUrl = window.location.href;
+      const qrDataUrl = await import("qrcode")
+        .then((m) => m.toDataURL(liveUrl, { margin: 1, width: 320 }))
+        .catch(() => null);
       downloadSitePackPdf({
         title,
+        liveUrl,
+        qrDataUrl,
         place:
           params.lat !== null && params.lng !== null
             ? `${params.lat.toFixed(6)}, ${params.lng.toFixed(6)}`
@@ -1682,6 +1816,27 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
         )}
       </section>
 
+      <LightingPanel
+        value={lighting}
+        onChange={setLighting}
+        night={sun ? sun.el < 4 : false}
+        counts={rigCounts}
+      />
+
+      <SimulationPanel
+        seconds={isContainer ? 28 : 35}
+        phone={coarse}
+        job={filmJob}
+        busy3d={busy3d}
+        message={simMsg}
+        onFilm={(p) => void makeFilm(p)}
+        onRecordFallback={() => void recordFilmFallback()}
+        onCancel={() => filmAbort.current?.abort()}
+        onInteractive={() => void saveInteractive()}
+        onGlb={() => void saveGlb()}
+        onUsdz={() => void saveUsdz()}
+      />
+
       <details className="text-sm" data-testid="site-diagnostics">
         <summary className="cursor-pointer text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           Diagnostics
@@ -1746,6 +1901,18 @@ function insideHouse(e: Engine, x: number, z: number) {
 }
 
 /** Orbit camera framed on the house; `low` gives a lower, wider cinematic angle. */
+/** The film tour's view of the site: footprint, floor and ground. */
+function tourSiteOf(e: Engine, h: SiteHouse): TourSite {
+  return {
+    lengthM: h.lengthM,
+    widthM: h.widthM,
+    heightM: h.heightM,
+    floorY: e.floorY,
+    doorX: h.drawing?.doorX ?? null,
+    groundAt: (x, z) => (e.terrain ? heightAt(e.terrain, x, z) : 0),
+  };
+}
+
 function frameOrbit(e: Engine, low = false) {
   const h = e.built;
   const size = h ? Math.max(h.lengthM, h.widthM, 8) : 12;
