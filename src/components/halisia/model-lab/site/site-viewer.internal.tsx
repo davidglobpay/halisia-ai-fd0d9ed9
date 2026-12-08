@@ -1282,6 +1282,7 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
           )} s).`,
         );
       } catch (err) {
+        if ((err as Error)?.name !== "AbortError") console.error("Photoreal render failed", err);
         setPhotoMsg(
           (err as Error)?.name === "AbortError"
             ? "Render cancelled."
