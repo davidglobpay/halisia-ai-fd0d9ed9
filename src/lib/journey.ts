@@ -27,6 +27,12 @@ export type ProjectSignals = {
   listings: number;
   financing: number;
   bids: number;
+  /** A priced BOQ saved on the project. */
+  boq?: number;
+  /** Contracts recorded on the project. */
+  contracts?: number;
+  /** Contracts signed, under way or completed. */
+  contractsSigned?: number;
 };
 
 export type Detector = keyof ProjectSignals;
@@ -261,8 +267,9 @@ export const JOURNEY: JourneyPhase[] = [
       {
         key: "costing_estimate",
         title: "Early cost estimate",
-        why: "A size-and-spec estimate from current Kenyan rates.",
+        why: "A size-and-spec estimate from current Kenyan rates, saved on the project.",
         tool: { label: "Build cost calculator", href: "/build-cost" },
+        detect: "boq",
       },
       {
         key: "costing_boq",
@@ -289,12 +296,14 @@ export const JOURNEY: JourneyPhase[] = [
         title: "Compare bids and choose a contractor",
         why: "Check NCA category, past work and the price against the BOQ.",
         who: "You and your quantity surveyor",
+        detect: "contracts",
       },
       {
         key: "tender_contract",
         title: "Sign the building contract",
         why: "Scope, price, programme, payment stages and retention.",
         who: "Advocate or quantity surveyor",
+        detect: "contractsSigned",
       },
     ],
   },
@@ -495,6 +504,7 @@ export function resolveSteps(
 
 function signalOn(signals: ProjectSignals, d: Detector): boolean {
   const v = signals[d];
+  if (v == null) return false;
   return typeof v === "boolean" ? v : v > 0;
 }
 

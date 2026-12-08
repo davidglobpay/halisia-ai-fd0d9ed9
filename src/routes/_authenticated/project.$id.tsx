@@ -14,6 +14,7 @@ import {
 import { EvidenceTrail } from "@/components/halisia/evidence-trail";
 import { ProjectJourney } from "@/components/halisia/project-journey";
 import { ApprovalsTracker } from "@/components/halisia/approvals-tracker";
+import { DeliveryPanel } from "@/components/halisia/delivery-panel";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/project/$id")({
@@ -213,6 +214,14 @@ function ProjectPage() {
       />
 
       <ApprovalsTracker projectId={id} canEdit={isOwner} />
+
+      <DeliveryPanel
+        projectId={id}
+        projectName={p.name}
+        county={p.county}
+        canEdit={isOwner}
+        bidRequests={links?.bids ?? []}
+      />
 
       <section
         className="glass mt-4 rounded-2xl border border-white/10 p-4"
