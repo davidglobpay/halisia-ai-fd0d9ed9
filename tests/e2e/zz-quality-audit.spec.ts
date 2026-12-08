@@ -25,6 +25,7 @@ test("land context, relief and neighbour heights", async ({ page }) => {
   const r: Record<string, unknown> = {};
   await open(page, errors);
   const canvas = page.locator("canvas").first();
+  await page.getByTestId("site-diagnostics").locator("summary").click().catch(() => {});
   r.context = await page.getByTestId("site-context").innerText().catch(() => "missing");
   r.neighbours = await page.getByTestId("site-neighbours").innerText().catch(() => "missing");
   await canvas.screenshot({ path: `${DIR}/ctx-01-true-scale.png` });
@@ -35,7 +36,7 @@ test("land context, relief and neighbour heights", async ({ page }) => {
   const box = await canvas.boundingBox();
   if (box) {
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    for (let i = 0; i < 12; i++) await page.mouse.wheel(0, 600);
+    for (let i = 0; i < 6; i++) await page.mouse.wheel(0, 400);
   }
   await page.waitForTimeout(6000);
   await canvas.screenshot({ path: `${DIR}/ctx-03-zoomed-out-x2.png` });
