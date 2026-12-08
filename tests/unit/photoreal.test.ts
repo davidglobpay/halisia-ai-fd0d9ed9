@@ -59,3 +59,15 @@ describe("objects the path tracer cannot read", () => {
     expect(unsupportedForTracing(new THREE.Group())).toBe(false);
   });
 });
+
+describe("path tracing sky", () => {
+  it("is bluer overhead and darker below than the haze", async () => {
+    const THREE = await import("three");
+    const { skyColours } = await import("@/components/halisia/model-lab/site/photoreal");
+    const haze = new THREE.Color(0xc9d7e3);
+    const { top, bottom } = skyColours(haze);
+    expect(top.b).toBeGreaterThan(top.r);
+    expect(bottom.r).toBeLessThan(haze.r);
+    expect(skyColours(null).top.b).toBeGreaterThan(0);
+  });
+});
