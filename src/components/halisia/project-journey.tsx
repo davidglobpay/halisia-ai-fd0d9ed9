@@ -22,6 +22,8 @@ import {
   setStepStatus,
   updateCustomTask,
 } from "@/lib/project-tasks";
+import { listProjectApprovals } from "@/lib/project-approvals";
+import { stepsFromApprovals } from "@/lib/approvals";
 
 const STATUS_TONE: Record<TaskStatus, string> = {
   todo: "text-muted-foreground",
@@ -45,13 +47,25 @@ export function ProjectJourney({
     queryKey: ["project-tasks", projectId],
     queryFn: () => listProjectTasks(projectId),
   });
+  const approvalsQ = useQuery({
+    queryKey: ["project-approvals", projectId],
+    queryFn: () => listProjectApprovals(projectId),
+  });
   const [error, setError] = useState<string | null>(null);
   const [openPhase, setOpenPhase] = useState<string | null>(null);
   const [newTask, setNewTask] = useState("");
 
   const rows = useMemo(() => tasksQ.data?.rows ?? [], [tasksQ.data]);
   const available = tasksQ.data?.available ?? false;
-  const states = useMemo(() => resolveSteps(savedStepStatuses(rows), signals), [rows, signals]);
+  const approvalRows = approvalsQ.data?.rows;
+  const states = useMemo(
+    () =>
+      resolveSteps(savedStepStatuses(rows), signals, {
+        statuses: stepsFromApprovals(approvalRows ?? []),
+        via: "approvals tracker",
+      }),
+    [rows, signals, approvalRows],
+  );
   const progress = phaseProgress(states);
   const overall = overallProgress(states);
   const current = currentPhase(states);
@@ -303,7 +317,7 @@ function StepRow({
   onStatus: (s: TaskStatus) => void;
   onReset: () => void;
 }) {
-  const { step, status, detected } = state;
+  const { step, status, detected, via } = state;
   return (
     <li className="flex flex-col gap-2 py-2.5 sm:flex-row sm:items-start sm:justify-between">
       <div className="min-w-0">
@@ -321,7 +335,7 @@ function StepRow({
           )}
           {detected && (
             <span className="rounded-full border border-emerald-400/30 px-1.5 text-[10px] font-normal text-emerald-200">
-              detected
+              {via ? `from ${via}` : "detected"}
             </span>
           )}
         </p>

@@ -44,13 +44,16 @@ export type TaskList = {
 };
 
 /** Postgres "undefined table" or PostgREST "not in schema cache". */
-export function isMissingTable(error: { code?: string; message?: string } | null): boolean {
+export function isMissingTable(
+  error: { code?: string; message?: string } | null,
+  table = "project_tasks",
+): boolean {
   if (!error) return false;
+  const msg = error.message ?? "";
   return (
     error.code === "42P01" ||
     error.code === "PGRST205" ||
-    (/project_tasks/.test(error.message ?? "") &&
-      /does not exist|schema cache/.test(error.message ?? ""))
+    (msg.includes(table) && /does not exist|schema cache/.test(msg))
   );
 }
 

@@ -460,23 +460,30 @@ export function phaseOfStep(key: string): JourneyPhase | undefined {
 export type StepState = {
   step: JourneyStep;
   status: TaskStatus;
-  /** True when the status comes from a project signal, not a saved choice. */
+  /** True when the status comes from a project signal or tracker, not a saved choice. */
   detected: boolean;
+  /** Where a detected status came from, e.g. "approvals tracker". */
+  via?: string;
 };
 
 /**
- * The status of every step. A saved choice always wins; otherwise a step whose
- * signal is present reads as done ("detected"), and the rest are to do.
+ * The status of every step. A saved choice always wins; then a status from a
+ * linked tracker (such as approvals); then a step whose signal is present
+ * reads as done ("detected"); the rest are to do.
  */
 export function resolveSteps(
   saved: ReadonlyMap<string, TaskStatus>,
   signals: ProjectSignals,
+  linked?: { statuses: ReadonlyMap<string, TaskStatus>; via: string },
 ): Map<string, StepState> {
   const out = new Map<string, StepState>();
   for (const step of ALL_STEPS) {
     const own = saved.get(step.key);
+    const fromTracker = linked?.statuses.get(step.key);
     if (own) {
       out.set(step.key, { step, status: own, detected: false });
+    } else if (fromTracker) {
+      out.set(step.key, { step, status: fromTracker, detected: true, via: linked!.via });
     } else if (step.detect && signalOn(signals, step.detect)) {
       out.set(step.key, { step, status: "done", detected: true });
     } else {
