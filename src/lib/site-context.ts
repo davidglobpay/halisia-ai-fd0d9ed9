@@ -95,9 +95,42 @@ export function heightAt(t: TerrainGrid | null, x: number, z: number): number {
   return bilinear(t.heights, t.n, row, col);
 }
 
-export type HeightSource = "height" | "levels" | "default";
+export type HeightSource = "height" | "levels" | "type" | "default";
 
-/** Building height from OSM tags: `height`, else `building:levels` × 3 m, else 3 m. */
+/**
+ * Typical heights for building types that are rarely a single storey, used
+ * only when OpenStreetMap records no height or levels. An estimate, shown as
+ * such; houses and untyped buildings keep the single-storey default.
+ */
+export const TYPE_HEIGHT_M: Record<string, number> = {
+  apartments: 12,
+  flats: 12,
+  dormitory: 9,
+  hotel: 12,
+  commercial: 9,
+  office: 12,
+  retail: 6,
+  supermarket: 7,
+  mall: 9,
+  hospital: 9,
+  school: 6,
+  college: 7,
+  university: 9,
+  church: 10,
+  cathedral: 15,
+  mosque: 10,
+  temple: 8,
+  industrial: 8,
+  warehouse: 8,
+  factory: 9,
+  stadium: 15,
+  water_tower: 15,
+};
+
+/**
+ * Building height from OSM tags: `height`, else `building:levels` × 3 m,
+ * else a typical height for the building type (estimated), else 3 m.
+ */
 export function buildingHeightM(tags: Record<string, string | undefined> | undefined): {
   heightM: number;
   source: HeightSource;
@@ -109,6 +142,8 @@ export function buildingHeightM(tags: Record<string, string | undefined> | undef
   if (Number.isFinite(levels) && levels > 0) {
     return { heightM: clamp(levels * METRES_PER_LEVEL), source: "levels" };
   }
+  const typical = TYPE_HEIGHT_M[(tags?.building ?? "").trim().toLowerCase()];
+  if (typical) return { heightM: typical, source: "type" };
   return { heightM: BUILDING_DEFAULT_HEIGHT_M, source: "default" };
 }
 
@@ -220,6 +255,9 @@ export function parseOverpassInfrastructure(
 
 /** Plain summary for the legend: how many heights were recorded vs defaulted. */
 export function buildingHeightSummary(buildings: readonly NearbyBuilding[]) {
-  const recorded = buildings.filter((b) => b.heightSource !== "default").length;
+  // Only mapped heights and levels count as recorded; type estimates do not.
+  const recorded = buildings.filter(
+    (b) => b.heightSource === "height" || b.heightSource === "levels",
+  ).length;
   return { total: buildings.length, recorded, defaulted: buildings.length - recorded };
 }
