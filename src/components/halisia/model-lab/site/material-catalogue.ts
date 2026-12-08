@@ -164,7 +164,7 @@ export const FINISHES: Finish[] = [
   },
   {
     key: "marble",
-    label: "Polished marble",
+    label: "Polished marble tiles (beige)",
     group: "Floors",
     polyhaven: "marble_01",
     tileM: 1.2,

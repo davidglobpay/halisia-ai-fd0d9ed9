@@ -457,6 +457,8 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     controls.enableDamping = !reducedMotion;
     controls.target.set(0, 1.2, 0);
     controls.maxPolarAngle = Math.PI / 2 - 0.03;
+    // Far enough to take in the surrounding hills, near enough to stay out of the haze.
+    controls.maxDistance = 650;
     controls.autoRotateSpeed = 0.5;
 
     const hemi = new THREE.HemisphereLight(0xdfe9ff, 0x6b5b40, 0.5);

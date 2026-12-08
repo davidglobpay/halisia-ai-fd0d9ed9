@@ -38,6 +38,25 @@ export type PhotorealRig = {
   camera: THREE.PerspectiveCamera;
 };
 
+/**
+ * Objects the path tracer cannot read: custom-shader meshes (the procedural
+ * sky dome), points, lines and sprites. They are hidden while it renders; the
+ * photographed sky environment lights and backs the picture instead.
+ */
+export function unsupportedForTracing(o: THREE.Object3D): boolean {
+  const any = o as THREE.Object3D & {
+    isMesh?: boolean;
+    isPoints?: boolean;
+    isLine?: boolean;
+    isSprite?: boolean;
+    material?: THREE.Material | THREE.Material[];
+  };
+  if (any.isPoints || any.isLine || any.isSprite) return true;
+  if (!any.isMesh || !any.material) return false;
+  const mats = Array.isArray(any.material) ? any.material : [any.material];
+  return mats.some((m) => !((m as THREE.MeshStandardMaterial).color instanceof THREE.Color));
+}
+
 export type PhotorealProgress = { samples: number; target: number; stage: "prepare" | "render" };
 
 /**
@@ -100,6 +119,11 @@ export async function renderPhotoreal(
   renderer.setSize(W, H, false);
   // Fog is a raster effect; the path tracer works in clear air.
   scene.fog = null;
+  const hidden: THREE.Object3D[] = [];
+  scene.traverse((o) => {
+    if (o.visible && unsupportedForTracing(o)) hidden.push(o);
+  });
+  for (const o of hidden) o.visible = false;
 
   const pt = new WebGLPathTracer(renderer);
   try {
@@ -144,6 +168,7 @@ export async function renderPhotoreal(
     return blob;
   } finally {
     pt.dispose();
+    for (const o of hidden) o.visible = true;
     scene.fog = prevFog;
     renderer.setPixelRatio(prevRatio);
     renderer.setSize(prevSize.x, prevSize.y, false);

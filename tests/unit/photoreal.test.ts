@@ -43,3 +43,19 @@ describe("vendored path tracer", () => {
     expect(cam.fStop).toBe(2.8);
   });
 });
+
+describe("objects the path tracer cannot read", () => {
+  it("hides custom-shader meshes, points and lines but keeps normal meshes", async () => {
+    const THREE = await import("three");
+    const { unsupportedForTracing } = await import("@/components/halisia/model-lab/site/photoreal");
+    const box = new THREE.BoxGeometry();
+    expect(unsupportedForTracing(new THREE.Mesh(box, new THREE.MeshStandardMaterial()))).toBe(
+      false,
+    );
+    expect(unsupportedForTracing(new THREE.Mesh(box, new THREE.MeshBasicMaterial()))).toBe(false);
+    expect(unsupportedForTracing(new THREE.Mesh(box, new THREE.ShaderMaterial()))).toBe(true);
+    expect(unsupportedForTracing(new THREE.Points(box))).toBe(true);
+    expect(unsupportedForTracing(new THREE.Line(box))).toBe(true);
+    expect(unsupportedForTracing(new THREE.Group())).toBe(false);
+  });
+});
