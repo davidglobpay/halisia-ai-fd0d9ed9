@@ -1,0 +1,93 @@
+[
+ {
+  "shot": "site-exterior",
+  "ok": true
+ },
+ {
+  "burst": "site-orbit",
+  "frames": 60
+ },
+ {
+  "shot": "site-exterior-2",
+  "ok": true
+ },
+ {
+  "shot": "site-dusk",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "shot": "site-lighting-on",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "click": "button:has-text(\"See inside\")",
+  "err": "TimeoutError: locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:has-text(\"See inside\")').first()\n    - locator resolved to <butt"
+ },
+ {
+  "shot": "site-inside",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "burst": "site-inside-orbit",
+  "frames": 40
+ },
+ {
+  "shot": "site-inside-2",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "click": "button:has-text(\"Put the roof back\")",
+  "err": "TimeoutError: locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:has-text(\"Put the roof back\")').first()\n"
+ },
+ {
+  "panel": "site-lighting",
+  "err": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('[data-testid=\""
+ },
+ {
+  "panel": "site-photoreal",
+  "err": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('[data-testid=\""
+ },
+ {
+  "panel": "site-simulations",
+  "err": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('[data-testid=\""
+ },
+ {
+  "panel": "material-studio-canvas",
+  "err": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('[data-testid=\""
+ },
+ {
+  "panel": "site-relief",
+  "err": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('[data-testid=\""
+ },
+ {
+  "panel": "site-neighbours",
+  "err": "TimeoutError: locator.scrollIntoViewIfNeeded: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('[data-testid=\""
+ },
+ {
+  "shot": "site-viewer-0",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "shot": "site-viewer-1",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "shot": "site-viewer-2",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "shot": "site-viewer-3",
+  "ok": true
+ },
+ {
+  "shot": "site-viewer-4",
+  "ok": true
+ }
+]
