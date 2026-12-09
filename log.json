@@ -1,0 +1,101 @@
+[
+ {
+  "shot": "m-home",
+  "ok": true
+ },
+ {
+  "shot": "m-home-0",
+  "ok": true
+ },
+ {
+  "shot": "m-home-1",
+  "ok": true
+ },
+ {
+  "shot": "m-home-2",
+  "ok": true
+ },
+ {
+  "shot": "m-home-3",
+  "ok": true
+ },
+ {
+  "shot": "m-passport",
+  "ok": true
+ },
+ {
+  "shot": "m-passport-0",
+  "ok": true
+ },
+ {
+  "shot": "m-passport-1",
+  "ok": true
+ },
+ {
+  "shot": "m-passport-2",
+  "ok": true
+ },
+ {
+  "shot": "m-passport-3",
+  "ok": true
+ },
+ {
+  "shot": "m-marketplace",
+  "ok": true
+ },
+ {
+  "shot": "m-marketplace-0",
+  "ok": true
+ },
+ {
+  "shot": "m-marketplace-1",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "shot": "m-marketplace-2",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "shot": "m-marketplace-3",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "shot": "m-site",
+  "ok": true
+ },
+ {
+  "shot": "m-site-0",
+  "ok": true
+ },
+ {
+  "shot": "m-site-1",
+  "ok": true
+ },
+ {
+  "shot": "m-site-2",
+  "ok": true
+ },
+ {
+  "shot": "m-site-3",
+  "ok": true
+ },
+ {
+  "shot": "m-plot",
+  "ok": true
+ },
+ {
+  "shot": "m-plot-0",
+  "ok": true
+ },
+ {
+  "shot": "m-plot-1",
+  "ok": true
+ },
+ {
+  "shot": "m-plot-2",
+  "ok": true
+ }
+]
