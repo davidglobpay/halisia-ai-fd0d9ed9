@@ -1,0 +1,30 @@
+{
+ "url": "https://halisia-ai.lovable.app/compare-locations",
+ "title": "Compare Locations — HALISIA.AI",
+ "h": [
+  "Compare two locations",
+  "Service pricing · Kenya pilot",
+  "Investment comparison report"
+ ],
+ "buttons": [
+  "More",
+  "Investor",
+  "Home buyer",
+  "Farmer",
+  "Developer",
+  "Business",
+  "Compare",
+  "Paid activation pending",
+  "?"
+ ],
+ "height": 1730,
+ "testids": [
+  "globe-backdrop",
+  "sign-in-prompt",
+  "cmp-form",
+  "cmp-input-a",
+  "cmp-input-b",
+  "cmp-run"
+ ],
+ "text": "HALISIA·AI Home Explore map Buy land Title deed Compare places Find experts My reports My dashboard More LAND INTELLIGENCE · KENYA Sign in Sign in free to continue — Location comparisons need an account. Sign in free to continue Back to Explore Compare two locations Reads each location and compares the modules HALISIA can measure. Modules with no data behind them are shown as not assessed for both, never as a score. Investor Home buyer Farmer Developer Business LOCATION A LOCATION B Compare Enter two locations to see their readings side by side. Location A not set. Location B not set. Service pricing · Kenya pilot Payment integration and live activation pending Suggested launch prices in KES, with a separately set USD price for payment by card from outside Kenya. No charge is collected here. Current beta access stays free; paid benefits are activated only after delivery and billing are ready. Investment comparison report KES 790 per comparison, up to 3 locations USD 8 per comparison, up to 3 locations paying by card from outside Kenya Proposed consolidated decision report using available evidence. Interactive comparisons and current beta exports remain free. Paid report packaging and entitlement pending. Paid activation pending These are HALISIA service prices. Government charges, legal or survey fees, third-party work, travel and construction costs are separate. The USD figure is set separately and is not a live conversion of the shilling figure. Final tax-inclusive payable totals must be confirmed before payment activation. View all pricing and Scout costs ?"
+}

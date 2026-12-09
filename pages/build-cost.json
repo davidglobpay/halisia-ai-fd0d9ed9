@@ -1,0 +1,28 @@
+{
+ "url": "https://halisia-ai.lovable.app/build-cost",
+ "title": "Build cost calculator — HALISIA",
+ "h": [
+  "Build cost calculator",
+  "Best option at national prices (3br, Basic finish)",
+  "CHECK BEFORE YOU CHOOSE"
+ ],
+ "buttons": [
+  "More",
+  "?"
+ ],
+ "height": 1080,
+ "testids": [
+  "globe-backdrop",
+  "build-cost-page",
+  "bc-place-on-plot",
+  "bc-view-3d",
+  "bc-typology",
+  "bc-structure",
+  "bc-finish",
+  "bc-county",
+  "bc-area",
+  "bc-recommendation",
+  "bc-checks"
+ ],
+ "text": "HALISIA·AI Home Explore map Buy land Title deed Compare places Find experts My reports My dashboard More LAND INTELLIGENCE · KENYA Sign in COST INTELLIGENCE Build cost calculator Line-item bill of quantities costed from observed material prices. Unpriced lines are greyed out, never estimated; no total is shown unless at least 90% of the BoQ is priced. Place this house on your plot Schematic massing on satellite imagery of your last Passport point; drag and rotate it. View in 3D Schematic massing on terrain at your last Passport location — illustrative only. Typology Bedsitter 1br 2br 3br 4br 5br 6br Structure 20 ft container 40 ft container Masonry stone Hollow block Precast panels EPS (Styrofoam) panels Finish Basic Standard Premium County (pricing) National fallback Mombasa Kwale Kilifi Tana River Lamu Taita Taveta Garissa Wajir Mandera Marsabit Isiolo Meru Tharaka Nithi Embu Kitui Machakos Makueni Nyandarua Nyeri Kirinyaga Murang'a Kiambu Turkana West Pokot Samburu Trans Nzoia Uasin Gishu Elgeyo Marakwet Nandi Baringo Laikipia Nakuru Narok Kajiado Kericho Bomet Kakamega Vihiga Bungoma Busia Siaya Kisumu Homa Bay Migori Kisii Nyamira Nairobi Floor area (m²) Loading BoQ… Best option at national prices (3br, Basic finish) Comparing building systems… CHECK BEFORE YOU CHOOSE Reading the ground around your point… Totals cover only the listed lines. Basic templates leave out plastering, ceilings, floor finishes, electrical cable and fittings, external works, approvals and contractor margin. Market estimate, not a valuation or a contractor's quote. Computed only from observed prices in the cost database. ?"
+}

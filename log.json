@@ -1,0 +1,345 @@
+[
+ {
+  "shot": "home",
+  "ok": true
+ },
+ {
+  "shot": "home-0",
+  "ok": true
+ },
+ {
+  "shot": "home-1",
+  "ok": true
+ },
+ {
+  "shot": "home-2",
+  "ok": true
+ },
+ {
+  "shot": "home-3",
+  "ok": true
+ },
+ {
+  "shot": "home-4",
+  "ok": true
+ },
+ {
+  "shot": "home-5",
+  "ok": true
+ },
+ {
+  "shot": "home-6",
+  "ok": true
+ },
+ {
+  "shot": "home-7",
+  "ok": true
+ },
+ {
+  "shot": "home-8",
+  "ok": true
+ },
+ {
+  "shot": "explore",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "shot": "explore-0",
+  "ok": true
+ },
+ {
+  "shot": "explore-1",
+  "ok": true
+ },
+ {
+  "shot": "explore-2",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "shot": "explore-3",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "shot": "explore-4",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "shot": "explore-karen",
+  "ok": true
+ },
+ {
+  "shot": "explore-karen-0",
+  "ok": true
+ },
+ {
+  "shot": "explore-karen-1",
+  "ok": true
+ },
+ {
+  "shot": "explore-karen-2",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "shot": "explore-karen-3",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "shot": "explore-karen-4",
+  "ok": false,
+  "err": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+ },
+ {
+  "shot": "passport",
+  "ok": true
+ },
+ {
+  "shot": "passport-0",
+  "ok": true
+ },
+ {
+  "shot": "passport-1",
+  "ok": true
+ },
+ {
+  "shot": "passport-2",
+  "ok": true
+ },
+ {
+  "shot": "report",
+  "ok": true
+ },
+ {
+  "shot": "report-0",
+  "ok": true
+ },
+ {
+  "shot": "report-1",
+  "ok": true
+ },
+ {
+  "shot": "report-2",
+  "ok": true
+ },
+ {
+  "shot": "report-3",
+  "ok": true
+ },
+ {
+  "shot": "report-4",
+  "ok": true
+ },
+ {
+  "shot": "title-deed",
+  "ok": true
+ },
+ {
+  "shot": "title-deed-0",
+  "ok": true
+ },
+ {
+  "shot": "title-deed-1",
+  "ok": true
+ },
+ {
+  "shot": "land-transfer",
+  "ok": true
+ },
+ {
+  "shot": "land-transfer-0",
+  "ok": true
+ },
+ {
+  "shot": "land-transfer-1",
+  "ok": true
+ },
+ {
+  "shot": "land-transfer-2",
+  "ok": true
+ },
+ {
+  "shot": "compare-locations",
+  "ok": true
+ },
+ {
+  "shot": "compare-locations-0",
+  "ok": true
+ },
+ {
+  "shot": "compare-locations-1",
+  "ok": true
+ },
+ {
+  "shot": "compare",
+  "ok": true
+ },
+ {
+  "shot": "compare-0",
+  "ok": true
+ },
+ {
+  "shot": "compare-1",
+  "ok": true
+ },
+ {
+  "shot": "marketplace",
+  "ok": true
+ },
+ {
+  "shot": "marketplace-0",
+  "ok": true
+ },
+ {
+  "shot": "marketplace-1",
+  "ok": true
+ },
+ {
+  "shot": "marketplace-2",
+  "ok": true
+ },
+ {
+  "shot": "marketplace-3",
+  "ok": true
+ },
+ {
+  "shot": "marketplace-4",
+  "ok": true
+ },
+ {
+  "shot": "connections",
+  "ok": true
+ },
+ {
+  "shot": "connections-0",
+  "ok": true
+ },
+ {
+  "shot": "connections-1",
+  "ok": true
+ },
+ {
+  "shot": "budget",
+  "ok": true
+ },
+ {
+  "shot": "budget-0",
+  "ok": true
+ },
+ {
+  "shot": "build-cost",
+  "ok": true
+ },
+ {
+  "shot": "build-cost-0",
+  "ok": true
+ },
+ {
+  "shot": "design-studio",
+  "ok": true
+ },
+ {
+  "shot": "design-studio-0",
+  "ok": true
+ },
+ {
+  "shot": "design-studio-1",
+  "ok": true
+ },
+ {
+  "shot": "design-studio-2",
+  "ok": true
+ },
+ {
+  "shot": "design-studio-3",
+  "ok": true
+ },
+ {
+  "shot": "design-studio-4",
+  "ok": true
+ },
+ {
+  "shot": "plot-planner",
+  "ok": true
+ },
+ {
+  "shot": "plot-planner-0",
+  "ok": true
+ },
+ {
+  "shot": "plot-planner-1",
+  "ok": true
+ },
+ {
+  "shot": "spatial",
+  "ok": true
+ },
+ {
+  "shot": "spatial-0",
+  "ok": true
+ },
+ {
+  "shot": "spatial-1",
+  "ok": true
+ },
+ {
+  "shot": "pulse",
+  "ok": true
+ },
+ {
+  "shot": "pulse-0",
+  "ok": true
+ },
+ {
+  "shot": "county-nairobi",
+  "ok": true
+ },
+ {
+  "shot": "county-nairobi-0",
+  "ok": true
+ },
+ {
+  "shot": "county-nairobi-1",
+  "ok": true
+ },
+ {
+  "shot": "county-nairobi-2",
+  "ok": true
+ },
+ {
+  "shot": "county-nairobi-3",
+  "ok": true
+ },
+ {
+  "shot": "county-nairobi-4",
+  "ok": true
+ },
+ {
+  "shot": "pricing",
+  "ok": true
+ },
+ {
+  "shot": "pricing-0",
+  "ok": true
+ },
+ {
+  "shot": "pricing-1",
+  "ok": true
+ },
+ {
+  "shot": "pricing-2",
+  "ok": true
+ },
+ {
+  "shot": "pricing-3",
+  "ok": true
+ },
+ {
+  "shot": "pricing-4",
+  "ok": true
+ }
+]

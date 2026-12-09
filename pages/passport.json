@@ -1,0 +1,53 @@
+{
+ "url": "https://halisia-ai.lovable.app/passport?lat=-1.3197&lng=36.7076&ref=&label=&source=&status=approximate&gt=&county=&noloc=",
+ "title": "Land Passport — HALISIA AI",
+ "h": [
+  "-1.31970, 36.70760",
+  "Service pricing · Kenya pilot",
+  "Land Passport report",
+  "Detailed due-diligence dossier"
+ ],
+ "buttons": [
+  "More",
+  "Map",
+  "Satellite",
+  "Street View",
+  "Download visual Passport PDF",
+  "Listen",
+  "Satellite",
+  "Map",
+  "Terrain",
+  "Loading map image… Satellite context · zoom 18",
+  "Paid activation pending",
+  "Paid activation pending",
+  "?"
+ ],
+ "height": 2783,
+ "testids": [
+  "globe-backdrop",
+  "land-passport-page",
+  "view-land-passport",
+  "county-intelligence",
+  "open-design-studio",
+  "open-plot-planner",
+  "passport-findings-count",
+  "map-view",
+  "map-dock",
+  "map-dock-layers",
+  "map-dock-zoom-in",
+  "map-dock-zoom-out",
+  "map-dock-recenter",
+  "map-dock-fullscreen",
+  "passport-map-evidence",
+  "passport-pdf",
+  "evidence-ledger",
+  "evidence-row",
+  "map-evidence-preview",
+  "location-status",
+  "location-confidence",
+  "land-price-panel",
+  "evidence-row",
+  "evidence-row"
+ ],
+ "text": "HALISIA·AI Home Explore map Buy land Title deed Compare places Find experts My reports My dashboard More LAND INTELLIGENCE · KENYA Sign in Back to Explore LAND PASSPORT -1.31970, 36.70760 Nairobi County → Kenya VIEW LAND PASSPORT COUNTY INTELLIGENCE · NAIROBI Place a 3D development concept Place a house on this plot 3 sourced findings Map Satellite Street View Opening map… Located findings include satellite, map and terrain images directly in their data tiles below. Reference imagery does not confirm ownership, legal access or surveyed boundaries. Download visual Passport PDF Evidence ledger 1/13 sources answered 01 Identity & position SOURCE DATA Location status Approximate / geocoded location County Nairobi (code 47) Source Not stated Opened — Coordinates USER / SELLER PROVIDED LOW Listen -1.319700, 36.707600 Submitted information · independent check needed Satellite Map Terrain Loading map image… Satellite context · zoom 18 User-supplied point · -1.31970, 36.70760 Tiles © Esri, Maxar Imagery capture date unavailable. The pin marks the recorded coordinate, not a verified parcel. This view does not independently confirm the written finding. Select the image to inspect its location on the main map. Accuracy unavailable · Capture date unavailable Supplied Passport point only; not independently established as a parcel, survey or ownership record. Does not confirm title, ownership or surveyed boundaries. Land-use considerations Evidence & use LOCATION CONFIDENCE 30% — Approximate / geocoded location Source: Not stated · may be off by ~3 km This is not a surveyed parcel position or boundary. Indicative confidence, not a measured error. OBSERVED LAND PRICES Loading observations… 02 Administrative context SOURCE DATA Service pricing · Kenya pilot Payment integration and live activation pending Suggested launch prices in KES, with a separately set USD price for payment by card from outside Kenya. No charge is collected here. Current beta access stays free; paid benefits are activated only after delivery and billing are ready. Land Passport report KES 490 per location USD 5 per location paying by card from outside Kenya Evidence-labelled PDF with available sources, risks and data gaps. Location profile and current beta PDF tools remain free. Beta report available; paid entitlement pending. Paid activation pending Detailed due-diligence dossier KES 1,490 per location USD 14 per location paying by card from outside Kenya Proposed deeper environmental, legal-context "
+}
