@@ -1,0 +1,29 @@
+{
+ "url": "https://halisia-ai.lovable.app/dashboard",
+ "title": "My dashboard · HALISIA AI",
+ "h": [
+  "My dashboard",
+  "SAVED LOCATIONS",
+  "SAVED LISTINGS",
+  "COMPARISONS",
+  "REPORTS",
+  "RECOMMENDATIONS",
+  "NEWS PREFERENCES & ALERTS",
+  "RECENT ACTIVITY",
+  "SAVED PROJECT MATCHES",
+  "MY PROFESSIONAL INQUIRIES"
+ ],
+ "buttons": [
+  "More",
+  "Sign out",
+  "Sign outdemo@example.com",
+  "General",
+  "?"
+ ],
+ "height": 1187,
+ "testids": [
+  "globe-backdrop",
+  "dashboard-views"
+ ],
+ "text": "HALISIA·AI Home Explore map Buy land Title deed Compare places Find experts My reports My dashboard More LAND INTELLIGENCE · KENYA Projects Saved Account Sign out HALISIA AI My dashboard Shaped by the roles on your account. Account & roles New listing General Add roles to unlock more views → Halisia Connections Find architects, engineers, surveyors, lawyers and contractors — matched to your project. Financing tracker Manage loan applications with lender-ready AI summaries. Seller tools Lead quality, views, saves, inquiry trends and suggested follow-ups. Rentals & renter match Vacancy details plus consent-based matches you control. SAVED LOCATIONS Open saved → Save a location from Explore to track it here. SAVED LISTINGS Nothing saved from the marketplace yet. COMPARISONS Compare → Put two locations side by side on scores, climate, terrain and amenities. REPORTS Reports → Generate and share PDF intelligence dossiers for any parcel. RECOMMENDATIONS Favourite a few places and Halisia will surface similar counties and listings. NEWS PREFERENCES & ALERTS Manage → Choose topics and whether alerts reach you by email, in-app, or both. RECENT ACTIVITY No activity recorded yet. SAVED PROJECT MATCHES Match a team → Describe a project in Connections and save the recommended team here. MY PROFESSIONAL INQUIRIES Find a pro → Contact requests you send to professionals are tracked here. ?"
+}

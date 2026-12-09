@@ -1,0 +1,150 @@
+[
+ {
+  "shot": "auth-dashboard",
+  "ok": true
+ },
+ {
+  "shot": "auth-dashboard-0",
+  "ok": true
+ },
+ {
+  "shot": "auth-dashboard-1",
+  "ok": true
+ },
+ {
+  "shot": "auth-projects",
+  "ok": true
+ },
+ {
+  "shot": "auth-projects-0",
+  "ok": true
+ },
+ {
+  "shot": "auth-projects-1",
+  "ok": true
+ },
+ {
+  "shot": "auth-project",
+  "ok": true
+ },
+ {
+  "shot": "auth-project-0",
+  "ok": true
+ },
+ {
+  "shot": "auth-project-1",
+  "ok": true
+ },
+ {
+  "shot": "auth-project-2",
+  "ok": true
+ },
+ {
+  "shot": "auth-project-3",
+  "ok": true
+ },
+ {
+  "shot": "auth-project-4",
+  "ok": true
+ },
+ {
+  "shot": "auth-financing",
+  "ok": true
+ },
+ {
+  "shot": "auth-financing-0",
+  "ok": true
+ },
+ {
+  "shot": "auth-financing-1",
+  "ok": true
+ },
+ {
+  "shot": "auth-pros",
+  "ok": true
+ },
+ {
+  "shot": "auth-pros-0",
+  "ok": true
+ },
+ {
+  "shot": "auth-pros-1",
+  "ok": true
+ },
+ {
+  "shot": "auth-rentals",
+  "ok": true
+ },
+ {
+  "shot": "auth-rentals-0",
+  "ok": true
+ },
+ {
+  "shot": "auth-rentals-1",
+  "ok": true
+ },
+ {
+  "shot": "auth-seller-tools",
+  "ok": true
+ },
+ {
+  "shot": "auth-seller-tools-0",
+  "ok": true
+ },
+ {
+  "shot": "auth-seller-tools-1",
+  "ok": true
+ },
+ {
+  "shot": "auth-sell-new",
+  "ok": true
+ },
+ {
+  "shot": "auth-sell-new-0",
+  "ok": true
+ },
+ {
+  "shot": "auth-sell-new-1",
+  "ok": true
+ },
+ {
+  "shot": "auth-saved",
+  "ok": true
+ },
+ {
+  "shot": "auth-saved-0",
+  "ok": true
+ },
+ {
+  "shot": "auth-saved-1",
+  "ok": true
+ },
+ {
+  "shot": "auth-reports",
+  "ok": true
+ },
+ {
+  "shot": "auth-reports-0",
+  "ok": true
+ },
+ {
+  "shot": "auth-reports-1",
+  "ok": true
+ },
+ {
+  "shot": "auth-scout",
+  "ok": true
+ },
+ {
+  "shot": "auth-scout-0",
+  "ok": true
+ },
+ {
+  "shot": "auth-scout-1",
+  "ok": true
+ },
+ {
+  "burst": "project-scroll",
+  "frames": 110
+ }
+]
