@@ -11,6 +11,9 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg >/dev/null
       - name: Download stock clips
         run: |
@@ -19,14 +22,14 @@ jobs:
             [ -z "$id" ] && continue
             code=$(curl -sL -o out/stock/$id.mp4 -w "%{http_code}" "https://storage.orshot.com/stock/pixabay/video/$id.mp4")
             if [ "$code" = "200" ]; then
-              ffmpeg -v error -y -i out/stock/$id.mp4 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30" -an -c:v libx264 -crf 22 -preset veryfast out/stock/$id.n.mp4 && mv out/stock/$id.n.mp4 out/stock/$id.mp4
+              ffmpeg -nostdin -v error -y -i out/stock/$id.mp4 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30" -an -c:v libx264 -crf 22 -preset veryfast out/stock/$id.n.mp4 && mv out/stock/$id.n.mp4 out/stock/$id.mp4
               echo "$id ok"
             else rm -f out/stock/$id.mp4; echo "$id $code"; fi
           done < tests/capture/stock-ids.txt | tee out/stock/log.txt
       - name: Voice-over
         continue-on-error: true
         run: |
-          pip install -q kokoro soundfile
+          pip install -q "kokoro>=0.9.4" soundfile
           mkdir -p out/vo
           python tests/capture/vo.py tests/capture/vo-lines.json out/vo
       - name: Push to output branch
