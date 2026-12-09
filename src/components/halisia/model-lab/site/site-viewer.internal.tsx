@@ -63,6 +63,8 @@ import { canGzip, gzipBytes, withJpegTextures } from "@/lib/compress";
 import { DEFAULT_LIGHTING, LightingRig, type LightingState } from "./lighting-rig";
 import { LightingPanel } from "./lighting-panel";
 import { MaterialStudio } from "./material-studio";
+import { PhotorealPanel, type PhotorealJob } from "./photoreal-panel";
+import { renderPhotoreal, type PhotorealQuality, type PhotorealSize } from "./photoreal";
 import {
   LANDING_TOP_M,
   buildEntryStair,
@@ -291,6 +293,8 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
   /** A film or 360° export in progress; the live view pauses while it renders. */
   const [filmJob, setFilmJob] = useState<FilmJob>(null);
   const [simMsg, setSimMsg] = useState<string | null>(null);
+  const [photoJob, setPhotoJob] = useState<PhotorealJob>(null);
+  const [photoMsg, setPhotoMsg] = useState<string | null>(null);
   const [busy3d, setBusy3d] = useState(false);
   const [rigCounts, setRigCounts] = useState<ReturnType<LightingRig["counts"]> | null>(null);
   const exportingRef = useRef(false);
@@ -1238,6 +1242,61 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     [fileBase],
   );
 
+  /* ---------------- photoreal (path traced) picture */
+  const makePhotoreal = useCallback(
+    async (o: {
+      size: PhotorealSize;
+      quality: PhotorealQuality;
+      cinematic: boolean;
+      format: "jpeg" | "webp";
+    }) => {
+      const e = eng.current;
+      if (!e?.built || e.renderer.xr.isPresenting) return;
+      stopTour();
+      const ctl = new AbortController();
+      filmAbort.current = ctl;
+      const started = performance.now();
+      setPhotoMsg(null);
+      setPhotoJob({ progress: null, elapsedS: 0 });
+      exportingRef.current = true;
+      // Focus where the camera looks: the orbit target, or 4 m ahead when walking.
+      const focusM =
+        modeRef.current === "orbit" ? e.camera.position.distanceTo(e.controls.target) : 4;
+      try {
+        const blob = await renderPhotoreal(e, {
+          width: o.size.width,
+          height: o.size.height,
+          quality: o.quality,
+          cinematic: o.cinematic,
+          focusM,
+          format: o.format,
+          signal: ctl.signal,
+          onProgress: (p) =>
+            setPhotoJob({ progress: p, elapsedS: (performance.now() - started) / 1000 }),
+        });
+        const ext = blob.type === "image/webp" ? "webp" : "jpg";
+        deliverBlob(blob, `${fileBase}-photoreal-${o.size.key}.${ext}`);
+        setPhotoMsg(
+          `Saved the photoreal picture (${(blob.size / 1e6).toFixed(1)} MB, ${Math.round(
+            (performance.now() - started) / 1000,
+          )} s).`,
+        );
+      } catch (err) {
+        if ((err as Error)?.name !== "AbortError") console.error("Photoreal render failed", err);
+        setPhotoMsg(
+          (err as Error)?.name === "AbortError"
+            ? "Render cancelled."
+            : `The photoreal render could not finish: ${(err as Error)?.message ?? "unknown error"}`,
+        );
+      } finally {
+        exportingRef.current = false;
+        filmAbort.current = null;
+        setPhotoJob(null);
+      }
+    },
+    [fileBase, stopTour],
+  );
+
   /* ---------------- films, 360° VR and 3D downloads */
   const makeFilm = useCallback(
     async (preset: FilmPreset) => {
@@ -1944,6 +2003,14 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
         onChange={setLighting}
         night={sun ? sun.el < 4 : false}
         counts={rigCounts}
+      />
+
+      <PhotorealPanel
+        phone={coarse}
+        job={photoJob}
+        message={photoMsg}
+        onRender={(o) => void makePhotoreal(o)}
+        onCancel={() => filmAbort.current?.abort()}
       />
 
       <MaterialStudio />
