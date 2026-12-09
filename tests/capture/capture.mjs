@@ -6,7 +6,7 @@ import { chromium } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 
 const BASE = "https://halisia-ai.lovable.app";
-const OUT = "capture-out";
+const OUT = `capture-out`;
 const SB = "https://nvcxhtdahzcpqijfxbsb.supabase.co";
 const KARAMBA = { lat: -1.3197, lng: 36.7076 };
 const SITE = `/model-lab?type=4br_masonry_stone&lat=-1.319700&lng=36.707600&area=1012`;
@@ -74,6 +74,7 @@ async function scrollBurst(page, name, { frames = 70, step = 22, start = 0, dela
   const dir = `${OUT}/frames/${name}`;
   await mkdir(dir, { recursive: true });
   for (let i = 0; i < frames; i++) {
+    if (late()) break;
     await page.evaluate((y) => window.scrollTo(0, y), start + i * step).catch(() => {});
     await sleep(delay);
     await page
@@ -105,6 +106,7 @@ async function orbitBurst(page, name, { frames = 48, dx = 14, dy = 0, delay = 12
   await page.mouse.move(x, y);
   await page.mouse.down();
   for (let i = 0; i < frames; i++) {
+    if (late()) break;
     x += dx;
     y += dy;
     await page.mouse.move(x, y, { steps: 2 });
@@ -289,10 +291,24 @@ async function mockAuth(context) {
 }
 
 // ---------------------------------------------------------------- run
+const GROUP = process.env.GROUP || "all";
+const DEADLINE = Date.now() + Number(process.env.BUDGET_MIN || 50) * 60000;
+const late = () => Date.now() > DEADLINE;
+async function quiet(context) {
+  await context.addInitScript(() => {
+    try {
+      localStorage.setItem("halisia:navguide:v1:seen", String(Date.now()));
+      for (const id of ["terrain-3d", "plot-planner", "globe", "site-viewer"])
+        localStorage.setItem(`halisia:viewer-guide:${id}:seen`, "1");
+      sessionStorage.setItem("halisia:globe-intro:v1", "1");
+    } catch {}
+  });
+}
 const browser = await chromium.launch({
   args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--enable-webgl"],
 });
 const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, locale: "en-KE", timezoneId: "Africa/Nairobi" });
+await quiet(ctx);
 const page = await ctx.newPage();
 page.on("pageerror", (e) => log.push({ pageerror: String(e).slice(0, 200), url: page.url() }));
 
@@ -319,7 +335,8 @@ const publicPages = [
   ["pricing", "/pricing", 4000],
 ];
 
-for (const [name, path, wait] of publicPages) {
+if (GROUP === "A" || GROUP === "all") for (const [name, path, wait] of publicPages) {
+  if (late()) break;
   await go(page, path, wait);
   await outline(page, name);
   await shot(page, name);
@@ -327,6 +344,7 @@ for (const [name, path, wait] of publicPages) {
 }
 
 // Scroll footage for the video
+if (GROUP === "B" || GROUP === "all") {
 await go(page, "/", 9000);
 await scrollBurst(page, "home-scroll", { frames: 90, step: 24 });
 await go(page, `/passport?lat=${lat}&lng=${lng}`, 14000);
@@ -335,15 +353,20 @@ await go(page, "/marketplace", 8000);
 await scrollBurst(page, "marketplace-scroll", { frames: 60, step: 24 });
 await go(page, "/explore?q=Karen", 9000);
 await scrollBurst(page, "explore-hold", { frames: 30, step: 0, delay: 150 });
+}
 
 // Design studio + plot planner 3D
+if (GROUP === "D" || GROUP === "all") {
 await go(page, `/design-studio?lat=${lat}&lng=${lng}`, 12000);
 await orbitBurst(page, "design-orbit", { frames: 40, dx: 12 });
 await go(page, `/plot-planner?lat=${lat}&lng=${lng}`, 14000);
 await orbitBurst(page, "plot-orbit", { frames: 40, dx: 12 });
 await shot(page, "plot-planner-orbited");
+await sections(page, "plot-planner", 3);
+}
 
 // House-on-site viewer: exterior, orbit, night, inside, finishes, relief
+if (GROUP === "C" || GROUP === "all") {
 await go(page, SITE, 20000);
 await outline(page, "site-viewer");
 await shot(page, "site-exterior");
@@ -356,6 +379,7 @@ try {
   await mkdir(dir, { recursive: true });
   let i = 0;
   for (let h = 7; h <= 19; h += 0.5) {
+    if (late()) break;
     await slider.evaluate((el, v) => {
       const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
       set.call(el, String(v));
@@ -387,9 +411,12 @@ for (const id of ["site-lighting", "site-photoreal", "site-simulations", "materi
   }
 }
 await sections(page, "site-viewer", 8);
+}
 
 // Signed-in pages with the mocked demo session
+if (GROUP === "E" || GROUP === "all") {
 const actx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, locale: "en-KE", timezoneId: "Africa/Nairobi" });
+await quiet(actx);
 await mockAuth(actx);
 const ap = await actx.newPage();
 ap.on("pageerror", (e) => log.push({ pageerror: String(e).slice(0, 200), url: ap.url() }));
@@ -409,13 +436,17 @@ for (const [name, path, wait] of [
   await go(ap, path, wait);
   await outline(ap, `auth-${name}`);
   await shot(ap, `auth-${name}`);
+  if (late()) break;
   await sections(ap, `auth-${name}`, name === "project" ? 12 : 4);
 }
 await go(ap, `/project/${PID}`, 10000);
 await scrollBurst(ap, "project-scroll", { frames: 110, step: 30 });
+}
 
 // Phone views for the vertical cut
+if (GROUP === "F" || GROUP === "all") {
 const mctx = await browser.newContext({ viewport: { width: 430, height: 932 }, deviceScaleFactor: 2.5, isMobile: true, hasTouch: true, locale: "en-KE" });
+await quiet(mctx);
 const mp = await mctx.newPage();
 for (const [name, path, wait] of [
   ["m-home", "/", 9000],
@@ -426,7 +457,9 @@ for (const [name, path, wait] of [
 ]) {
   await go(mp, path, wait);
   await shot(mp, name);
+  if (late()) break;
   await sections(mp, name, 4);
+}
 }
 
 await mkdir(OUT, { recursive: true });
