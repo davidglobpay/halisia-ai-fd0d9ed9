@@ -7,7 +7,15 @@ import { Sky } from "three/examples/jsm/objects/Sky.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 import { getElevationSamples } from "@/lib/elevation.functions";
-import { getNearbyBuildings } from "@/lib/site-buildings.functions";
+import { BUILDINGS_RADIUS_M, getNearbyBuildings } from "@/lib/site-buildings.functions";
+import {
+  browserTileFetcher,
+  CONTEXT_CREDIT,
+  CONTEXT_SPAN_M,
+  groundAtFactory,
+  loadContextTerrain,
+  type ContextTerrain,
+} from "./context-terrain";
 import { toLocalMetres, type InfraLine, type NearbyBuilding } from "@/lib/site-context";
 import { getBuildCost } from "@/lib/cost-intel.functions";
 import { DEFAULT_BUILD_SELECTION, comparisonTotalText, kes } from "@/lib/cost-intel";
@@ -51,8 +59,10 @@ import { tourLength, tourPose, type TourSite } from "./film-tour";
 import { SimulationPanel, type FilmJob } from "./simulation-panel";
 import { recordCanvas, renderFilm, type FilmPreset } from "./sim-export";
 import { bytesToBase64, interactive3dHtml } from "@/lib/interactive-3d";
+import { canGzip, gzipBytes, withJpegTextures } from "@/lib/compress";
 import { DEFAULT_LIGHTING, LightingRig, type LightingState } from "./lighting-rig";
 import { LightingPanel } from "./lighting-panel";
+import { MaterialStudio } from "./material-studio";
 import {
   LANDING_TOP_M,
   buildEntryStair,
@@ -101,6 +111,8 @@ type Engine = {
   neighbours: THREE.Group | null;
   /** Roads, railways and power lines around the site. */
   infra: THREE.Group | null;
+  /** The surrounding 1.6 km of real terrain, when it loaded. */
+  context: THREE.Group | null;
   terrain: SiteTerrain | null;
   yaw: number;
   pitch: number;
@@ -139,7 +151,12 @@ async function loadSiteImagery(lat: number, lng: number): Promise<Imagery> {
   return null;
 }
 
-async function loadSiteImageryAt(lat: number, lng: number, zoom: number): Promise<Imagery> {
+async function loadSiteImageryAt(
+  lat: number,
+  lng: number,
+  zoom: number,
+  spanM = SITE_SPAN_M,
+): Promise<Imagery> {
   const block = imageryTiles(lat, lng, zoom, 2);
   if (!block) return null;
   const mosaic = document.createElement("canvas");
@@ -155,7 +172,7 @@ async function loadSiteImageryAt(lat: number, lng: number, zoom: number): Promis
     mctx.drawImage(img, block.tiles[i].px, block.tiles[i].py, 256, 256);
   });
   if (loaded < block.tiles.length * 0.6) return null;
-  const span = Math.round(SITE_SPAN_M / metresPerPixel(lat, zoom));
+  const span = Math.round(spanM / metresPerPixel(lat, zoom));
   const crop = document.createElement("canvas");
   crop.width = span;
   crop.height = span;
@@ -224,6 +241,11 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
   const [nearbyInfra, setNearbyInfra] = useState<InfraLine[]>([]);
   /** "model": the surroundings drawn in the same style as the house. */
   const [ctxStyle, setCtxStyle] = useState<ContextStyle>("real");
+  /** The land around the plot (1.6 km), and its imagery; null when unavailable. */
+  const [contextTerrain, setContextTerrain] = useState<ContextTerrain | null>(null);
+  const [contextImagery, setContextImagery] = useState<Imagery>(null);
+  /** Surrounding relief exaggeration for readability (1 = true scale). */
+  const [relief, setRelief] = useState(1);
   const [neighbourCount, setNeighbourCount] = useState(0);
   const [imagery, setImagery] = useState<Imagery | "loading">("loading");
   const [mode, setMode] = useState<"orbit" | "walk">("orbit");
@@ -407,7 +429,7 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xc9d7e3);
-    scene.fog = new THREE.Fog(0xc9d7e3, 260, 1500);
+    scene.fog = new THREE.Fog(0xc9d7e3, 320, 2400);
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     pmrem.dispose();
@@ -431,6 +453,8 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     controls.enableDamping = !reducedMotion;
     controls.target.set(0, 1.2, 0);
     controls.maxPolarAngle = Math.PI / 2 - 0.03;
+    // Far enough to take in the surrounding hills, near enough to stay out of the haze.
+    controls.maxDistance = 650;
     controls.autoRotateSpeed = 0.5;
 
     const hemi = new THREE.HemisphereLight(0xdfe9ff, 0x6b5b40, 0.5);
@@ -467,6 +491,7 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
       colliders: [],
       ground: null,
       neighbours: null,
+      context: null,
       infra: null,
       terrain: null,
       yaw: 0,
@@ -766,6 +791,18 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
       if (alive) setTerrain(t);
     });
     if (params.lat !== null && params.lng !== null) {
+      const lat = params.lat;
+      const lng = params.lng;
+      void loadContextTerrain(lat, lng, SITE_SPAN_M / 2, browserTileFetcher)
+        .catch(() => null)
+        .then((c) => {
+          if (alive) setContextTerrain(c);
+        });
+      void loadSiteImageryAt(lat, lng, 16, CONTEXT_SPAN_M)
+        .catch(() => null)
+        .then((img) => {
+          if (alive) setContextImagery(img);
+        });
       void loadSiteImagery(params.lat, params.lng)
         .catch(() => null)
         .then((img) => {
@@ -805,25 +842,28 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
       e.neighbours = null;
     }
     const half = e.built ? Math.max(e.built.lengthM, e.built.widthM) / 2 + 3 : 12;
+    const ground = groundAtFactory(terrain, contextTerrain, relief);
     const list = localNeighbours(
       nearby,
       { lat: params.lat, lng: params.lng },
-      (terrain.kind === "terrain" ? terrain.spanM : SITE_SPAN_M) / 2 - 5,
+      contextTerrain
+        ? BUILDINGS_RADIUS_M - 5
+        : (terrain.kind === "terrain" ? terrain.spanM : SITE_SPAN_M) / 2 - 5,
       { halfX: half, halfZ: half },
     );
     e.neighbours =
       ctxStyle === "model"
         ? buildModelNeighbours(
             list.map((b, i) => ({ id: i, ...b })),
-            (x, z) => heightAt(terrain, x, z),
+            ground,
             "model",
           )
-        : buildNeighbourGroup(list, terrain);
+        : buildNeighbourGroup(list, ground);
     e.scene.add(e.neighbours);
     setNeighbourCount(list.length);
     // The house size only changes the clear zone slightly; terrain and data drive this.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nearby, terrain, ctxStyle]);
+  }, [nearby, terrain, ctxStyle, contextTerrain, relief]);
 
   /* ---------------- roads, railways and power lines (OpenStreetMap) */
   useEffect(() => {
@@ -837,7 +877,9 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     if (!nearbyInfra.length) return;
     const lat = params.lat;
     const lng = params.lng;
-    const half = (terrain.kind === "terrain" ? terrain.spanM : SITE_SPAN_M) / 2 - 2;
+    const half = contextTerrain
+      ? BUILDINGS_RADIUS_M
+      : (terrain.kind === "terrain" ? terrain.spanM : SITE_SPAN_M) / 2 - 2;
     const lines: LocalInfra[] = nearbyInfra
       .map((l) => ({
         id: l.id,
@@ -849,10 +891,43 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
           .filter((p) => Math.abs(p.x) <= half && Math.abs(p.z) <= half),
       }))
       .filter((l) => l.points.length >= 2);
-    e.infra = buildInfrastructure(lines, (x, z) => heightAt(terrain, x, z), ctxStyle);
+    e.infra = buildInfrastructure(
+      lines,
+      groundAtFactory(terrain, contextTerrain, relief),
+      ctxStyle,
+    );
     e.scene.add(e.infra);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nearbyInfra, terrain, ctxStyle]);
+  }, [nearbyInfra, terrain, ctxStyle, contextTerrain, relief]);
+
+  /* ---------------- the land around the plot (1.6 km) */
+  useEffect(() => {
+    const e = eng.current;
+    if (!e || !terrain) return;
+    if (e.context) {
+      e.scene.remove(e.context);
+      disposeSubtree(e.context);
+      e.context = null;
+    }
+    const apron = e.ground?.getObjectByName("apron");
+    if (!contextTerrain) {
+      if (apron) apron.visible = true;
+      return;
+    }
+    e.context = buildContextGround(
+      terrain,
+      contextTerrain,
+      relief,
+      ctxStyle === "model" ? null : contextImagery,
+      e.renderer,
+    );
+    e.scene.add(e.context);
+    // The flat apron would hide valleys: drop it below the lowest surrounding ground.
+    if (apron) {
+      const low = Math.min(...contextTerrain.heights.flat()) * relief;
+      apron.position.y = Math.min(apron.position.y, low - 2);
+    }
+  }, [terrain, contextTerrain, contextImagery, relief, ctxStyle, imagery]);
 
   /* ---------------- ground mesh, then the house on it */
   useEffect(() => {
@@ -1070,9 +1145,12 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     setGlbState("busy");
     setFileError(null);
     try {
-      const glb = (await withOriginAtFloor((root) =>
-        new GLTFExporter().parseAsync(root, { binary: true, maxTextureSize: 1024 }),
-      )) as ArrayBuffer;
+      const glb = (await withOriginAtFloor(async (root) => {
+        const { result } = await withJpegTextures(root, () =>
+          new GLTFExporter().parseAsync(root, { binary: true, maxTextureSize: 2048 }),
+        );
+        return result;
+      })) as ArrayBuffer;
       deliverBlob(new Blob([glb], { type: "model/gltf-binary" }), `${fileBase}.glb`);
       setGlbState("done");
     } catch (err) {
@@ -1139,20 +1217,26 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
   }, [touring, stopTour]);
 
   /** The current view as a large, finished photograph (4K on a computer, 1440p on a phone). */
-  const saveHdPicture = useCallback(() => {
-    const e = eng.current;
-    if (!e || e.renderer.xr.isPresenting) return;
-    setHdState("busy");
-    setFileError(null);
-    try {
-      const blob = renderStill(e, window.matchMedia("(pointer: coarse)").matches);
-      deliverBlob(blob, `${fileBase}-hd.jpg`);
-      setHdState("done");
-    } catch (err) {
-      setHdState("error");
-      setFileError(`The picture could not be made: ${(err as Error)?.message ?? "unknown error"}`);
-    }
-  }, [fileBase]);
+  const saveHdPicture = useCallback(
+    (format: "jpeg" | "webp" = "jpeg") => {
+      const e = eng.current;
+      if (!e || e.renderer.xr.isPresenting) return;
+      setHdState("busy");
+      setFileError(null);
+      try {
+        const blob = renderStill(e, window.matchMedia("(pointer: coarse)").matches, format);
+        const ext = blob.type === "image/webp" ? "webp" : "jpg";
+        deliverBlob(blob, `${fileBase}-hd${format === "webp" ? "-compact" : ""}.${ext}`);
+        setHdState("done");
+      } catch (err) {
+        setHdState("error");
+        setFileError(
+          `The picture could not be made: ${(err as Error)?.message ?? "unknown error"}`,
+        );
+      }
+    },
+    [fileBase],
+  );
 
   /* ---------------- films, 360° VR and 3D downloads */
   const makeFilm = useCallback(
@@ -1233,20 +1317,30 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     setBusy3d(true);
     setSimMsg(null);
     try {
-      const glb = (await withOriginAtFloor((root) =>
-        new GLTFExporter().parseAsync(root, { binary: true, maxTextureSize: 1024 }),
-      )) as ArrayBuffer;
+      const glb = (await withOriginAtFloor(async (root) => {
+        const { result } = await withJpegTextures(root, () =>
+          new GLTFExporter().parseAsync(root, { binary: true, maxTextureSize: 2048 }),
+        );
+        return result;
+      })) as ArrayBuffer;
+      const raw = new Uint8Array(glb);
+      const packed = canGzip() ? await gzipBytes(raw) : null;
       const html = interactive3dHtml({
         title: `${typologyName(params.typology)} · ${structureLabel(params.structure)}`,
         subtitle:
           params.lat !== null && params.lng !== null
             ? `Site ${params.lat.toFixed(5)}, ${params.lng.toFixed(5)}`
             : undefined,
-        glbBase64: bytesToBase64(new Uint8Array(glb)),
+        glbBase64: bytesToBase64(packed ?? raw),
+        gzipped: !!packed,
         liveUrl: window.location.href,
       });
       deliverBlob(new Blob([html], { type: "text/html" }), `${fileBase}-3d.html`);
-      setSimMsg("Saved the interactive 3D page. Open it in any browser; share it like any file.");
+      setSimMsg(
+        `Saved the interactive 3D page (${(html.length / 1e6).toFixed(1)} MB${
+          packed ? `; model compressed from ${(raw.length / 1e6).toFixed(1)} MB` : ""
+        }). Open it in any browser; share it like any file.`,
+      );
     } catch (err) {
       setSimMsg(`The 3D page could not be made: ${(err as Error)?.message ?? "export failed"}`);
     } finally {
@@ -1335,7 +1429,11 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     }
   }, [params, style]);
 
-  const disclaimer = siteDisclaimer(terrain);
+  const disclaimer = `${siteDisclaimer(terrain)}${
+    contextTerrain && relief > 1
+      ? ` Surrounding hills shown with relief exaggerated ×${relief}.`
+      : ""
+  }`;
   const isContainer = params.structure !== "masonry_stone";
   const h = info?.house;
 
@@ -1552,14 +1650,39 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
         >
           {ctxStyle === "model" ? "Surroundings: model style" : "Surroundings: as photographed"}
         </KitButton>
+        <label className="inline-flex items-center gap-1.5 text-xs">
+          <span>Surrounding hills</span>
+          <select
+            value={relief}
+            onChange={(ev) => setRelief(Number(ev.target.value))}
+            disabled={!contextTerrain}
+            data-testid="site-relief"
+            className="min-h-9 rounded-lg border border-white/15 bg-background px-2"
+          >
+            <option value={1}>True scale</option>
+            <option value={1.5}>Relief ×1.5</option>
+            <option value={2}>Relief ×2</option>
+            <option value={3}>Relief ×3</option>
+          </select>
+        </label>
         <KitButton
           size="sm"
           variant="secondary"
           data-testid="site-hd-picture"
-          onClick={saveHdPicture}
+          onClick={() => saveHdPicture("jpeg")}
           disabled={hdState === "busy" || inVr}
         >
           {hdState === "busy" ? "Making the picture…" : "Save HD picture"}
+        </KitButton>
+        <KitButton
+          size="sm"
+          variant="secondary"
+          data-testid="site-hd-picture-compact"
+          onClick={() => saveHdPicture("webp")}
+          disabled={hdState === "busy" || inVr}
+          title="Same picture as WebP: usually around half the file size, for WhatsApp, web and email"
+        >
+          Compact picture (WebP)
         </KitButton>
         {vrSupported && (
           <KitButton size="sm" onClick={() => void enterVr()} disabled={inVr}>
@@ -1823,6 +1946,8 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
         counts={rigCounts}
       />
 
+      <MaterialStudio />
+
       <SimulationPanel
         seconds={isContainer ? 28 : 35}
         phone={coarse}
@@ -1861,6 +1986,14 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
               : imagery
                 ? `Esri World Imagery z${imagery.zoom}`
                 : "not loaded"}
+          </dd>
+          <dt>Surroundings</dt>
+          <dd data-testid="site-context">
+            {contextTerrain
+              ? `${CONTEXT_SPAN_M / 1000} km of terrain, ${Math.round(contextTerrain.reliefM)} m from lowest to highest point${
+                  relief > 1 ? ` (shown with relief ×${relief}, exaggerated)` : ""
+                }. ${CONTEXT_CREDIT}`
+              : "not loaded (flat apron shown beyond the plot)"}
           </dd>
           <dt>Neighbours</dt>
           <dd data-testid="site-neighbours">
@@ -1956,6 +2089,7 @@ function buildGround(t: SiteTerrain, imagery: Imagery, renderer: THREE.WebGLRend
     );
     apron.position.y = minH - 0.3;
     apron.receiveShadow = true;
+    apron.name = "apron";
     group.add(apron);
   } else {
     const mesh = new THREE.Mesh(
@@ -1977,12 +2111,57 @@ function buildGround(t: SiteTerrain, imagery: Imagery, renderer: THREE.WebGLRend
   return group;
 }
 
+/**
+ * The surrounding land as one draped mesh. Inside the plot square it sinks
+ * below the plot's own ground (which is drawn there), and it meets it with a
+ * smooth blend at the edge.
+ */
+function buildContextGround(
+  plot: SiteTerrain,
+  ct: ContextTerrain,
+  relief: number,
+  imagery: Imagery,
+  renderer: THREE.WebGLRenderer,
+): THREE.Group {
+  const group = new THREE.Group();
+  group.name = "site-context";
+  const ground = groundAtFactory(plot, ct, relief);
+  const inner = plot.kind === "terrain" ? plot.spanM / 2 : SITE_SPAN_M / 2;
+  const seg = 192;
+  const geo = new THREE.PlaneGeometry(ct.spanM, ct.spanM, seg, seg);
+  geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const z = pos.getZ(i);
+    const inside = Math.max(Math.abs(x), Math.abs(z)) < inner - 1;
+    pos.setY(i, ground(x, z) - (inside ? 4 : 0.05));
+  }
+  pos.needsUpdate = true;
+  geo.computeVertexNormals();
+  const map = imagery ? new THREE.CanvasTexture(imagery.canvas) : null;
+  if (map) {
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  }
+  const mesh = new THREE.Mesh(
+    geo,
+    new THREE.MeshStandardMaterial(
+      map ? { map, roughness: 1 } : { color: 0x6f7c55, roughness: 0.97 },
+    ),
+  );
+  mesh.receiveShadow = true;
+  mesh.name = "context-terrain";
+  group.add(mesh);
+  return group;
+}
+
 /** Three stills for the PDF: 3/4 view, eye-level view, and a cut-away plan from above. */
 /**
  * Render the current camera view off-screen at a fixed large size, with the
  * finishing effects and the film grade, and the sharpest sun shadows.
  */
-function renderStill(e: Engine, phone: boolean): Blob {
+function renderStill(e: Engine, phone: boolean, format: "jpeg" | "webp" = "jpeg"): Blob {
   const { renderer, camera } = e;
   const gl = renderer.getContext();
   const limit = Math.min(
@@ -2014,7 +2193,13 @@ function renderStill(e: Engine, phone: boolean): Blob {
   try {
     if (fin && !renderer.xr.isPresenting) fin.render(camera);
     else renderer.render(e.scene, camera);
-    dataUrl = renderer.domElement.toDataURL("image/jpeg", 0.92);
+    dataUrl =
+      format === "webp"
+        ? renderer.domElement.toDataURL("image/webp", 0.9)
+        : renderer.domElement.toDataURL("image/jpeg", 0.92);
+    // Browsers without WebP encoding return PNG: use a JPEG instead.
+    if (format === "webp" && !dataUrl.startsWith("data:image/webp"))
+      dataUrl = renderer.domElement.toDataURL("image/jpeg", 0.88);
   } finally {
     renderer.setPixelRatio(prevRatio);
     renderer.setSize(prevSize.x, prevSize.y, false);
@@ -2030,7 +2215,7 @@ function renderStill(e: Engine, phone: boolean): Blob {
   const bin = atob(dataUrl.slice(dataUrl.indexOf(",") + 1));
   const bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new Blob([bytes], { type: "image/jpeg" });
+  return new Blob([bytes], { type: dataUrl.slice(5, dataUrl.indexOf(";")) || "image/jpeg" });
 }
 
 function captureViews(e: Engine): SitePackView[] {

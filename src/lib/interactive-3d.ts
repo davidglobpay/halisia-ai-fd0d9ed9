@@ -30,6 +30,8 @@ export function interactive3dHtml(o: {
   title: string;
   subtitle?: string;
   glbBase64: string;
+  /** The model is gzip-compressed; the page unpacks it (all current browsers can). */
+  gzipped?: boolean;
   liveUrl?: string;
 }): string {
   const title = escapeHtml(o.title);
@@ -73,8 +75,17 @@ export function interactive3dHtml(o: {
     var b64 = ${JSON.stringify(o.glbBase64)};
     var bin = atob(b64), bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    var url = URL.createObjectURL(new Blob([bytes], { type: "model/gltf-binary" }));
-    document.getElementById("mv").setAttribute("src", url);
+    var show = function (blob) {
+      document.getElementById("mv").setAttribute("src", URL.createObjectURL(blob));
+    };
+    var packed = new Blob([bytes]);
+    if (${o.gzipped ? "true" : "false"}) {
+      new Response(packed.stream().pipeThrough(new DecompressionStream("gzip")))
+        .blob()
+        .then(function (b) { show(new Blob([b], { type: "model/gltf-binary" })); });
+    } else {
+      show(new Blob([bytes], { type: "model/gltf-binary" }));
+    }
   })();
 </script>
 </body>

@@ -35,7 +35,11 @@ export function localNeighbours(
     );
     if (overlaps || (Math.abs(cx) < keepClear.halfX + 2 && Math.abs(cz) < keepClear.halfZ + 2))
       continue;
-    out.push({ ring, heightM: b.heightM, defaulted: b.heightSource === "default" });
+    out.push({
+      ring,
+      heightM: b.heightM,
+      defaulted: b.heightSource === "default" || b.heightSource === "type",
+    });
   }
   return out;
 }
@@ -45,8 +49,12 @@ const roofColours = [0x8a3b2a, 0x6f6a63, 0x9a4a32, 0x5b6770, 0x7d2f25];
 /** Extruded walls with a thin darker roof slab, sitting on the terrain. */
 export function buildNeighbourGroup(
   list: readonly LocalNeighbour[],
-  terrain: SiteTerrain | null,
+  terrain: SiteTerrain | null | ((x: number, z: number) => number),
 ): THREE.Group {
+  const ground =
+    typeof terrain === "function"
+      ? terrain
+      : (x: number, z: number) => (terrain ? heightAt(terrain, x, z) : 0);
   const group = new THREE.Group();
   group.name = "neighbour-buildings";
   const wall = new THREE.MeshStandardMaterial({ color: 0xe6dfd0, roughness: 0.92 });
@@ -55,7 +63,7 @@ export function buildNeighbourGroup(
   );
   list.forEach((b, i) => {
     const shape = new THREE.Shape(b.ring.map((p) => new THREE.Vector2(p.x, -p.z)));
-    const base = Math.min(...b.ring.map((p) => (terrain ? heightAt(terrain, p.x, p.z) : 0))) - 0.3;
+    const base = Math.min(...b.ring.map((p) => ground(p.x, p.z))) - 0.3;
     const walls = new THREE.ExtrudeGeometry(shape, { depth: b.heightM + 0.3, bevelEnabled: false });
     walls.rotateX(-Math.PI / 2);
     const m = new THREE.Mesh(walls, wall);

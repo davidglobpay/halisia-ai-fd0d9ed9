@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Box, Clapperboard, Download, Glasses, Loader2, X } from "lucide-react";
 import {
   canEncodeMp4,
+  COMPACT_FACTOR,
   estimateMb,
   FILM_PRESETS,
   supportsPreset,
@@ -37,6 +38,12 @@ export function SimulationPanel({
   onUsdz: () => void;
 }) {
   const [supported, setSupported] = useState<Record<string, boolean> | null>(null);
+  /** "compact" halves the bitrate: about half the file, still sharp on phones and YouTube. */
+  const [size, setSize] = useState<"best" | "compact">("best");
+  const sized = (p: FilmPreset): FilmPreset =>
+    size === "compact"
+      ? { ...p, key: `${p.key}-compact`, bitrate: Math.round(p.bitrate * COMPACT_FACTOR) }
+      : p;
   useEffect(() => {
     let alive = true;
     if (!canEncodeMp4()) {
@@ -75,6 +82,33 @@ export function SimulationPanel({
         lighting and design. Files are ready to upload as they are.
       </p>
 
+      <fieldset className="flex flex-wrap items-center gap-2 text-xs" data-testid="site-film-size">
+        <legend className="sr-only">File size</legend>
+        {(
+          [
+            ["best", "Best quality"],
+            ["compact", "Smaller files (about half the size)"],
+          ] as const
+        ).map(([k, label]) => (
+          <label
+            key={k}
+            className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 ${
+              size === k ? "border-primary bg-primary/15" : "border-white/15"
+            }`}
+          >
+            <input
+              type="radio"
+              name="film-size"
+              value={k}
+              checked={size === k}
+              onChange={() => setSize(k)}
+              className="sr-only"
+            />
+            {label}
+          </label>
+        ))}
+      </fieldset>
+
       <ul className="grid gap-2 sm:grid-cols-2" data-testid="site-film-presets">
         {FILM_PRESETS.map((p) => {
           const ok = supported?.[p.key] ?? false;
@@ -83,7 +117,7 @@ export function SimulationPanel({
             <li key={p.key}>
               <button
                 type="button"
-                onClick={() => onFilm(p)}
+                onClick={() => onFilm(sized(p))}
                 disabled={running || blocked}
                 data-testid={`site-film-${p.key}`}
                 className="flex w-full min-h-14 items-start gap-2 rounded-xl border border-white/15 p-2.5 text-left disabled:opacity-50"
@@ -96,7 +130,7 @@ export function SimulationPanel({
                 <span className="min-w-0">
                   <span className="block text-sm">{p.label}</span>
                   <span className="block text-[11px] text-muted-foreground">
-                    {p.platforms} · MP4 · about {estimateMb(p, seconds)} MB
+                    {p.platforms} · MP4 · about {estimateMb(sized(p), seconds)} MB
                     {p.desktopOnly && phone ? " · needs a computer" : ""}
                     {supported && !ok && !(p.desktopOnly && phone)
                       ? " · not supported in this browser"

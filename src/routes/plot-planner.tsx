@@ -191,7 +191,7 @@ function PlotPlannerPage() {
       id: b.id,
       ring: b.ring.map((q) => toLocalMetres(q.lat, q.lng, point.lat, point.lng)),
       heightM: b.heightM,
-      defaulted: b.heightSource === "default",
+      defaulted: b.heightSource === "default" || b.heightSource === "type",
     }));
   }, [buildingsQ.data, point]);
   const localInfra: LocalInfra[] = useMemo(() => {

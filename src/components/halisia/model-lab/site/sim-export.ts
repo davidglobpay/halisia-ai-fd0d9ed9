@@ -75,6 +75,13 @@ export const FILM_PRESETS: FilmPreset[] = [
 export const FPS = 30;
 
 /**
+ * Bitrate share for "smaller files". At half the bitrate H.264 still keeps
+ * architecture sharp at these sizes; YouTube and social apps re-encode
+ * uploads anyway, so the saving costs little on screen.
+ */
+export const COMPACT_FACTOR = 0.5;
+
+/**
  * Vertical field of view for a frame shape, keeping the tour's sense of
  * space: on a tall frame the camera opens up so the sides are not lost.
  */
