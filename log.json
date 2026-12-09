@@ -1,0 +1,22 @@
+[
+ {
+  "burst": "design-orbit",
+  "frames": 40
+ },
+ {
+  "burst": "plot-orbit",
+  "frames": 40
+ },
+ {
+  "shot": "plot-planner-orbited",
+  "ok": true
+ },
+ {
+  "shot": "plot-planner-0",
+  "ok": true
+ },
+ {
+  "shot": "plot-planner-1",
+  "ok": true
+ }
+]
