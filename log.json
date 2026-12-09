@@ -1,0 +1,18 @@
+[
+ {
+  "burst": "home-scroll",
+  "frames": 90
+ },
+ {
+  "burst": "passport-scroll",
+  "frames": 80
+ },
+ {
+  "burst": "marketplace-scroll",
+  "frames": 60
+ },
+ {
+  "burst": "explore-hold",
+  "frames": 30
+ }
+]
