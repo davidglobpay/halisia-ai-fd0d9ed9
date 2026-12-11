@@ -26,12 +26,24 @@ jobs:
               echo "$id ok"
             else rm -f out/stock/$id.mp4; echo "$id $code"; fi
           done < tests/capture/stock-ids.txt | tee out/stock/log.txt
+      - name: Download photos
+        run: |
+          mkdir -p out/photos
+          while read id; do
+            [ -z "$id" ] && continue
+            code=$(curl -sL -o out/photos/raw.jpg -w "%{http_code}" "https://unsplash.com/photos/$id/download?force=true&w=2000")
+            if [ "$code" != "200" ]; then code=$(curl -sL -o out/photos/raw.jpg -w "%{http_code}" "https://storage.orshot.com/stock/unsplash/photo/$id.jpg"); fi
+            if [ "$code" = "200" ]; then
+              ffmpeg -nostdin -v error -y -i out/photos/raw.jpg -vf "scale='min(1800,iw)':-2" -q:v 3 "out/photos/$id.jpg" && echo "$id ok" || echo "$id convfail"
+            else echo "$id $code"; fi
+          done < tests/capture/photo-ids.txt | tee out/photos/log.txt
+          rm -f out/photos/raw.jpg
       - name: Voice-over
         continue-on-error: true
         run: |
           pip install -q "kokoro>=0.9.4" soundfile
           mkdir -p out/vo
-          python tests/capture/vo.py tests/capture/vo-lines.json out/vo
+          [ -s tests/capture/vo-lines.json ] && python tests/capture/vo.py tests/capture/vo-lines.json out/vo
       - name: Push to output branch
         if: always()
         run: |
