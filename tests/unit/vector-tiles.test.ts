@@ -33,7 +33,12 @@ const z = (n: number) => (n >= 0 ? n * 2 : -n * 2 - 1);
 const square = [9, z(100), z(100), 26, z(200), 0, 0, z(200), z(-200), 0, 15];
 
 function testTile(height: number): Uint8Array {
-  const feature = [...packedField(2, [0, 0]), ...field(3, 0), ...varint(3), ...packedField(4, square)];
+  const feature = [
+    ...packedField(2, [0, 0]),
+    ...field(3, 0),
+    ...varint(3),
+    ...packedField(4, square),
+  ];
   const layer = [
     ...bytesField(1, str("building")),
     ...bytesField(2, feature),
@@ -72,12 +77,16 @@ describe("vector tiles", () => {
   it("turns building rings into lat/lng footprints and marks default heights", () => {
     const t = lngLatToTile(-1.2864, 36.8172, 14);
     const tile = { x: Math.floor(t.x), y: Math.floor(t.y), z: 14 };
-    const mapped = featuresFromTiles([{ ...tile, layers: decodeTile(testTile(12), new Set(["building"])) }]);
+    const mapped = featuresFromTiles([
+      { ...tile, layers: decodeTile(testTile(12), new Set(["building"])) },
+    ]);
     expect(mapped.buildings).toHaveLength(1);
     expect(mapped.buildings[0].ring).toHaveLength(4);
     expect(mapped.buildings[0].heightM).toBe(12);
     expect(mapped.buildings[0].heightSource).toBe("height");
-    const d = featuresFromTiles([{ ...tile, layers: decodeTile(testTile(5), new Set(["building"])) }]);
+    const d = featuresFromTiles([
+      { ...tile, layers: decodeTile(testTile(5), new Set(["building"])) },
+    ]);
     expect(d.buildings[0].heightSource).toBe("default");
   });
 

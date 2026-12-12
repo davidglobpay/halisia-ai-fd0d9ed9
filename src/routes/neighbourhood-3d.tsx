@@ -69,7 +69,11 @@ function photorealKey(): string {
  * Buildings and roads for the view: OpenFreeMap vector tiles first (a CDN,
  * read straight from the browser), the public Overpass API as a fallback.
  */
-async function loadNeighbourhood(lat: number, lng: number, radiusM: number): Promise<NeighbourhoodData> {
+async function loadNeighbourhood(
+  lat: number,
+  lng: number,
+  radiusM: number,
+): Promise<NeighbourhoodData> {
   try {
     const f = await loadTileFeatures(lat, lng, radiusM, browserTileIo);
     return {
@@ -265,7 +269,8 @@ function NeighbourhoodPage() {
                     <>
                       <p>
                         <strong>{stats.total.toLocaleString()}</strong> buildings mapped within{" "}
-                        {radiusM} m{data.data.capped ? " (only part of the area could be shown)" : ""}.
+                        {radiusM} m
+                        {data.data.capped ? " (only part of the area could be shown)" : ""}.
                       </p>
                       <p className="text-xs text-muted-foreground">
                         {stats.recorded.toLocaleString()} have a recorded height or floor count;{" "}

@@ -8,7 +8,8 @@ import type { InfraKind, InfraLine, NearbyBuilding } from "./site-context";
 
 export const OPENFREEMAP_TILEJSON = "https://tiles.openfreemap.org/planet";
 export const TILE_ZOOM = 14;
-export const TILES_CREDIT = "OpenFreeMap · © OpenMapTiles · Data © OpenStreetMap contributors (ODbL)";
+export const TILES_CREDIT =
+  "OpenFreeMap · © OpenMapTiles · Data © OpenStreetMap contributors (ODbL)";
 /** OpenMapTiles shows a building with no height or floors at this height. */
 export const OMT_DEFAULT_HEIGHT_M = 5;
 
@@ -156,7 +157,8 @@ export function decodeTile(buf: Uint8Array, wanted: ReadonlySet<string>): TileLa
     if (!wanted.has(name)) continue;
     const features = raw.map((ft) => {
       const props: TileFeature["props"] = {};
-      for (let k = 0; k + 1 < ft.tags.length; k += 2) props[keys[ft.tags[k]]] = values[ft.tags[k + 1]];
+      for (let k = 0; k + 1 < ft.tags.length; k += 2)
+        props[keys[ft.tags[k]]] = values[ft.tags[k + 1]];
       return { type: ft.type, props, geometry: decodeGeometry(ft.geom) };
     });
     layers.push({ name, extent, features });
@@ -230,7 +232,8 @@ export function featuresFromTiles(
         if (layer.name === "building" && f.type === 3) {
           if (f.props.hide_3d === true) continue;
           const h = Number(f.props.render_height);
-          const heightM = Number.isFinite(h) && h > 0 ? Math.min(250, Math.max(2.5, h)) : OMT_DEFAULT_HEIGHT_M;
+          const heightM =
+            Number.isFinite(h) && h > 0 ? Math.min(250, Math.max(2.5, h)) : OMT_DEFAULT_HEIGHT_M;
           for (const ring of f.geometry) {
             // Outer rings only (positive area in tile space); courtyards are not cut out.
             if (ring.length < 4 || ringArea(ring) <= 0) continue;
@@ -239,7 +242,8 @@ export function featuresFromTiles(
               id: id++,
               ring: pts,
               heightM,
-              heightSource: !Number.isFinite(h) || h === OMT_DEFAULT_HEIGHT_M ? "default" : "height",
+              heightSource:
+                !Number.isFinite(h) || h === OMT_DEFAULT_HEIGHT_M ? "default" : "height",
             });
             if (buildings.length >= maxBuildings) return { buildings, lines };
           }
@@ -249,7 +253,13 @@ export function featuresFromTiles(
           if (!style) continue;
           for (const line of f.geometry) {
             if (line.length < 2) continue;
-            lines.push({ id: id++, kind: style[0], widthM: style[1], name: null, points: line.map(toLL) });
+            lines.push({
+              id: id++,
+              kind: style[0],
+              widthM: style[1],
+              name: null,
+              points: line.map(toLL),
+            });
           }
         }
       }
@@ -266,7 +276,8 @@ async function tileTemplate(fetchJson: (url: string) => Promise<unknown>): Promi
   if (!templatePromise) {
     templatePromise = fetchJson(OPENFREEMAP_TILEJSON).then((j) => {
       const t = (j as { tiles?: string[] })?.tiles?.[0];
-      if (!t || !t.startsWith("https://")) throw new Error("No tile address in OpenFreeMap's TileJSON");
+      if (!t || !t.startsWith("https://"))
+        throw new Error("No tile address in OpenFreeMap's TileJSON");
       return t;
     });
     templatePromise.catch(() => (templatePromise = null));
