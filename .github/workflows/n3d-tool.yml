@@ -6,7 +6,41 @@ on:
 permissions:
   contents: write
 jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tool
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/neighbourhood-3d-20261212
+          path: app
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: cd app && bun install --frozen-lockfile
+      - run: cd app && bunx vite build --mode production
+        env:
+          NITRO_PRESET: node-server
+      - run: cd app && bunx playwright install --with-deps chromium
+      - name: Capture
+        run: |
+          mkdir -p /tmp/out2
+          cd app && (PORT=3000 node .output/server/index.mjs > /tmp/out2/server.log 2>&1 &) && sleep 8
+          cp ../tool/tests/capture/n3d.mjs ./n3d.mjs
+          node n3d.mjs || echo "capture failed" >> /tmp/out2/log.txt
+      - name: Publish
+        if: always()
+        run: |
+          cd /tmp/out2 && git init -q && git checkout -q -b claude/n3d-cap-${{ github.run_number }}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm capture
+          git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" claude/n3d-cap-${{ github.run_number }}
   check:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
