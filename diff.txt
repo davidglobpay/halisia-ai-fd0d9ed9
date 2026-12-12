@@ -1,0 +1,4 @@
+ src/lib/vector-tiles.ts         | 23 +++++++++++++++++------
+ src/routes/neighbourhood-3d.tsx |  9 +++++++--
+ tests/unit/vector-tiles.test.ts | 15 ++++++++++++---
+ 3 files changed, 36 insertions(+), 11 deletions(-)
