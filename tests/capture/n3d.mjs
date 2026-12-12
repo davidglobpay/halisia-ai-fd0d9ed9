@@ -15,11 +15,12 @@ async function shoot(name, url, vp, after) {
     } catch {}
   });
   const page = await ctx.newPage();
+  page.on("response", (r) => r.status() >= 400 && log.push(`${name} http ${r.status()} ${r.url().slice(0, 160)}`));
   page.on("response", (r) => r.url().includes("_serverFn") && log.push(`${name} serverfn ${r.status()} ${r.url().slice(-80)}`));
   page.on("console", (m) => (m.type() === "error" || m.type() === "warning") && log.push(`${name} ${m.type()}: ${m.text()}`));
   page.on("pageerror", (e) => log.push(`${name} pageerror: ${e.message}`));
   await page.goto(base + url, { waitUntil: "domcontentloaded", timeout: 90000 });
-  try { await page.waitForSelector("[data-testid=neighbourhood-open-viewer] canvas", { timeout: 90000 }); } catch (e) { log.push(`${name}: no canvas ${e.message}`); }
+  if (!url.includes("photoreal")) try { await page.waitForSelector("[data-testid=neighbourhood-open-viewer] canvas", { timeout: 90000 }); } catch (e) { log.push(`${name}: no canvas ${e.message}`); }
   await page.waitForTimeout(12000);
   try { if (after) await after(page); } catch (e) { log.push(`${name} after failed: ${e.message.split("\n")[0]}`); }
   log.push(`${name} main: ${(await page.locator("main").innerText().catch(() => "")).slice(0, 1500).replace(/\n/g, " | ")}`);
@@ -40,10 +41,18 @@ await shoot("desk-walk", u, { width: 1440, height: 1000 }, async (p) => {
 await shoot("mobile-westlands", "/neighbourhood-3d?lat=-1.2676&lng=36.8108&r=250", { width: 412, height: 915 }, async (p) => {
   await p.locator("[data-testid=neighbourhood-open-viewer] canvas").scrollIntoViewIfNeeded();
 });
+await shoot("desk-800", "/neighbourhood-3d?lat=-1.2864&lng=36.8172&r=800", { width: 1440, height: 1000 }, async (p) => {
+  await p.locator("[data-testid=neighbourhood-open-viewer]").scrollIntoViewIfNeeded();
+});
 await shoot("photoreal-off", "/neighbourhood-3d?lat=-1.2864&lng=36.8172&view=photoreal", { width: 1200, height: 900 });
 // GLB export
 try {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  await ctx.addInitScript(() => {
+    try {
+      localStorage.setItem("halisia:navguide:v1:seen", "1");
+    } catch {}
+  });
   const page = await ctx.newPage();
   await page.goto(base + "/neighbourhood-3d?lat=-0.0917&lng=34.768&r=250", { waitUntil: "domcontentloaded" });
   await page.waitForSelector("[data-testid=neighbourhood-open-viewer] canvas", { timeout: 90000 });
