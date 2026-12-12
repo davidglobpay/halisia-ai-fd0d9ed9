@@ -1,16 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
 import { parseCoordInput } from "./request-guards";
-import {
-  parseOverpassBuildings,
-  parseOverpassInfrastructure,
-  type InfraLine,
-  type NearbyBuilding,
-} from "./site-context";
-import { parseNeighbourhoodRadius, type NeighbourhoodRadius } from "./neighbourhood-3d";
+import { parseOverpassBuildings, parseOverpassInfrastructure } from "./site-context";
+import { parseNeighbourhoodRadius, type NeighbourhoodData } from "./neighbourhood-3d";
 
 /**
- * OpenStreetMap buildings and roads for a whole neighbourhood (up to 800 m
- * around a point), for the 3D neighbourhood page. Public and free (Overpass);
+ * Fallback source for the 3D neighbourhood page when OpenFreeMap's vector
+ * tiles cannot be read: OpenStreetMap buildings and roads (up to 800 m around
+ * a point) from the public Overpass API, which is often busy;
  * cached per ~10 m cell and radius for 30 minutes.
  */
 const TTL_MS = 30 * 60_000;
@@ -24,16 +20,7 @@ const ENDPOINTS = [
 ];
 const cache = new Map<string, { at: number; value: NeighbourhoodData }>();
 
-export type NeighbourhoodData = {
-  status: "ok" | "unavailable";
-  buildings: NearbyBuilding[];
-  infrastructure: InfraLine[];
-  radiusM: NeighbourhoodRadius;
-  /** True when the building cap was reached, so some buildings are missing. */
-  capped: boolean;
-  source: string;
-  retrievedAt: string;
-};
+export type { NeighbourhoodData };
 
 async function overpass(query: string): Promise<unknown | null> {
   for (const ep of ENDPOINTS) {

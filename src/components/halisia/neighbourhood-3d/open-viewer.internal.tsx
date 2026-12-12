@@ -9,8 +9,7 @@ import {
   loadContextTerrain,
 } from "@/components/halisia/model-lab/site/context-terrain";
 import { heightAt, type SiteTerrain } from "@/components/halisia/model-lab/site/site-terrain";
-import type { NeighbourhoodData } from "@/lib/neighbourhood-3d.functions";
-import { tabletopScale } from "@/lib/neighbourhood-3d";
+import { tabletopScale, type NeighbourhoodData } from "@/lib/neighbourhood-3d";
 import { buildNeighbourhoodWorld, disposeObject, type GroundFn } from "./open-scene";
 
 type ViewMode = "orbit" | "walk";

@@ -10,6 +10,8 @@ import {
   PhotorealNeighbourhoodViewer,
 } from "@/components/halisia/neighbourhood-3d/viewers";
 import { getNeighbourhood3d } from "@/lib/neighbourhood-3d.functions";
+import { browserTileIo, loadTileFeatures, TILES_CREDIT } from "@/lib/vector-tiles";
+import type { NeighbourhoodData } from "@/lib/neighbourhood-3d";
 import {
   DEFAULT_NEIGHBOURHOOD_RADIUS_M,
   HEIGHT_BANDS,
@@ -63,6 +65,27 @@ function photorealKey(): string {
   return env || GOOGLE_MAP_TILES_BROWSER_KEY.trim();
 }
 
+/**
+ * Buildings and roads for the view: OpenFreeMap vector tiles first (a CDN,
+ * read straight from the browser), the public Overpass API as a fallback.
+ */
+async function loadNeighbourhood(lat: number, lng: number, radiusM: number): Promise<NeighbourhoodData> {
+  try {
+    const f = await loadTileFeatures(lat, lng, radiusM, browserTileIo);
+    return {
+      status: "ok",
+      buildings: f.buildings,
+      infrastructure: f.lines,
+      radiusM,
+      capped: f.buildings.length >= 4000,
+      source: TILES_CREDIT,
+      retrievedAt: new Date().toISOString(),
+    };
+  } catch {
+    return getNeighbourhood3d({ data: { lat, lng, radiusM } });
+  }
+}
+
 function NeighbourhoodPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/neighbourhood-3d" });
@@ -83,7 +106,7 @@ function NeighbourhoodPage() {
     queryKey: ["neighbourhood-3d", point?.lat, point?.lng, radiusM],
     enabled: !!point && view === "open",
     staleTime: 30 * 60_000,
-    queryFn: () => getNeighbourhood3d({ data: { lat: point!.lat, lng: point!.lng, radiusM } }),
+    queryFn: () => loadNeighbourhood(point!.lat, point!.lng, radiusM),
   });
   const stats = data.data ? neighbourhoodStats(data.data.buildings) : null;
 
@@ -242,7 +265,7 @@ function NeighbourhoodPage() {
                     <>
                       <p>
                         <strong>{stats.total.toLocaleString()}</strong> buildings mapped within{" "}
-                        {radiusM} m{data.data.capped ? " (the first 3,000 are shown)" : ""}.
+                        {radiusM} m{data.data.capped ? " (only part of the area could be shown)" : ""}.
                       </p>
                       <p className="text-xs text-muted-foreground">
                         {stats.recorded.toLocaleString()} have a recorded height or floor count;{" "}

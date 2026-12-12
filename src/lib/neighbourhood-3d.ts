@@ -7,7 +7,18 @@
  * photoreal view streams Google Photorealistic 3D Tiles and may only be shown
  * live, with Google's attribution, never exported or measured.
  */
-import type { NearbyBuilding } from "./site-context";
+import type { InfraLine, NearbyBuilding } from "./site-context";
+
+export type NeighbourhoodData = {
+  status: "ok" | "unavailable";
+  buildings: NearbyBuilding[];
+  infrastructure: InfraLine[];
+  radiusM: number;
+  /** True when the building cap was reached, so some buildings are missing. */
+  capped: boolean;
+  source: string;
+  retrievedAt: string;
+};
 
 export const NEIGHBOURHOOD_RADII_M = [250, 500, 800] as const;
 export type NeighbourhoodRadius = (typeof NEIGHBOURHOOD_RADII_M)[number];
@@ -102,7 +113,7 @@ export function tabletopScale(radiusM: number, targetM = 0.6): number {
 }
 
 export const OPEN_DATA_CREDIT =
-  "Buildings and roads © OpenStreetMap contributors (ODbL). Terrain: Terrain Tiles on AWS (Mapzen, SRTM and other open DEMs).";
+  "Buildings and roads © OpenStreetMap contributors (ODbL), via OpenFreeMap / OpenMapTiles or the Overpass API. Terrain: Terrain Tiles on AWS (Mapzen, SRTM and other open DEMs).";
 
 export const NEIGHBOURHOOD_DISCLAIMER =
   "Visualisation only. Building shapes and heights are as mapped by volunteers or estimated, and the centre marker is not a boundary, title or survey.";
