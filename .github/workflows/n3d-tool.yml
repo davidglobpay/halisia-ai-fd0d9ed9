@@ -1,0 +1,50 @@
+name: n3d tool
+# Temporary: formats, regenerates the route tree, and checks the 3D neighbourhood branch.
+on:
+  push:
+    branches: [claude/n3d-tool-20261212]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/neighbourhood-3d-20261212
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - name: Format new and changed files
+        run: |
+          bunx prettier --write src/routes/neighbourhood-3d.tsx src/lib/neighbourhood-3d.ts src/lib/neighbourhood-3d.functions.ts src/components/halisia/neighbourhood-3d tests/unit/neighbourhood-3d.test.ts src/components/halisia/navbar.tsx src/config/public-browser-keys.ts src/lib/build-info.ts
+      - name: Build (regenerates the route tree)
+        run: bunx vite build --mode development > build.log 2>&1 || true
+      - run: bunx prettier --write src/routeTree.gen.ts || true
+      - name: Checks
+        run: |
+          mkdir -p /tmp/out
+          cp build.log /tmp/out/
+          (bun run format:check > /tmp/out/format.log 2>&1; echo "exit $?" >> /tmp/out/format.log) || true
+          (bunx eslint . --max-warnings=0 > /tmp/out/lint.log 2>&1; echo "exit $?" >> /tmp/out/lint.log) || true
+          (bun run typecheck > /tmp/out/typecheck.log 2>&1; echo "exit $?" >> /tmp/out/typecheck.log) || true
+          (bunx vitest run > /tmp/out/vitest.log 2>&1; echo "exit $?" >> /tmp/out/vitest.log) || true
+          git diff --stat > /tmp/out/diff.txt
+      - name: Commit formatting and route tree
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f build.log
+          git add -A src tests
+          git diff --cached --quiet || git commit -m "chore: format and regenerate the route tree for the 3D neighbourhood page"
+          git push origin HEAD:claude/neighbourhood-3d-20261212
+      - name: Publish logs
+        run: |
+          cd /tmp/out && git init -q && git checkout -q -b claude/n3d-out-20261212
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm logs
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" claude/n3d-out-20261212
