@@ -253,7 +253,12 @@ export function featuresFromTiles(
               lng: pts.reduce((a, p) => a + p.lng, 0) / pts.length,
             };
             if (!within(centroid, 10)) continue;
-            buildings.push({ id: id++, ring: pts, heightM, heightSource: known ? "height" : "default" });
+            buildings.push({
+              id: id++,
+              ring: pts,
+              heightM,
+              heightSource: known ? "height" : "default",
+            });
             if (buildings.length >= maxBuildings) return { buildings, lines };
           }
         } else if (layer.name === "transportation" && f.type === 2) {

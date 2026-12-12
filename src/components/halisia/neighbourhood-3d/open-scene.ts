@@ -88,7 +88,9 @@ export function buildBuildings(
     mesh.receiveShadow = true;
     group.add(mesh);
   };
-  perBand.forEach((list, i) => add(list, HEIGHT_BANDS[i].color, `buildings-${HEIGHT_BANDS[i].label}`));
+  perBand.forEach((list, i) =>
+    add(list, HEIGHT_BANDS[i].color, `buildings-${HEIGHT_BANDS[i].label}`),
+  );
   add(unknown, UNKNOWN_HEIGHT_COLOR, "buildings-height-not-mapped");
   return group;
 }

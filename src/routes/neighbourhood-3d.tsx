@@ -10,7 +10,12 @@ import {
   PhotorealNeighbourhoodViewer,
 } from "@/components/halisia/neighbourhood-3d/viewers";
 import { getNeighbourhood3d } from "@/lib/neighbourhood-3d.functions";
-import { browserTileIo, loadTileFeatures, MAX_TILE_BUILDINGS, TILES_CREDIT } from "@/lib/vector-tiles";
+import {
+  browserTileIo,
+  loadTileFeatures,
+  MAX_TILE_BUILDINGS,
+  TILES_CREDIT,
+} from "@/lib/vector-tiles";
 import type { NeighbourhoodData } from "@/lib/neighbourhood-3d";
 import {
   DEFAULT_NEIGHBOURHOOD_RADIUS_M,
