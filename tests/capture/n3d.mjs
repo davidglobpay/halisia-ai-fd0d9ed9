@@ -3,6 +3,9 @@ const base = "http://localhost:3000";
 const out = "/tmp/out2";
 const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 const log = [];
+const fs = await import("node:fs");
+setInterval(() => fs.writeFileSync(`${out}/log.txt`, log.join("\n")), 2000).unref();
+process.on("exit", () => fs.writeFileSync(`${out}/log.txt`, log.join("\n")));
 async function shoot(name, url, vp, after) {
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1 });
   await ctx.addInitScript(() => {
@@ -12,12 +15,14 @@ async function shoot(name, url, vp, after) {
     } catch {}
   });
   const page = await ctx.newPage();
+  page.on("response", (r) => r.url().includes("_serverFn") && log.push(`${name} serverfn ${r.status()} ${r.url().slice(-80)}`));
   page.on("console", (m) => (m.type() === "error" || m.type() === "warning") && log.push(`${name} ${m.type()}: ${m.text()}`));
   page.on("pageerror", (e) => log.push(`${name} pageerror: ${e.message}`));
   await page.goto(base + url, { waitUntil: "domcontentloaded", timeout: 90000 });
   try { await page.waitForSelector("[data-testid=neighbourhood-open-viewer] canvas", { timeout: 90000 }); } catch (e) { log.push(`${name}: no canvas ${e.message}`); }
   await page.waitForTimeout(12000);
-  if (after) await after(page);
+  try { if (after) await after(page); } catch (e) { log.push(`${name} after failed: ${e.message.split("\n")[0]}`); }
+  log.push(`${name} main: ${(await page.locator("main").innerText().catch(() => "")).slice(0, 1500).replace(/\n/g, " | ")}`);
   await page.screenshot({ path: `${out}/${name}.png`, fullPage: false });
   const text = await page.locator("aside").first().innerText().catch(() => "");
   log.push(`${name} aside: ${text.replace(/\n/g, " | ")}`);
@@ -37,7 +42,7 @@ await shoot("mobile-westlands", "/neighbourhood-3d?lat=-1.2676&lng=36.8108&r=250
 });
 await shoot("photoreal-off", "/neighbourhood-3d?lat=-1.2864&lng=36.8172&view=photoreal", { width: 1200, height: 900 });
 // GLB export
-{
+try {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   const page = await ctx.newPage();
   await page.goto(base + "/neighbourhood-3d?lat=-0.0917&lng=34.768&r=250", { waitUntil: "domcontentloaded" });
@@ -47,7 +52,6 @@ await shoot("photoreal-off", "/neighbourhood-3d?lat=-1.2864&lng=36.8172&view=pho
   await dl.saveAs(`${out}/kisumu.glb`);
   log.push(`glb saved: ${dl.suggestedFilename()}`);
   await ctx.close();
-}
+} catch (e) { log.push(`glb failed: ${e.message.split("\n")[0]}`); }
 await browser.close();
-const fs = await import("node:fs");
-fs.writeFileSync(`${out}/log.txt`, log.join("\n"));
+
