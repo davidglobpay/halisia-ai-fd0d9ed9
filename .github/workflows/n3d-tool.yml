@@ -6,29 +6,8 @@ on:
 permissions:
   contents: write
 jobs:
-  probe:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Probe Overpass
-        run: |
-          set +e
-          A='(around:500,-1.2864,36.8172)'
-          Q1="[out:json][timeout:40];way[\"building\"]$A;out tags geom 3000;(way[\"highway\"]$A;);out tags geom 1500;"
-          Q2="[out:json][timeout:25];(way[\"building\"]$A;way[\"highway\"]$A;);out tags geom 900;"
-          for ep in https://overpass-api.de/api/interpreter https://overpass.kumi.systems/api/interpreter https://overpass.private.coffee/api/interpreter https://maps.mail.ru/osm/tools/overpass/api/interpreter; do
-            for q in "$Q1" "$Q2"; do
-              curl -s -o /tmp/r.json -w "$ep %{http_code} %{size_download} %{time_total}\n" -H "User-Agent: HalisiaAI/1.0" -H "Content-Type: text/plain" --data-binary "$q" "$ep"
-              sed -e "s/<[^>]*>//g" /tmp/r.json | tr -s " \n" | head -c 700; echo
-            done
-          done
-          echo "--- form-encoded POST"
-          for ep in https://overpass-api.de/api/interpreter https://overpass.kumi.systems/api/interpreter; do
-            curl -s -o /tmp/r.json -w "$ep %{http_code} %{size_download}\n" -H "User-Agent: HalisiaAI/1.0 (hello@halisia.ai)" --data-urlencode "data=$Q2" "$ep"; head -c 200 /tmp/r.json; echo
-          done
-          echo "--- openfreemap"
-          curl -s https://tiles.openfreemap.org/planet | head -c 600; echo
   capture:
-    if: false
+    needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -62,7 +41,6 @@ jobs:
           git add -A && git commit -qm capture
           git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" claude/n3d-cap-${{ github.run_number }}
   check:
-    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -76,7 +54,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Format new and changed files
         run: |
-          bunx prettier --write src/routes/neighbourhood-3d.tsx src/lib/neighbourhood-3d.ts src/lib/neighbourhood-3d.functions.ts src/components/halisia/neighbourhood-3d tests/unit/neighbourhood-3d.test.ts src/components/halisia/navbar.tsx src/config/public-browser-keys.ts src/lib/build-info.ts
+          bunx prettier --write src/routes/neighbourhood-3d.tsx src/lib/neighbourhood-3d.ts src/lib/neighbourhood-3d.functions.ts src/lib/vector-tiles.ts tests/unit/vector-tiles.test.ts src/components/halisia/neighbourhood-3d tests/unit/neighbourhood-3d.test.ts src/components/halisia/navbar.tsx src/config/public-browser-keys.ts src/lib/build-info.ts
       - name: Build (regenerates the route tree)
         run: bunx vite build --mode development > build.log 2>&1 || true
       - run: bunx prettier --write src/routeTree.gen.ts || true
@@ -99,8 +77,8 @@ jobs:
           git push origin HEAD:claude/neighbourhood-3d-20261212
       - name: Publish logs
         run: |
-          cd /tmp/out && git init -q && git checkout -q -b claude/n3d-out-20261212
+          cd /tmp/out && git init -q && git checkout -q -b claude/n3d-out-${{ github.run_number }}
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm logs
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" claude/n3d-out-20261212
+          git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" claude/n3d-out-${{ github.run_number }}
