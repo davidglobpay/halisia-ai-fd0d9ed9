@@ -1,0 +1,4 @@
+ src/components/halisia/neighbourhood-3d/open-scene.ts | 4 +++-
+ src/lib/vector-tiles.ts                               | 7 ++++++-
+ src/routes/neighbourhood-3d.tsx                       | 7 ++++++-
+ 3 files changed, 15 insertions(+), 3 deletions(-)
