@@ -14,8 +14,8 @@
  * Bump BUILD_ID on every ship. A stale identifier is worse than none, because
  * it answers the question confidently and wrongly instead of not answering it.
  */
-export const BUILD_ID = "2026-12-08.8";
+export const BUILD_ID = "2026-12-12.1";
 
 /** What this build changed, in a few words. Non-sensitive by design. */
 export const BUILD_NOTE =
-  "Location details open where you tap; 3D roads, rail and power lines, model-style surroundings, eye level and pop-up guides on 3D views";
+  "New 3D neighbourhood page: any area in 3D, walk mode, VR, tabletop AR and GLB download, with an optional Google photoreal view";
