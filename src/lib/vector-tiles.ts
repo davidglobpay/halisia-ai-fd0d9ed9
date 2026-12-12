@@ -12,6 +12,9 @@ export const TILES_CREDIT =
   "OpenFreeMap · © OpenMapTiles · Data © OpenStreetMap contributors (ODbL)";
 /** OpenMapTiles shows a building with no height or floors at this height. */
 export const OMT_DEFAULT_HEIGHT_M = 5;
+/** What HALISIA draws for a building with no mapped height (one storey, labelled as unknown). */
+export const UNKNOWN_HEIGHT_M = 3;
+export const MAX_TILE_BUILDINGS = 6000;
 
 // ---------------------------------------------------------------- protobuf
 
@@ -219,8 +222,15 @@ const ROAD_CLASS: Record<string, [InfraKind, number]> = {
 /** Buildings and roads from decoded tiles, in lat/lng. */
 export function featuresFromTiles(
   tiles: ReadonlyArray<{ x: number; y: number; z: number; layers: TileLayer[] }>,
-  maxBuildings = 4000,
+  opts: { centre?: { lat: number; lng: number }; radiusM?: number; maxBuildings?: number } = {},
 ): { buildings: NearbyBuilding[]; lines: InfraLine[] } {
+  const maxBuildings = opts.maxBuildings ?? MAX_TILE_BUILDINGS;
+  const c = opts.centre;
+  const mLng = c ? M_PER_DEG_LAT * Math.cos((c.lat * Math.PI) / 180) : 0;
+  const dist = (p: { lat: number; lng: number }) =>
+    c ? Math.hypot((p.lng - c.lng) * mLng, (p.lat - c.lat) * M_PER_DEG_LAT) : 0;
+  const within = (p: { lat: number; lng: number }, extra: number) =>
+    !c || opts.radiusM === undefined || dist(p) <= opts.radiusM + extra;
   const buildings: NearbyBuilding[] = [];
   const lines: InfraLine[] = [];
   let id = 1;
@@ -232,19 +242,18 @@ export function featuresFromTiles(
         if (layer.name === "building" && f.type === 3) {
           if (f.props.hide_3d === true) continue;
           const h = Number(f.props.render_height);
-          const heightM =
-            Number.isFinite(h) && h > 0 ? Math.min(250, Math.max(2.5, h)) : OMT_DEFAULT_HEIGHT_M;
+          const known = Number.isFinite(h) && h > 0 && h !== OMT_DEFAULT_HEIGHT_M;
+          const heightM = known ? Math.min(250, Math.max(2.5, h)) : UNKNOWN_HEIGHT_M;
           for (const ring of f.geometry) {
             // Outer rings only (positive area in tile space); courtyards are not cut out.
             if (ring.length < 4 || ringArea(ring) <= 0) continue;
             const pts = ring.slice(0, -1).map(toLL);
-            buildings.push({
-              id: id++,
-              ring: pts,
-              heightM,
-              heightSource:
-                !Number.isFinite(h) || h === OMT_DEFAULT_HEIGHT_M ? "default" : "height",
-            });
+            const centroid = {
+              lat: pts.reduce((a, p) => a + p.lat, 0) / pts.length,
+              lng: pts.reduce((a, p) => a + p.lng, 0) / pts.length,
+            };
+            if (!within(centroid, 10)) continue;
+            buildings.push({ id: id++, ring: pts, heightM, heightSource: known ? "height" : "default" });
             if (buildings.length >= maxBuildings) return { buildings, lines };
           }
         } else if (layer.name === "transportation" && f.type === 2) {
@@ -253,12 +262,14 @@ export function featuresFromTiles(
           if (!style) continue;
           for (const line of f.geometry) {
             if (line.length < 2) continue;
+            const pts = line.map(toLL);
+            if (!pts.some((p) => within(p, 60))) continue;
             lines.push({
               id: id++,
               kind: style[0],
               widthM: style[1],
               name: null,
-              points: line.map(toLL),
+              points: pts,
             });
           }
         }
@@ -309,7 +320,7 @@ export async function loadTileFeatures(
       return { ...t, z: TILE_ZOOM, layers: bytes.length ? decodeTile(bytes, wanted) : [] };
     }),
   );
-  return featuresFromTiles(decoded);
+  return featuresFromTiles(decoded, { centre: { lat, lng }, radiusM });
 }
 
 export const browserTileIo = {

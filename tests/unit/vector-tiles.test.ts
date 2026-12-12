@@ -100,3 +100,16 @@ describe("vector tiles", () => {
     expect(tiles.length).toBeLessThanOrEqual(4);
   });
 });
+
+describe("vector tiles radius filter", () => {
+  it("drops buildings outside the radius", () => {
+    const t = lngLatToTile(-1.2864, 36.8172, 14);
+    const tile = { x: Math.floor(t.x), y: Math.floor(t.y), z: 14 };
+    const layers = decodeTile(testTile(12), new Set(["building"]));
+    const far = featuresFromTiles([{ ...tile, layers }], {
+      centre: { lat: 0.5, lng: 35 },
+      radiusM: 500,
+    });
+    expect(far.buildings).toHaveLength(0);
+  });
+});

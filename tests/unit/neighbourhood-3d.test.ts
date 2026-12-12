@@ -44,7 +44,7 @@ describe("neighbourhood 3D helpers", () => {
     expect(s.recorded).toBe(2);
     expect(s.estimated).toBe(2);
     expect(s.tallestM).toBe(30);
-    expect(s.bands).toEqual([1, 1, 0, 1, 1]);
+    expect(s.bands).toEqual([0, 1, 0, 1, 0]);
   });
 
   it("fits the neighbourhood on a tabletop", () => {

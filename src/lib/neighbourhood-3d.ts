@@ -75,14 +75,22 @@ export function heightBandColor(heightM: number): number {
   return HEIGHT_BANDS[HEIGHT_BANDS.length - 1].color;
 }
 
+/** True when a building's height was mapped (a height or floor count), not estimated. */
+export function isRecordedHeight(b: Pick<NearbyBuilding, "heightSource">): boolean {
+  return b.heightSource === "height" || b.heightSource === "levels";
+}
+
+/** Pale, neutral colour for buildings whose height is not mapped. */
+export const UNKNOWN_HEIGHT_COLOR = 0xcfc9bd;
+
 export type NeighbourhoodStats = {
   total: number;
   /** Heights from a mapped height or floor count. */
   recorded: number;
-  /** Heights estimated from the building type or a 3 m default. */
+  /** No mapped height: drawn one storey high in a pale, neutral colour. */
   estimated: number;
   tallestM: number | null;
-  /** Buildings per height band, in HEIGHT_BANDS order. */
+  /** Buildings with a recorded height, per height band, in HEIGHT_BANDS order. */
   bands: number[];
 };
 
@@ -91,12 +99,11 @@ export function neighbourhoodStats(buildings: readonly NearbyBuilding[]): Neighb
   let recorded = 0;
   let tallest: number | null = null;
   for (const b of buildings) {
-    if (b.heightSource === "height" || b.heightSource === "levels") recorded++;
+    if (!isRecordedHeight(b)) continue;
+    recorded++;
     const i = HEIGHT_BANDS.findIndex((band) => b.heightM <= band.upTo);
     bands[i < 0 ? bands.length - 1 : i]++;
-    // Only recorded heights can be called the tallest; estimates are not facts.
-    if ((b.heightSource === "height" || b.heightSource === "levels") && b.heightM > (tallest ?? 0))
-      tallest = b.heightM;
+    if (b.heightM > (tallest ?? 0)) tallest = b.heightM;
   }
   return {
     total: buildings.length,

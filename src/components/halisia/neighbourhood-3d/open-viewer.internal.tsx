@@ -85,7 +85,7 @@ export default function OpenNeighbourhoodViewer({
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.shadowMap.enabled = !coarse;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.xr.enabled = true;
     host.appendChild(renderer.domElement);
     renderer.domElement.style.touchAction = "none";

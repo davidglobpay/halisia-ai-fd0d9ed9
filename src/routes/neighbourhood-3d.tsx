@@ -10,7 +10,7 @@ import {
   PhotorealNeighbourhoodViewer,
 } from "@/components/halisia/neighbourhood-3d/viewers";
 import { getNeighbourhood3d } from "@/lib/neighbourhood-3d.functions";
-import { browserTileIo, loadTileFeatures, TILES_CREDIT } from "@/lib/vector-tiles";
+import { browserTileIo, loadTileFeatures, MAX_TILE_BUILDINGS, TILES_CREDIT } from "@/lib/vector-tiles";
 import type { NeighbourhoodData } from "@/lib/neighbourhood-3d";
 import {
   DEFAULT_NEIGHBOURHOOD_RADIUS_M,
@@ -18,6 +18,7 @@ import {
   NEIGHBOURHOOD_DISCLAIMER,
   NEIGHBOURHOOD_PRESETS,
   NEIGHBOURHOOD_RADII_M,
+  UNKNOWN_HEIGHT_COLOR,
   OPEN_DATA_CREDIT,
   PHOTOREAL_RULES,
   neighbourhoodStats,
@@ -81,7 +82,7 @@ async function loadNeighbourhood(
       buildings: f.buildings,
       infrastructure: f.lines,
       radiusM,
-      capped: f.buildings.length >= 4000,
+      capped: f.buildings.length >= MAX_TILE_BUILDINGS,
       source: TILES_CREDIT,
       retrievedAt: new Date().toISOString(),
     };
@@ -273,11 +274,11 @@ function NeighbourhoodPage() {
                         {data.data.capped ? " (only part of the area could be shown)" : ""}.
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        {stats.recorded.toLocaleString()} have a recorded height or floor count;{" "}
-                        {stats.estimated.toLocaleString()} are estimated from the building type or
-                        shown at 3 m.
+                        {stats.recorded.toLocaleString()} have a mapped height or floor count and
+                        are coloured by height. The other {stats.estimated.toLocaleString()} have no
+                        mapped height, so they are drawn low in a pale colour.
                         {stats.tallestM !== null
-                          ? ` Tallest recorded: about ${Math.round(stats.tallestM)} m.`
+                          ? ` Tallest mapped: about ${Math.round(stats.tallestM)} m.`
                           : ""}
                       </p>
                       <ul className="grid gap-1.5">
@@ -293,6 +294,18 @@ function NeighbourhoodPage() {
                             </span>
                           </li>
                         ))}
+                        <li className="flex items-center gap-2 text-xs">
+                          <span
+                            className="inline-block h-3 w-3 rounded-sm"
+                            style={{
+                              background: `#${UNKNOWN_HEIGHT_COLOR.toString(16).padStart(6, "0")}`,
+                            }}
+                          />
+                          <span className="flex-1">Height not mapped</span>
+                          <span className="tabular-nums text-muted-foreground">
+                            {stats.estimated.toLocaleString()}
+                          </span>
+                        </li>
                       </ul>
                       {stats.total === 0 && (
                         <p className="text-xs text-amber-400">

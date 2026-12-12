@@ -12,17 +12,23 @@ import {
   type InfraLine,
   type NearbyBuilding,
 } from "@/lib/site-context";
-import { HEIGHT_BANDS, NEIGHBOURHOOD_DISCLAIMER, OPEN_DATA_CREDIT } from "@/lib/neighbourhood-3d";
+import {
+  HEIGHT_BANDS,
+  NEIGHBOURHOOD_DISCLAIMER,
+  OPEN_DATA_CREDIT,
+  UNKNOWN_HEIGHT_COLOR,
+  isRecordedHeight,
+} from "@/lib/neighbourhood-3d";
 
 export type GroundFn = (x: number, z: number) => number;
 
 const ROAD_STYLE: Partial<Record<InfraKind, { color: number; lift: number }>> = {
-  major: { color: 0x3a3a3c, lift: 0.22 },
-  road: { color: 0x48484b, lift: 0.2 },
-  minor: { color: 0x5c5c60, lift: 0.18 },
-  track: { color: 0x8c7653, lift: 0.16 },
-  path: { color: 0xb4a78e, lift: 0.14 },
-  rail: { color: 0x5b4636, lift: 0.24 },
+  major: { color: 0x6e6e72, lift: 0.3 },
+  road: { color: 0x7c7c80, lift: 0.28 },
+  minor: { color: 0x8e8e92, lift: 0.26 },
+  track: { color: 0xa88f69, lift: 0.24 },
+  path: { color: 0xc9bc9f, lift: 0.22 },
+  rail: { color: 0x6b5545, lift: 0.32 },
 };
 
 export function buildGround(radiusM: number, ground: GroundFn): THREE.Mesh {
@@ -49,6 +55,7 @@ export function buildBuildings(
   ground: GroundFn,
 ): THREE.Group {
   const perBand: THREE.BufferGeometry[][] = HEIGHT_BANDS.map(() => []);
+  const unknown: THREE.BufferGeometry[] = [];
   for (const b of buildings) {
     const ring = b.ring.map((q) => toLocalMetres(q.lat, q.lng, origin.lat, origin.lng));
     if (ring.length < 3) continue;
@@ -60,26 +67,29 @@ export function buildBuildings(
     const geo = new THREE.ExtrudeGeometry(shape, { depth: b.heightM + 0.4, bevelEnabled: false });
     geo.rotateX(-Math.PI / 2);
     geo.translate(0, base, 0);
+    if (!isRecordedHeight(b)) {
+      unknown.push(geo);
+      continue;
+    }
     let band = HEIGHT_BANDS.findIndex((h) => b.heightM <= h.upTo);
     if (band < 0) band = HEIGHT_BANDS.length - 1;
     perBand[band].push(geo);
   }
   const group = new THREE.Group();
   group.name = "osm-buildings";
-  perBand.forEach((list, i) => {
+  const add = (list: THREE.BufferGeometry[], color: number, name: string) => {
     if (!list.length) return;
     const merged = mergeGeometries(list, false);
     list.forEach((g) => g.dispose());
     if (!merged) return;
-    const mesh = new THREE.Mesh(
-      merged,
-      new THREE.MeshStandardMaterial({ color: HEIGHT_BANDS[i].color, roughness: 0.85 }),
-    );
-    mesh.name = `buildings-${HEIGHT_BANDS[i].label}`;
+    const mesh = new THREE.Mesh(merged, new THREE.MeshStandardMaterial({ color, roughness: 0.85 }));
+    mesh.name = name;
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     group.add(mesh);
-  });
+  };
+  perBand.forEach((list, i) => add(list, HEIGHT_BANDS[i].color, `buildings-${HEIGHT_BANDS[i].label}`));
+  add(unknown, UNKNOWN_HEIGHT_COLOR, "buildings-height-not-mapped");
   return group;
 }
 
@@ -97,10 +107,20 @@ export function buildRoads(
     const pts = line.points.map((q) => toLocalMetres(q.lat, q.lng, origin.lat, origin.lng));
     const arr = byKind.get(line.kind) ?? [];
     const half = Math.max(0.6, line.widthM / 2);
+    // Short pieces, so the ribbon follows the hills instead of floating over dips.
+    const fine: Array<{ x: number; z: number }> = [];
     for (let i = 0; i < pts.length - 1; i++) {
       const a = pts[i];
       const b = pts[i + 1];
-      if (Math.hypot(a.x, a.z) > limit && Math.hypot(b.x, b.z) > limit) continue;
+      const steps = Math.min(200, Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 8)));
+      for (let k = 0; k < steps; k++)
+        fine.push({ x: a.x + ((b.x - a.x) * k) / steps, z: a.z + ((b.z - a.z) * k) / steps });
+    }
+    fine.push(pts[pts.length - 1]);
+    for (let i = 0; i < fine.length - 1; i++) {
+      const a = fine[i];
+      const b = fine[i + 1];
+      if (Math.hypot(a.x, a.z) > limit || Math.hypot(b.x, b.z) > limit) continue;
       const dx = b.x - a.x;
       const dz = b.z - a.z;
       const len = Math.hypot(dx, dz);
@@ -133,6 +153,9 @@ export function buildRoads(
         color: ROAD_STYLE[kind]?.color ?? 0x555555,
         roughness: 0.95,
         side: THREE.DoubleSide,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
       }),
     );
     mesh.name = `roads-${kind}`;
