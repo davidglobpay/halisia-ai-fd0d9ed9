@@ -1,0 +1,5 @@
+ .../halisia/neighbourhood-3d/open-scene.ts         | 12 ++-
+ .../neighbourhood-3d/open-viewer.internal.tsx      | 87 ++++++++++++++++++----
+ src/routeTree.gen.ts                               | 21 ++++++
+ src/routes/neighbourhood-3d.tsx                    | 63 +++++++++++-----
+ 4 files changed, 150 insertions(+), 33 deletions(-)
