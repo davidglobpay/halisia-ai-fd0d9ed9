@@ -1,0 +1,39 @@
+desk-orbit error: Failed to load resource: the server responded with a status of 404 ()
+desk-orbit error: Failed to load resource: the server responded with a status of 404 ()
+desk-orbit serverfn 200 :3000/_serverFn/4fd75913ba02903967d70329432ecb34b7c6b1e3115d8baec2d9ba31cf333df4
+desk-orbit: no canvas page.waitForSelector: Timeout 90000ms exceeded.
+Call log:
+  - waiting for locator('[data-testid=neighbourhood-open-viewer] canvas') to be visible
+
+desk-orbit after failed: locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.
+desk-orbit main: 3D · AR · VR |  | See a neighbourhood in 3D |  | Pick a place in Kenya. HALISIA builds the streets and buildings around it in 3D from open map data, so you can fly over it, walk it, put it on a table in AR or walk it in a VR headset. |  | 1. Choose a place |  | Nairobi CBD | Westlands, Nairobi | Kilimani, Nairobi | Mombasa Old Town | Kisumu CBD | Nakuru town | Kitengela | Eldoret town | Go | Or drop a pin on the map |  | 2. How much to show |  | 250 m around it | 500 m around it | 800 m around it |  | 3. Which view |  | Open map 3D (works in AR and VR) | Google photoreal (look only) |  | The OpenStreetMap service is busy right now. Please try again in a minute. |  | Visualisation only. Building shapes and heights are as mapped by volunteers or estimated, and the centre marker is not a boundary, title or survey. |  | Buildings and roads © OpenStreetMap contributors (ODbL). Terrain: Terrain Tiles on AWS (Mapzen, SRTM and other open DEMs).
+desk-orbit aside: 
+desk-walk error: Failed to load resource: the server responded with a status of 404 ()
+desk-walk error: Failed to load resource: the server responded with a status of 404 ()
+desk-walk serverfn 200 :3000/_serverFn/4fd75913ba02903967d70329432ecb34b7c6b1e3115d8baec2d9ba31cf333df4
+desk-walk: no canvas page.waitForSelector: Timeout 90000ms exceeded.
+Call log:
+  - waiting for locator('[data-testid=neighbourhood-open-viewer] canvas') to be visible
+
+desk-walk after failed: locator.click: Timeout 30000ms exceeded.
+desk-walk main: 3D · AR · VR |  | See a neighbourhood in 3D |  | Pick a place in Kenya. HALISIA builds the streets and buildings around it in 3D from open map data, so you can fly over it, walk it, put it on a table in AR or walk it in a VR headset. |  | 1. Choose a place |  | Nairobi CBD | Westlands, Nairobi | Kilimani, Nairobi | Mombasa Old Town | Kisumu CBD | Nakuru town | Kitengela | Eldoret town | Go | Or drop a pin on the map |  | 2. How much to show |  | 250 m around it | 500 m around it | 800 m around it |  | 3. Which view |  | Open map 3D (works in AR and VR) | Google photoreal (look only) |  | The OpenStreetMap service is busy right now. Please try again in a minute. |  | Visualisation only. Building shapes and heights are as mapped by volunteers or estimated, and the centre marker is not a boundary, title or survey. |  | Buildings and roads © OpenStreetMap contributors (ODbL). Terrain: Terrain Tiles on AWS (Mapzen, SRTM and other open DEMs).
+desk-walk aside: 
+mobile-westlands error: Failed to load resource: the server responded with a status of 404 ()
+mobile-westlands error: Failed to load resource: the server responded with a status of 404 ()
+mobile-westlands serverfn 200 :3000/_serverFn/4fd75913ba02903967d70329432ecb34b7c6b1e3115d8baec2d9ba31cf333df4
+mobile-westlands: no canvas page.waitForSelector: Timeout 90000ms exceeded.
+Call log:
+  - waiting for locator('[data-testid=neighbourhood-open-viewer] canvas') to be visible
+
+mobile-westlands after failed: locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.
+mobile-westlands main: 3D · AR · VR |  | See a neighbourhood in 3D |  | Pick a place in Kenya. HALISIA builds the streets and buildings around it in 3D from open map data, so you can fly over it, walk it, put it on a table in AR or walk it in a VR headset. |  | 1. Choose a place |  | Nairobi CBD | Westlands, Nairobi | Kilimani, Nairobi | Mombasa Old Town | Kisumu CBD | Nakuru town | Kitengela | Eldoret town | Go | Or drop a pin on the map |  | 2. How much to show |  | 250 m around it | 500 m around it | 800 m around it |  | 3. Which view |  | Open map 3D (works in AR and VR) | Google photoreal (look only) |  | The OpenStreetMap service is busy right now. Please try again in a minute. |  | Visualisation only. Building shapes and heights are as mapped by volunteers or estimated, and the centre marker is not a boundary, title or survey. |  | Buildings and roads © OpenStreetMap contributors (ODbL). Terrain: Terrain Tiles on AWS (Mapzen, SRTM and other open DEMs).
+mobile-westlands aside: 
+photoreal-off error: Failed to load resource: the server responded with a status of 404 ()
+photoreal-off error: Failed to load resource: the server responded with a status of 404 ()
+photoreal-off: no canvas page.waitForSelector: Timeout 90000ms exceeded.
+Call log:
+  - waiting for locator('[data-testid=neighbourhood-open-viewer] canvas') to be visible
+
+photoreal-off main: 3D · AR · VR |  | See a neighbourhood in 3D |  | Pick a place in Kenya. HALISIA builds the streets and buildings around it in 3D from open map data, so you can fly over it, walk it, put it on a table in AR or walk it in a VR headset. |  | 1. Choose a place |  | Nairobi CBD | Westlands, Nairobi | Kilimani, Nairobi | Mombasa Old Town | Kisumu CBD | Nakuru town | Kitengela | Eldoret town | Go | Or drop a pin on the map |  | 2. How much to show |  | 250 m around it | 500 m around it | 800 m around it |  | 3. Which view |  | Open map 3D (works in AR and VR) | Google photoreal (look only) |  | Google's photoreal view is not switched on yet. |  | It needs HALISIA's own Google Maps Platform key with the Map Tiles API enabled. Until then, the open map 3D view works everywhere, including AR and VR. |  | Use the open map 3D view |  | Google photoreal view: streamed live from Google, shown with Google's attribution. It cannot be downloaded, used offline, measured or placed in AR.
+photoreal-off aside: 
+glb failed: page.waitForSelector: Timeout 90000ms exceeded.
