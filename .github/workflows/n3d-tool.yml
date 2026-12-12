@@ -6,7 +6,22 @@ on:
 permissions:
   contents: write
 jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe Overpass
+        run: |
+          A='(around:500,-1.2864,36.8172)'
+          Q1="[out:json][timeout:40];way[\"building\"]$A;out tags geom 3000;(way[\"highway\"]$A;);out tags geom 1500;"
+          Q2="[out:json][timeout:25];(way[\"building\"]$A;way[\"highway\"]$A;);out tags geom 900;"
+          for ep in https://overpass-api.de/api/interpreter https://overpass.kumi.systems/api/interpreter; do
+            for q in "$Q1" "$Q2"; do
+              curl -s -o /tmp/r.json -w "$ep %{http_code} %{size_download} %{time_total}\n" -H "User-Agent: HalisiaAI/1.0" -H "Content-Type: text/plain" --data-binary "$q" "$ep"
+              head -c 300 /tmp/r.json; echo
+            done
+          done
   capture:
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
