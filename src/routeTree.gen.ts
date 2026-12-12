@@ -25,6 +25,7 @@ import { Route as LogoQaRouteImport } from './routes/logo-qa'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ModelLabRouteImport } from './routes/model-lab'
+import { Route as Neighbourhood3dRouteImport } from './routes/neighbourhood-3d'
 import { Route as PassportRouteImport } from './routes/passport'
 import { Route as PlotPlannerRouteImport } from './routes/plot-planner'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -142,6 +143,11 @@ const McpRoute = McpRouteImport.update({
 const ModelLabRoute = ModelLabRouteImport.update({
   id: '/model-lab',
   path: '/model-lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Neighbourhood3dRoute = Neighbourhood3dRouteImport.update({
+  id: '/neighbourhood-3d',
+  path: '/neighbourhood-3d',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PassportRoute = PassportRouteImport.update({
@@ -361,6 +367,7 @@ export interface FileRoutesByFullPath {
   '/marketplace': typeof MarketplaceRouteWithChildren
   '/mcp': typeof McpRoute
   '/model-lab': typeof ModelLabRoute
+  '/neighbourhood-3d': typeof Neighbourhood3dRoute
   '/passport': typeof PassportRoute
   '/plot-planner': typeof PlotPlannerRoute
   '/pricing': typeof PricingRoute
@@ -416,6 +423,7 @@ export interface FileRoutesByTo {
   '/logo-qa': typeof LogoQaRoute
   '/mcp': typeof McpRoute
   '/model-lab': typeof ModelLabRoute
+  '/neighbourhood-3d': typeof Neighbourhood3dRoute
   '/passport': typeof PassportRoute
   '/plot-planner': typeof PlotPlannerRoute
   '/pricing': typeof PricingRoute
@@ -474,6 +482,7 @@ export interface FileRoutesById {
   '/marketplace': typeof MarketplaceRouteWithChildren
   '/mcp': typeof McpRoute
   '/model-lab': typeof ModelLabRoute
+  '/neighbourhood-3d': typeof Neighbourhood3dRoute
   '/passport': typeof PassportRoute
   '/plot-planner': typeof PlotPlannerRoute
   '/pricing': typeof PricingRoute
@@ -532,6 +541,7 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/mcp'
     | '/model-lab'
+    | '/neighbourhood-3d'
     | '/passport'
     | '/plot-planner'
     | '/pricing'
@@ -587,6 +597,7 @@ export interface FileRouteTypes {
     | '/logo-qa'
     | '/mcp'
     | '/model-lab'
+    | '/neighbourhood-3d'
     | '/passport'
     | '/plot-planner'
     | '/pricing'
@@ -644,6 +655,7 @@ export interface FileRouteTypes {
     | '/marketplace'
     | '/mcp'
     | '/model-lab'
+    | '/neighbourhood-3d'
     | '/passport'
     | '/plot-planner'
     | '/pricing'
@@ -702,6 +714,7 @@ export interface RootRouteChildren {
   MarketplaceRoute: typeof MarketplaceRouteWithChildren
   McpRoute: typeof McpRoute
   ModelLabRoute: typeof ModelLabRoute
+  Neighbourhood3dRoute: typeof Neighbourhood3dRoute
   PassportRoute: typeof PassportRoute
   PlotPlannerRoute: typeof PlotPlannerRoute
   PricingRoute: typeof PricingRoute
@@ -836,6 +849,13 @@ declare module '@tanstack/react-router' {
       path: '/model-lab'
       fullPath: '/model-lab'
       preLoaderRoute: typeof ModelLabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neighbourhood-3d': {
+      id: '/neighbourhood-3d'
+      path: '/neighbourhood-3d'
+      fullPath: '/neighbourhood-3d'
+      preLoaderRoute: typeof Neighbourhood3dRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/passport': {
@@ -1188,6 +1208,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarketplaceRoute: MarketplaceRouteWithChildren,
   McpRoute: McpRoute,
   ModelLabRoute: ModelLabRoute,
+  Neighbourhood3dRoute: Neighbourhood3dRoute,
   PassportRoute: PassportRoute,
   PlotPlannerRoute: PlotPlannerRoute,
   PricingRoute: PricingRoute,

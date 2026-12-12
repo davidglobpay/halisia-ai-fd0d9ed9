@@ -6,7 +6,12 @@
  */
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { toLocalMetres, type InfraKind, type InfraLine, type NearbyBuilding } from "@/lib/site-context";
+import {
+  toLocalMetres,
+  type InfraKind,
+  type InfraLine,
+  type NearbyBuilding,
+} from "@/lib/site-context";
 import { HEIGHT_BANDS, NEIGHBOURHOOD_DISCLAIMER, OPEN_DATA_CREDIT } from "@/lib/neighbourhood-3d";
 
 export type GroundFn = (x: number, z: number) => number;
@@ -117,7 +122,10 @@ export function buildRoads(
     if (!arr.length) continue;
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.Float32BufferAttribute(arr, 3));
-    geo.setAttribute("uv", new THREE.Float32BufferAttribute(new Array((arr.length / 3) * 2).fill(0), 2));
+    geo.setAttribute(
+      "uv",
+      new THREE.Float32BufferAttribute(new Array((arr.length / 3) * 2).fill(0), 2),
+    );
     geo.computeVertexNormals();
     const mesh = new THREE.Mesh(
       geo,

@@ -66,7 +66,10 @@ function photorealKey(): string {
 function NeighbourhoodPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/neighbourhood-3d" });
-  const point = search.lat !== undefined && search.lng !== undefined ? { lat: search.lat, lng: search.lng } : null;
+  const point =
+    search.lat !== undefined && search.lng !== undefined
+      ? { lat: search.lat, lng: search.lng }
+      : null;
   const radiusM = search.r ?? DEFAULT_NEIGHBOURHOOD_RADIUS_M;
   const view: View = search.view ?? "open";
   const key = photorealKey();
@@ -117,7 +120,9 @@ function NeighbourhoodPage() {
             e.preventDefault();
             const p = parseLatLngText(coordText);
             if (!p) {
-              setCoordError("Type a point in Kenya as latitude, longitude, for example -1.2864, 36.8172.");
+              setCoordError(
+                "Type a point in Kenya as latitude, longitude, for example -1.2864, 36.8172.",
+              );
               return;
             }
             setCoordError(null);
@@ -137,9 +142,15 @@ function NeighbourhoodPage() {
         </form>
         {coordError && <p className="text-xs text-amber-400">{coordError}</p>}
         <details>
-          <summary className="cursor-pointer text-xs text-muted-foreground">Or drop a pin on the map</summary>
+          <summary className="cursor-pointer text-xs text-muted-foreground">
+            Or drop a pin on the map
+          </summary>
           <div className="mt-2">
-            <PinPicker lat={point?.lat ?? null} lng={point?.lng ?? null} onPick={(lat, lng) => go({ lat, lng })} />
+            <PinPicker
+              lat={point?.lat ?? null}
+              lng={point?.lng ?? null}
+              onPick={(lat, lng) => go({ lat, lng })}
+            />
           </div>
         </details>
 
@@ -152,7 +163,9 @@ function NeighbourhoodPage() {
               onClick={() => go({ r })}
               aria-pressed={radiusM === r}
               className={`rounded-full border px-3 py-1.5 text-xs ${
-                radiusM === r ? "border-accent bg-accent/15 text-accent" : "border-white/15 text-muted-foreground"
+                radiusM === r
+                  ? "border-accent bg-accent/15 text-accent"
+                  : "border-white/15 text-muted-foreground"
               }`}
             >
               {r} m around it
@@ -167,7 +180,9 @@ function NeighbourhoodPage() {
             onClick={() => go({ view: undefined })}
             aria-pressed={view === "open"}
             className={`rounded-full border px-3 py-1.5 text-xs ${
-              view === "open" ? "border-accent bg-accent/15 text-accent" : "border-white/15 text-muted-foreground"
+              view === "open"
+                ? "border-accent bg-accent/15 text-accent"
+                : "border-white/15 text-muted-foreground"
             }`}
           >
             Open map 3D (works in AR and VR)
@@ -177,7 +192,9 @@ function NeighbourhoodPage() {
             onClick={() => go({ view: "photoreal" })}
             aria-pressed={view === "photoreal"}
             className={`rounded-full border px-3 py-1.5 text-xs ${
-              view === "photoreal" ? "border-accent bg-accent/15 text-accent" : "border-white/15 text-muted-foreground"
+              view === "photoreal"
+                ? "border-accent bg-accent/15 text-accent"
+                : "border-white/15 text-muted-foreground"
             }`}
           >
             Google photoreal (look only)
@@ -196,7 +213,8 @@ function NeighbourhoodPage() {
           <>
             {data.isLoading && (
               <div className="flex h-[40vh] items-center justify-center rounded-2xl border border-white/10 text-sm text-muted-foreground">
-                <Loader2 className="mr-2 h-4 w-4 animate-spin text-accent" /> Fetching buildings and roads…
+                <Loader2 className="mr-2 h-4 w-4 animate-spin text-accent" /> Fetching buildings and
+                roads…
               </div>
             )}
             {data.isError && (
@@ -223,13 +241,16 @@ function NeighbourhoodPage() {
                   {stats && (
                     <>
                       <p>
-                        <strong>{stats.total.toLocaleString()}</strong> buildings mapped within {radiusM} m
-                        {data.data.capped ? " (the first 3,000 are shown)" : ""}.
+                        <strong>{stats.total.toLocaleString()}</strong> buildings mapped within{" "}
+                        {radiusM} m{data.data.capped ? " (the first 3,000 are shown)" : ""}.
                       </p>
                       <p className="text-xs text-muted-foreground">
                         {stats.recorded.toLocaleString()} have a recorded height or floor count;{" "}
-                        {stats.estimated.toLocaleString()} are estimated from the building type or shown at 3 m.
-                        {stats.tallestM !== null ? ` Tallest recorded: about ${Math.round(stats.tallestM)} m.` : ""}
+                        {stats.estimated.toLocaleString()} are estimated from the building type or
+                        shown at 3 m.
+                        {stats.tallestM !== null
+                          ? ` Tallest recorded: about ${Math.round(stats.tallestM)} m.`
+                          : ""}
                       </p>
                       <ul className="grid gap-1.5">
                         {HEIGHT_BANDS.map((b, i) => (
@@ -239,13 +260,16 @@ function NeighbourhoodPage() {
                               style={{ background: `#${b.color.toString(16).padStart(6, "0")}` }}
                             />
                             <span className="flex-1">{b.label}</span>
-                            <span className="tabular-nums text-muted-foreground">{stats.bands[i].toLocaleString()}</span>
+                            <span className="tabular-nums text-muted-foreground">
+                              {stats.bands[i].toLocaleString()}
+                            </span>
                           </li>
                         ))}
                       </ul>
                       {stats.total === 0 && (
                         <p className="text-xs text-amber-400">
-                          No buildings are mapped here yet in OpenStreetMap, so only the land is shown.
+                          No buildings are mapped here yet in OpenStreetMap, so only the land is
+                          shown.
                         </p>
                       )}
                     </>
@@ -264,13 +288,18 @@ function NeighbourhoodPage() {
         {point && view === "photoreal" && (
           <>
             {key ? (
-              <PhotorealNeighbourhoodViewer lat={point.lat} lng={point.lng} radiusM={radiusM} apiKey={key} />
+              <PhotorealNeighbourhoodViewer
+                lat={point.lat}
+                lng={point.lng}
+                radiusM={radiusM}
+                apiKey={key}
+              />
             ) : (
               <div className="rounded-2xl border border-white/10 bg-black/20 p-6 text-sm">
                 <p className="font-semibold">Google's photoreal view is not switched on yet.</p>
                 <p className="mt-2 text-muted-foreground">
-                  It needs HALISIA's own Google Maps Platform key with the Map Tiles API enabled. Until then,
-                  the open map 3D view works everywhere, including AR and VR.
+                  It needs HALISIA's own Google Maps Platform key with the Map Tiles API enabled.
+                  Until then, the open map 3D view works everywhere, including AR and VR.
                 </p>
                 <KitButton size="sm" className="mt-3" onClick={() => go({ view: undefined })}>
                   Use the open map 3D view

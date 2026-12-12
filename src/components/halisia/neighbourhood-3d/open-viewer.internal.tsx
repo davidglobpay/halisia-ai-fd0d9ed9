@@ -96,7 +96,12 @@ export default function OpenNeighbourhoodViewer({
     scene.background = sky;
     scene.fog = new THREE.Fog(sky, radiusM * 1.6, radiusM * 4);
 
-    const camera = new THREE.PerspectiveCamera(55, host.clientWidth / host.clientHeight, 0.05, radiusM * 8);
+    const camera = new THREE.PerspectiveCamera(
+      55,
+      host.clientWidth / host.clientHeight,
+      0.05,
+      radiusM * 8,
+    );
     const dolly = new THREE.Group();
     dolly.add(camera);
     scene.add(dolly);
@@ -180,7 +185,9 @@ export default function OpenNeighbourhoodViewer({
     const onKey = (e: KeyboardEvent, down: boolean) => {
       if (modeRef.current !== "walk") return;
       const k = e.key.toLowerCase();
-      if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright", "shift"].includes(k)) {
+      if (
+        ["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright", "shift"].includes(k)
+      ) {
         if (down) keys.add(k);
         else keys.delete(k);
         e.preventDefault();
@@ -348,7 +355,9 @@ export default function OpenNeighbourhoodViewer({
       } else if (!xrKind && modeRef.current === "walk") {
         const fast = keys.has("shift") ? 3 : 1;
         const speed = 6 * fast * dt;
-        const fwd = (keys.has("w") || keys.has("arrowup") ? 1 : 0) - (keys.has("s") || keys.has("arrowdown") ? 1 : 0);
+        const fwd =
+          (keys.has("w") || keys.has("arrowup") ? 1 : 0) -
+          (keys.has("s") || keys.has("arrowdown") ? 1 : 0);
         const str = (keys.has("d") ? 1 : 0) - (keys.has("a") ? 1 : 0);
         const turn = (keys.has("arrowleft") ? 1 : 0) - (keys.has("arrowright") ? 1 : 0);
         yaw += turn * dt * 1.5;
@@ -411,7 +420,10 @@ export default function OpenNeighbourhoodViewer({
       window.removeEventListener("pointerup", pu);
       renderer.domElement.removeEventListener("pointerdown", pd);
       renderer.setAnimationLoop(null);
-      void renderer.xr.getSession()?.end().catch(() => undefined);
+      void renderer.xr
+        .getSession()
+        ?.end()
+        .catch(() => undefined);
       controls.dispose();
       if (world) disposeObject(world);
       reticle.geometry.dispose();
@@ -459,7 +471,11 @@ export default function OpenNeighbourhoodViewer({
   return (
     <div className="grid gap-3" data-testid="neighbourhood-open-viewer">
       <div className="flex flex-wrap items-center gap-2">
-        <div className="inline-flex rounded-full border border-white/15 p-0.5" role="group" aria-label="How to move">
+        <div
+          className="inline-flex rounded-full border border-white/15 p-0.5"
+          role="group"
+          aria-label="How to move"
+        >
           {(["orbit", "walk"] as const).map((m) => (
             <button
               key={m}
@@ -477,11 +493,19 @@ export default function OpenNeighbourhoodViewer({
             </button>
           ))}
         </div>
-        <KitButton size="sm" disabled={!xr.vr || !!busy} onClick={() => void run("Starting VR…", () => apiRef.current!.enterVR())}>
+        <KitButton
+          size="sm"
+          disabled={!xr.vr || !!busy}
+          onClick={() => void run("Starting VR…", () => apiRef.current!.enterVR())}
+        >
           {xr.vr ? "Walk in VR headset" : "VR: needs a WebXR headset"}
         </KitButton>
         {!isIOS && (
-          <KitButton size="sm" disabled={!xr.ar || !!busy} onClick={() => void run("Starting AR…", () => apiRef.current!.enterAR())}>
+          <KitButton
+            size="sm"
+            disabled={!xr.ar || !!busy}
+            onClick={() => void run("Starting AR…", () => apiRef.current!.enterAR())}
+          >
             {xr.ar ? "Place on a table (AR)" : "AR: needs an ARCore phone in Chrome"}
           </KitButton>
         )}
@@ -512,11 +536,39 @@ export default function OpenNeighbourhoodViewer({
           <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center">
             <div className="pointer-events-auto grid grid-cols-3 gap-1.5 rounded-2xl bg-black/50 p-2 text-white">
               <span />
-              <button type="button" className="rounded-lg bg-white/15 px-3 py-2 text-sm" aria-label="Walk forward" {...holdProps("w")}>▲</button>
+              <button
+                type="button"
+                className="rounded-lg bg-white/15 px-3 py-2 text-sm"
+                aria-label="Walk forward"
+                {...holdProps("w")}
+              >
+                ▲
+              </button>
               <span />
-              <button type="button" className="rounded-lg bg-white/15 px-3 py-2 text-sm" aria-label="Turn left" {...holdProps("arrowleft")}>⟲</button>
-              <button type="button" className="rounded-lg bg-white/15 px-3 py-2 text-sm" aria-label="Walk back" {...holdProps("s")}>▼</button>
-              <button type="button" className="rounded-lg bg-white/15 px-3 py-2 text-sm" aria-label="Turn right" {...holdProps("arrowright")}>⟳</button>
+              <button
+                type="button"
+                className="rounded-lg bg-white/15 px-3 py-2 text-sm"
+                aria-label="Turn left"
+                {...holdProps("arrowleft")}
+              >
+                ⟲
+              </button>
+              <button
+                type="button"
+                className="rounded-lg bg-white/15 px-3 py-2 text-sm"
+                aria-label="Walk back"
+                {...holdProps("s")}
+              >
+                ▼
+              </button>
+              <button
+                type="button"
+                className="rounded-lg bg-white/15 px-3 py-2 text-sm"
+                aria-label="Turn right"
+                {...holdProps("arrowright")}
+              >
+                ⟳
+              </button>
             </div>
           </div>
         )}
@@ -528,14 +580,21 @@ export default function OpenNeighbourhoodViewer({
               : "Terrain unavailable: flat ground shown"}
         </div>
         {busy && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/40 text-sm text-white">{busy}</div>
+          <div className="absolute inset-0 flex items-center justify-center bg-black/40 text-sm text-white">
+            {busy}
+          </div>
         )}
       </div>
 
       {/* Shown over the camera during AR on phones that support it. */}
-      <div ref={overlayRef} className={inXr === "ar" ? "fixed inset-x-0 bottom-6 flex justify-center" : "hidden"}>
+      <div
+        ref={overlayRef}
+        className={inXr === "ar" ? "fixed inset-x-0 bottom-6 flex justify-center" : "hidden"}
+      >
         <div className="rounded-full bg-black/70 px-4 py-2 text-sm text-white">
-          {arPlaced ? "Walk around the model. Close AR with your phone's back button." : "Point at a table or floor, then tap to place the neighbourhood."}
+          {arPlaced
+            ? "Walk around the model. Close AR with your phone's back button."
+            : "Point at a table or floor, then tap to place the neighbourhood."}
         </div>
       </div>
 
