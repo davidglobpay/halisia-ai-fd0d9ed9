@@ -71,3 +71,20 @@ describe("dropEmptySearch", () => {
     expect(out).toEqual({ lng: 36.8, label: "Plot", n: 0 });
   });
 });
+
+describe("reverse place lookup fallback", () => {
+  it("names the nearest Kenyan place", async () => {
+    const { parsePhotonReverse } = await import("@/lib/geocode-kenya");
+    expect(
+      parsePhotonReverse({
+        features: [
+          {
+            geometry: { coordinates: [36.8219, -1.2864] },
+            properties: { name: "Kenyatta Avenue", countrycode: "KE", city: "Nairobi", osm_key: "highway" },
+          },
+        ],
+      }),
+    ).toEqual({ ok: true, address: "Kenyatta Avenue, Nairobi, Kenya" });
+    expect(parsePhotonReverse({ features: [] })).toEqual({ ok: false });
+  });
+});

@@ -4,7 +4,7 @@ import { FeatureRail } from "@/components/halisia/feature-rail";
 import { z } from "zod";
 import { fallback } from "@tanstack/zod-adapter";
 import { motion } from "framer-motion";
-import { type ReactNode } from "react";
+import { type MouseEvent, type ReactNode } from "react";
 import {
   ArrowRight,
   Brain,
@@ -42,6 +42,21 @@ import {
   priceKes,
 } from "@/lib/service-pricing";
 import { previewQuote } from "@/lib/scout-pricing";
+
+/**
+ * In-page links ("Start with a point", "How it works"): scroll to the section
+ * directly and record the #hash without a navigation. A bare hash change went
+ * through the router, which dropped the hash and left the page where it was.
+ */
+function jumpTo(e: MouseEvent<HTMLAnchorElement>) {
+  const id = e.currentTarget.getAttribute("href")?.slice(1);
+  const el = id ? document.getElementById(id) : null;
+  if (!el) return;
+  e.preventDefault();
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  window.history.replaceState(window.history.state, "", `#${id}`);
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -185,6 +200,7 @@ function LandingBody() {
                 </Link>
                 <a
                   href="#hero-map"
+                  onClick={jumpTo}
                   className="inline-flex items-center gap-1.5 rounded-full glass border border-foreground/15 px-4 py-2 text-xs font-medium text-foreground hover:bg-foreground/5 transition"
                 >
                   Pick a point on the map
@@ -383,12 +399,13 @@ function LandingBody() {
               </Link>
               <a
                 href="#hero-map"
+                onClick={jumpTo}
                 data-testid="launch-cta"
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent text-primary-foreground font-medium px-6 py-3 shadow-[0_10px_40px_-10px_rgba(20,123,53,0.55)]"
               >
                 Start with a point <ArrowRight className="h-4 w-4" />
               </a>
-              <a href="#intelligence" className="glass rounded-full px-6 py-3 text-sm">
+              <a href="#intelligence" onClick={jumpTo} className="glass rounded-full px-6 py-3 text-sm">
                 How it works
               </a>
             </div>
@@ -446,10 +463,10 @@ function LandingBody() {
               <Link to="/title-deed" className="hover:text-white transition">
                 Title deed
               </Link>
-              <a href="#intelligence" className="hover:text-white transition">
+              <a href="#intelligence" onClick={jumpTo} className="hover:text-white transition">
                 Intelligence
               </a>
-              <a href="#how" className="hover:text-white transition">
+              <a href="#how" onClick={jumpTo} className="hover:text-white transition">
                 How it works
               </a>
               <Link to="/privacy" className="hover:text-white transition">

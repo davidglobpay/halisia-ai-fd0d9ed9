@@ -14,8 +14,7 @@ import {
 import { SearchBar } from "@/components/halisia/search-bar";
 import { MapFrame } from "@/components/halisia/map-frame";
 import { useMyLocation } from "@/hooks/use-my-location";
-import { geocodeKenya } from "@/lib/geocode-kenya";
-import { reverseGeocode } from "@/lib/reverse-geocode.functions";
+import { geocodeKenya, reverseGeocodeKenya } from "@/lib/geocode-kenya";
 import { generateLocationDossier } from "@/lib/pdf-dossier";
 import { classifyMapError } from "@/lib/static-map-cache";
 import { PassportLinks } from "@/components/halisia/land-passport/passport-links";
@@ -123,7 +122,7 @@ function Explore() {
     setLoading(true);
     setGeoStage("Reverse-geocoding pin…");
     try {
-      const res = await reverseGeocode({ data: { lat, lng } });
+      const res = await reverseGeocodeKenya(lat, lng);
       if (res.ok) setLoc({ lat, lng, address: res.address });
     } catch (e) {
       console.error(e);

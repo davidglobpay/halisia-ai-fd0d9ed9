@@ -8,6 +8,7 @@
  * source answered, and is always treated as approximate.
  */
 import { geocodeAddress } from "./geocode.functions";
+import { reverseGeocode } from "./reverse-geocode.functions";
 import { looksLikeParcelIdentifier } from "./parcel-identifier";
 
 type GoogleResult = Awaited<ReturnType<typeof geocodeAddress>>;
@@ -127,6 +128,45 @@ export async function geocodeKenya(query: string): Promise<KenyaGeocodeResult> {
       return await photonSearch(q);
     } catch {
       throw err;
+    }
+  }
+}
+
+/** The nearest named place for a point, from OpenStreetMap (Photon), in Kenya only. */
+export function parsePhotonReverse(json: unknown): { ok: true; address: string } | { ok: false } {
+  const res = parsePhoton(json, "");
+  if (!res.ok) return { ok: false };
+  return { ok: true, address: res.address };
+}
+
+/**
+ * Address for a point: the Google reverse geocoder for signed-in visitors,
+ * otherwise the nearest OpenStreetMap place. Callers keep showing the
+ * coordinates when neither answers.
+ */
+export async function reverseGeocodeKenya(
+  lat: number,
+  lng: number,
+): Promise<{ ok: true; address: string; source: string } | { ok: false }> {
+  try {
+    const res = await reverseGeocode({ data: { lat, lng } });
+    return res.ok ? { ok: true, address: res.address, source: GOOGLE_GEOCODE_SOURCE } : { ok: false };
+  } catch {
+    if (typeof window === "undefined") return { ok: false };
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10_000);
+    try {
+      const r = await fetch(
+        `https://photon.komoot.io/reverse?lat=${lat}&lon=${lng}&limit=1&lang=en`,
+        { signal: controller.signal },
+      );
+      if (!r.ok) return { ok: false };
+      const out = parsePhotonReverse(await r.json());
+      return out.ok ? { ...out, source: OSM_GEOCODE_SOURCE } : out;
+    } catch {
+      return { ok: false };
+    } finally {
+      clearTimeout(timer);
     }
   }
 }
