@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { dropEmptySearch } from "@/lib/search-cleanup";
 import { fallback, zodValidator } from "@tanstack/zod-adapter";
 import { useMemo, useRef, useState } from "react";
 import { z } from "zod";
@@ -40,6 +41,7 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/design-studio")({
   validateSearch: zodValidator(searchSchema),
+  search: { middlewares: [dropEmptySearch] },
   head: () => ({
     meta: [
       { title: "3D Design Studio — HALISIA AI" },

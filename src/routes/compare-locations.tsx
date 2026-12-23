@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState, useEffect } from "react";
 import { ArrowLeft, ArrowLeftRight, Loader2, Search, X, Minus, ArrowRight } from "lucide-react";
 import { z } from "zod";
-import { geocodeAddress } from "@/lib/geocode.functions";
+import { geocodeKenya } from "@/lib/geocode-kenya";
 import { getLocationIntel, type LocationIntel } from "@/lib/location-intel.functions";
 import { generateNarrative, type NarrativeOutput } from "@/lib/ai-narrative.functions";
 import {
@@ -71,7 +71,7 @@ function useResolved(raw: string | undefined, labelHint?: string) {
           ...coord,
           address: labelHint || `${coord.lat.toFixed(5)}, ${coord.lng.toFixed(5)}`,
         };
-      const res = await geocodeAddress({ data: { query: raw } });
+      const res = await geocodeKenya(raw);
       if (!res.ok) throw new Error(`Couldn't find “${raw}”`);
       return { lat: res.lat, lng: res.lng, address: res.address };
     },

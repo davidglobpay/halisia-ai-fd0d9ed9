@@ -1,4 +1,5 @@
 import {
+import { dropEmptySearch } from "@/lib/search-cleanup";
   ClimateEvidence,
   PhysicalEvidence,
 } from "@/components/halisia/land-passport/evidence-charts";
@@ -66,6 +67,7 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/passport")({
   validateSearch: zodValidator(searchSchema),
+  search: { middlewares: [dropEmptySearch] },
   head: () => ({
     meta: [
       { title: "Land Passport — HALISIA AI" },

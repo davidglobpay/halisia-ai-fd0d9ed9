@@ -3,7 +3,7 @@ import { Loader2, Search } from "lucide-react";
 import { MapView, type MapTypeId } from "@/components/halisia/map-view";
 import { StreetViewPanel } from "@/components/halisia/land-passport/street-view-panel";
 import { PassportLinks } from "@/components/halisia/land-passport/passport-links";
-import { geocodeAddress } from "@/lib/geocode.functions";
+import { geocodeKenya } from "@/lib/geocode-kenya";
 import { classifyGeocode, STATUS_META, type LocationStatus } from "@/lib/location-validation";
 import { GlobeIntro } from "@/components/halisia/globe-intro";
 import { PARCEL_IDENTIFIER_NOTICE } from "@/lib/parcel-identifier";
@@ -39,7 +39,7 @@ export function HeroMap() {
     setBusy(true);
     setErr(null);
     try {
-      const r = await geocodeAddress({ data: { query: q } });
+      const r = await geocodeKenya(q);
       if (!r.ok)
         setErr(
           r.reason === "parcel_identifier"
@@ -53,7 +53,7 @@ export function HeroMap() {
           label: r.address,
           status: classifyGeocode(r.types),
           gt: r.locationType,
-          source: "Google Geocoding",
+          source: r.source,
           radiusM: r.radiusM,
         });
     } catch {

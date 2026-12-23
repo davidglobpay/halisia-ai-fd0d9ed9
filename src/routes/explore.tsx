@@ -14,7 +14,7 @@ import {
 import { SearchBar } from "@/components/halisia/search-bar";
 import { MapFrame } from "@/components/halisia/map-frame";
 import { useMyLocation } from "@/hooks/use-my-location";
-import { geocodeAddress } from "@/lib/geocode.functions";
+import { geocodeKenya } from "@/lib/geocode-kenya";
 import { reverseGeocode } from "@/lib/reverse-geocode.functions";
 import { generateLocationDossier } from "@/lib/pdf-dossier";
 import { classifyMapError } from "@/lib/static-map-cache";
@@ -169,7 +169,7 @@ function Explore() {
             return;
           }
         }
-        const res = await geocodeAddress({ data: { query } });
+        const res = await geocodeKenya(query);
         if (!res.ok) {
           setError(`Couldn't find “${query}” in Kenya. Try a nearby town or road.`);
         } else {
@@ -177,7 +177,9 @@ function Explore() {
         }
       } catch (e) {
         console.error(e);
-        setError("Search failed. Please try again.");
+        setError(
+          "Search is unavailable right now. Type coordinates such as -1.2921, 36.8219, or tap the map to choose a point.",
+        );
       } finally {
         setLoading(false);
       }
