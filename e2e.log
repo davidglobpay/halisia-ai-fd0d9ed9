@@ -1,0 +1,218 @@
+
+Running 21 tests using 2 workers
+
+  ✓   1 [chromium] › tests/e2e/guarded-release.smoke.spec.ts:26:5 › guarded release route shells › / renders without an uncaught application exception (2.8s)
+  ✓   3 [chromium] › tests/e2e/guarded-release.smoke.spec.ts:26:5 › guarded release route shells › /explore renders without an uncaught application exception (1.6s)
+  ✓   4 [chromium] › tests/e2e/guarded-release.smoke.spec.ts:26:5 › guarded release route shells › /marketplace renders without an uncaught application exception (1.7s)
+  ✓   5 [chromium] › tests/e2e/guarded-release.smoke.spec.ts:26:5 › guarded release route shells › /title-deed renders without an uncaught application exception (1.6s)
+  ✓   6 [chromium] › tests/e2e/guarded-release.smoke.spec.ts:26:5 › guarded release route shells › /spatial renders without an uncaught application exception (1.3s)
+  ✓   7 [chromium] › tests/e2e/guarded-release.smoke.spec.ts:26:5 › guarded release route shells › /connections renders without an uncaught application exception (1.4s)
+  ✓   8 [chromium] › tests/e2e/guarded-release.smoke.spec.ts:26:5 › guarded release route shells › /compare renders without an uncaught application exception (1.1s)
+  ✓   9 [chromium] › tests/e2e/guarded-release.smoke.spec.ts:26:5 › guarded release route shells › /reports renders without an uncaught application exception (6.6s)
+  ✓  10 [chromium] › tests/e2e/guarded-release.smoke.spec.ts:26:5 › guarded release route shells › /pricing renders without an uncaught application exception (1.5s)
+  ✘   2 [chromium] › tests/e2e/geolocation-denied.spec.ts:38:3 › Geolocation denied fallback › landing page exposes manual lat,lng search when My Location is denied (1.0m)
+  ✓  12 [chromium] › tests/e2e/geolocation-denied.spec.ts:54:3 › Geolocation denied fallback › simulated pin remains usable inside /explore after denied permission (6.6s)
+  ✓  13 [chromium] › tests/e2e/loading-ui.spec.ts:4:1 › PDF dossier button shows progress UI, then downloads (5.4s)
+  ✘  14 [chromium] › tests/e2e/loading-ui.spec.ts:25:1 › Launch CTA on landing takes the visitor to the map (7.2s)
+  ✘  11 [chromium] › tests/e2e/guarded-release.smoke.spec.ts:38:3 › guarded release route shells › dashboard redirects an unauthenticated visitor to login (1.3m)
+  ✓  16 [chromium] › tests/e2e/guarded-release.smoke.spec.ts:44:3 › guarded release route shells › mobile navigation exposes named controls without horizontal page overflow (2.2s)
+  ✘  15 [chromium] › tests/e2e/map-click.spec.ts:3:1 › clicking the map reverse-geocodes and updates the sidebar address (21.9s)
+  ✓  18 [chromium] › tests/e2e/wave2-terrain.spec.ts:3:1 › Wave 2 terrain — hover elevation, slope/relief stats, legend and refresh (9.4s)
+  ✓  17 [chromium] › tests/e2e/multi-location.spec.ts:11:5 › Waves 1-4 across multiple Kenya locations › Nairobi CBD — waves 1-4 render and PDF downloads (44.0s)
+  ✓  19 [chromium] › tests/e2e/wave2-terrain.spec.ts:78:1 › Wave 4 provenance export — JSON and CSV downloads (57.2s)
+  ✘  20 [chromium] › tests/e2e/multi-location.spec.ts:11:5 › Waves 1-4 across multiple Kenya locations › Kisumu — waves 1-4 render and PDF downloads (36.3s)
+  ✓  21 [chromium] › tests/e2e/multi-location.spec.ts:11:5 › Waves 1-4 across multiple Kenya locations › Mombasa — waves 1-4 render and PDF downloads (33.6s)
+
+
+  1) [chromium] › tests/e2e/geolocation-denied.spec.ts:38:3 › Geolocation denied fallback › landing page exposes manual lat,lng search when My Location is denied 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByTestId('search-my-location').first()
+
+
+      40 |   }) => {
+      41 |     await page.goto("/");
+    > 42 |     await page.getByTestId("search-my-location").first().click();
+         |                                                          ^
+      43 |
+      44 |     const manual = page.getByLabel(/enter latitude and longitude/i);
+      45 |     await expect(manual).toBeVisible();
+        at /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/app/tests/e2e/geolocation-denied.spec.ts:42:58
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/geolocation-denied-Geoloca-ea20a--when-My-Location-is-denied-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/geolocation-denied-Geoloca-ea20a--when-My-Location-is-denied-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/geolocation-denied-Geoloca-ea20a--when-My-Location-is-denied-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/geolocation-denied-Geoloca-ea20a--when-My-Location-is-denied-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/geolocation-denied-Geoloca-ea20a--when-My-Location-is-denied-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests/e2e/guarded-release.smoke.spec.ts:38:3 › guarded release route shells › dashboard redirects an unauthenticated visitor to login 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/auth\?redirect=%2Fdashboard/
+    Received string:  "http://localhost:3000/dashboard"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        2 × unexpected value "http://localhost:3000/dashboard"
+
+
+      38 |   test("dashboard redirects an unauthenticated visitor to login", async ({ page }) => {
+      39 |     await page.goto("/dashboard");
+    > 40 |     await expect(page).toHaveURL(/\/auth\?redirect=%2Fdashboard/);
+         |                        ^
+      41 |     await expect(page.getByRole("heading").first()).toBeVisible();
+      42 |   });
+      43 |
+        at /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/app/tests/e2e/guarded-release.smoke.spec.ts:40:24
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/guarded-release.smoke-guar-a88c0-henticated-visitor-to-login-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/guarded-release.smoke-guar-a88c0-henticated-visitor-to-login-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/guarded-release.smoke-guar-a88c0-henticated-visitor-to-login-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/guarded-release.smoke-guar-a88c0-henticated-visitor-to-login-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests/e2e/loading-ui.spec.ts:25:1 › Launch CTA on landing takes the visitor to the map 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /#hero-map$/
+    Received string:  "http://localhost:3000/"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        13 × unexpected value "http://localhost:3000/"
+
+
+      29 |   await cta.click();
+      30 |   // "Start with a point" scrolls to the landing map, where the search lives.
+    > 31 |   await expect(page).toHaveURL(/#hero-map$/);
+         |                      ^
+      32 |   await expect(page.getByTestId("hero-map")).toBeInViewport();
+      33 | });
+      34 |
+        at /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/app/tests/e2e/loading-ui.spec.ts:31:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/loading-ui-Launch-CTA-on-l-58ba2-akes-the-visitor-to-the-map-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/loading-ui-Launch-CTA-on-l-58ba2-akes-the-visitor-to-the-map-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/loading-ui-Launch-CTA-on-l-58ba2-akes-the-visitor-to-the-map-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/loading-ui-Launch-CTA-on-l-58ba2-akes-the-visitor-to-the-map-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/loading-ui-Launch-CTA-on-l-58ba2-akes-the-visitor-to-the-map-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests/e2e/map-click.spec.ts:3:1 › clicking the map reverse-geocodes and updates the sidebar address 
+
+    Error: Timeout 15000ms exceeded while waiting on the predicate
+
+      22 |   await expect
+      23 |     .poll(async () => (await addressPill.textContent()) ?? "", { timeout: 15_000 })
+    > 24 |     .not.toBe(initial);
+         |          ^
+      25 | });
+      26 |
+        at /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/app/tests/e2e/map-click.spec.ts:24:10
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/map-click-clicking-the-map-d8982-updates-the-sidebar-address-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/map-click-clicking-the-map-d8982-updates-the-sidebar-address-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/map-click-clicking-the-map-d8982-updates-the-sidebar-address-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/map-click-clicking-the-map-d8982-updates-the-sidebar-address-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/map-click-clicking-the-map-d8982-updates-the-sidebar-address-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › tests/e2e/multi-location.spec.ts:11:5 › Waves 1-4 across multiple Kenya locations › Kisumu — waves 1-4 render and PDF downloads 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('weather-panel')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 30000ms
+      - waiting for getByTestId('weather-panel')
+
+
+      21 |       // Wave 1 · Weather + GIS
+      22 |       await page.getByTestId("tab-weather").click();
+    > 23 |       await expect(page.getByTestId("weather-panel")).toBeVisible({ timeout: 30_000 });
+         |                                                       ^
+      24 |       await page.getByTestId("tab-layers").click();
+      25 |       await expect(page.locator(".leaflet-container").first()).toBeVisible({ timeout: 15_000 });
+      26 |
+        at /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/app/tests/e2e/multi-location.spec.ts:23:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/multi-location-Waves-1-4-a-51394--4-render-and-PDF-downloads-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/multi-location-Waves-1-4-a-51394--4-render-and-PDF-downloads-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/multi-location-Waves-1-4-a-51394--4-render-and-PDF-downloads-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/multi-location-Waves-1-4-a-51394--4-render-and-PDF-downloads-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/multi-location-Waves-1-4-a-51394--4-render-and-PDF-downloads-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    [chromium] › tests/e2e/geolocation-denied.spec.ts:38:3 › Geolocation denied fallback › landing page exposes manual lat,lng search when My Location is denied 
+    [chromium] › tests/e2e/guarded-release.smoke.spec.ts:38:3 › guarded release route shells › dashboard redirects an unauthenticated visitor to login 
+    [chromium] › tests/e2e/loading-ui.spec.ts:25:1 › Launch CTA on landing takes the visitor to the map 
+    [chromium] › tests/e2e/map-click.spec.ts:3:1 › clicking the map reverse-geocodes and updates the sidebar address 
+    [chromium] › tests/e2e/multi-location.spec.ts:11:5 › Waves 1-4 across multiple Kenya locations › Kisumu — waves 1-4 render and PDF downloads 
+  16 passed (3.6m)
