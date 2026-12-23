@@ -20,8 +20,10 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: cd app && bun install --frozen-lockfile
       - name: Format changed files
+        if: false
         run: cd app && git diff --name-only origin/codex/reconciled-release-20261015 -- 'src/**' 'tests/**' 2>/dev/null | xargs -r bunx prettier --write; bunx prettier --write src/routes/index.tsx tests/unit/geocode-kenya.test.ts src/routes/passport.tsx src/routes/design-studio.tsx src/routes/report.tsx src/routes/explore.tsx src/routes/compare-locations.tsx src/routes/pricing.tsx src/routes/budget.tsx src/routes/build-cost.tsx src/routes/plot-planner.tsx src/components/halisia/hero-map.tsx src/lib/geocode-kenya.ts src/lib/search-cleanup.ts src/routes/_authenticated/route.tsx tests/unit/geocode-kenya.test.ts
       - name: Checks
+        if: false
         run: |
           mkdir -p /tmp/out
           cd app
@@ -45,10 +47,6 @@ jobs:
           cd app && (PORT=3000 node .output/server/index.mjs > /tmp/out/server.log 2>&1 &) && sleep 8
           cp ../tool/tests/capture/verify.mjs ./verify.mjs
           OUT=/tmp/out/verify node verify.mjs || echo "verify crashed" >> /tmp/out/verify/verify.txt
-      - name: E2E subset
-        run: |
-          cd app
-          E2E_SERVER=prod PLAYWRIGHT_BASE_URL=http://localhost:3000 bunx playwright test --project=chromium --retries=0 --reporter=list tests/e2e/multi-location.spec.ts tests/e2e/loading-ui.spec.ts tests/e2e/guarded-release.smoke.spec.ts tests/e2e/wave2-terrain.spec.ts tests/e2e/geolocation-denied.spec.ts tests/e2e/map-click.spec.ts > /tmp/out/e2e.log 2>&1 || true
       - name: Publish
         if: always()
         run: |

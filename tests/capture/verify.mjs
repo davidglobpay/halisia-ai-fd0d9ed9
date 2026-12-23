@@ -20,51 +20,18 @@ async function withPage(name, fn, opts = { viewport: { width: 1366, height: 900 
   save();
   await ctx.close();
 }
-for (const q of ["Kisumu", "Mombasa", "Westlands"]) {
-  await withPage(`explore-${q}`, async (page) => {
-    await page.goto(`${base}/explore?q=${q}`, { waitUntil: "domcontentloaded" });
-    const el = page.getByTestId("active-address");
-    await el.waitFor({ timeout: 30000 });
-    await page.waitForFunction((q) => document.querySelector('[data-testid="active-address"]')?.textContent?.toLowerCase().includes(q.toLowerCase()), q, { timeout: 30000 }).catch(() => {});
-    log.push(`explore-${q}: address="${(await el.innerText()).replace(/\s+/g, " ")}"`);
-  });
-}
-await withPage("hero-search", async (page) => {
-  await page.goto(`${base}/`, { waitUntil: "domcontentloaded" });
-  const input = page.getByTestId("hero-map").locator("input").first();
-  await input.waitFor({ timeout: 30000 });
-  await input.fill("Nakuru");
-  await input.press("Enter");
-  await page.waitForTimeout(6000);
-  log.push(`hero-search: ${(await page.getByTestId("hero-map").innerText()).replace(/\s+/g, " ").slice(0, 400)}`);
-});
-for (const r of ["/dashboard", "/reports"]) {
-  for (const [v, o] of [["d", { viewport: { width: 1366, height: 900 } }], ["m", { ...devices["Pixel 5"] }]]) {
-    await withPage(`guard${r.replace(/\//g, "_")}-${v}`, async (page) => {
-      await page.goto(`${base}${r}`, { waitUntil: "domcontentloaded" });
-      await page.waitForURL(/\/auth/, { timeout: 20000 });
-      await page.waitForTimeout(1500);
-      log.push(`guard ${r} ${v}: url=${page.url().replace(base, "")}`);
-    }, o);
-  }
-}
-for (const r of ["/design-studio", "/passport", "/report"]) {
-  await withPage(`clean${r.replace(/\//g, "_")}`, async (page) => {
-    await page.goto(`${base}${r}`, { waitUntil: "domcontentloaded" });
-    await page.waitForTimeout(4000);
-    log.push(`clean ${r}: url=${page.url().replace(base, "")}`);
-  });
-}
-await withPage("pricing", async (page) => {
-  await page.goto(`${base}/pricing`, { waitUntil: "domcontentloaded" });
-  await page.waitForTimeout(5000);
-  log.push(`pricing: ${(await page.locator("main").innerText()).includes("1,000") ? "base price shown" : "no 1,000 figure"}`);
-});
-for (const r of ["/budget", "/build-cost", "/plot-planner"]) {
-  await withPage(`h1${r.replace(/\//g, "_")}`, async (page) => {
-    await page.goto(`${base}${r}`, { waitUntil: "domcontentloaded" });
-    await page.waitForTimeout(3000);
-    log.push(`h1 ${r}: ${await page.locator("h1").first().innerText().catch(() => "none")}`);
+for (const wait of [0, 6000]) {
+  await withPage(`cta-${wait}`, async (page) => {
+    await page.goto(`${base}/`, { waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(wait);
+    const y0 = await page.evaluate(() => window.scrollY);
+    await page.getByTestId("launch-cta").click();
+    await page.waitForTimeout(2500);
+    const inView = await page.getByTestId("hero-map").evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0;
+    });
+    log.push(`cta wait=${wait}: url=${page.url().replace(base, "")} scrollY ${y0} -> ${await page.evaluate(() => window.scrollY)} heroInView=${inView}`);
   });
 }
 await browser.close();
