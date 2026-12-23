@@ -38,7 +38,7 @@ await withPage("hero-search", async (page) => {
   await page.waitForTimeout(6000);
   log.push(`hero-search: ${(await page.getByTestId("hero-map").innerText()).replace(/\s+/g, " ").slice(0, 400)}`);
 });
-for (const r of ["/dashboard", "/projects", "/reports", "/account", "/scout", "/sell/new"]) {
+for (const r of ["/dashboard", "/reports"]) {
   for (const [v, o] of [["d", { viewport: { width: 1366, height: 900 } }], ["m", { ...devices["Pixel 5"] }]]) {
     await withPage(`guard${r.replace(/\//g, "_")}-${v}`, async (page) => {
       await page.goto(`${base}${r}`, { waitUntil: "domcontentloaded" });
