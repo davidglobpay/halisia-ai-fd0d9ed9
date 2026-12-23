@@ -405,7 +405,11 @@ function LandingBody() {
               >
                 Start with a point <ArrowRight className="h-4 w-4" />
               </a>
-              <a href="#intelligence" onClick={jumpTo} className="glass rounded-full px-6 py-3 text-sm">
+              <a
+                href="#intelligence"
+                onClick={jumpTo}
+                className="glass rounded-full px-6 py-3 text-sm"
+              >
                 How it works
               </a>
             </div>

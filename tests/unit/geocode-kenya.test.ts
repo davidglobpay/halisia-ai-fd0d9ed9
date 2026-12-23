@@ -80,7 +80,12 @@ describe("reverse place lookup fallback", () => {
         features: [
           {
             geometry: { coordinates: [36.8219, -1.2864] },
-            properties: { name: "Kenyatta Avenue", countrycode: "KE", city: "Nairobi", osm_key: "highway" },
+            properties: {
+              name: "Kenyatta Avenue",
+              countrycode: "KE",
+              city: "Nairobi",
+              osm_key: "highway",
+            },
           },
         ],
       }),

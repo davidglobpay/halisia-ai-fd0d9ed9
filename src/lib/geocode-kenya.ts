@@ -150,7 +150,9 @@ export async function reverseGeocodeKenya(
 ): Promise<{ ok: true; address: string; source: string } | { ok: false }> {
   try {
     const res = await reverseGeocode({ data: { lat, lng } });
-    return res.ok ? { ok: true, address: res.address, source: GOOGLE_GEOCODE_SOURCE } : { ok: false };
+    return res.ok
+      ? { ok: true, address: res.address, source: GOOGLE_GEOCODE_SOURCE }
+      : { ok: false };
   } catch {
     if (typeof window === "undefined") return { ok: false };
     const controller = new AbortController();
