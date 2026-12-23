@@ -1,5 +1,5 @@
-import {
 import { dropEmptySearch } from "@/lib/search-cleanup";
+import {
   ClimateEvidence,
   PhysicalEvidence,
 } from "@/components/halisia/land-passport/evidence-charts";
