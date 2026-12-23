@@ -1,27 +1,59 @@
-name: audit live (read-only crawl)
-# Temporary: opens each page of the live site and records errors. No clicks, no forms.
+name: verify fixes
+# Temporary: checks the fixes branch, formats it, and runs read-only page checks on a local build.
 on:
   push:
     branches: [claude/audit-20261223]
 permissions:
   contents: write
 jobs:
-  crawl:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: tool
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/fixes-20261223
+          path: app
       - uses: oven-sh/setup-bun@v2
-      - run: bun install --frozen-lockfile
-      - run: bunx playwright install --with-deps chromium
-      - run: node tests/capture/crawl.mjs || true
+      - run: cd app && bun install --frozen-lockfile
+      - name: Format changed files
+        run: cd app && git diff --name-only origin/codex/reconciled-release-20261015 -- 'src/**' 'tests/**' 2>/dev/null | xargs -r bunx prettier --write || bunx prettier --write src/lib/geocode-kenya.ts src/lib/search-cleanup.ts src/routes/_authenticated/route.tsx tests/unit/geocode-kenya.test.ts
+      - name: Checks
+        run: |
+          mkdir -p /tmp/out
+          cd app
+          (bun run format:check > /tmp/out/format.log 2>&1; echo "exit $?" >> /tmp/out/format.log) || true
+          (bunx eslint . --max-warnings=0 > /tmp/out/lint.log 2>&1; echo "exit $?" >> /tmp/out/lint.log) || true
+          (bun run typecheck > /tmp/out/typecheck.log 2>&1; echo "exit $?" >> /tmp/out/typecheck.log) || true
+          (bunx vitest run > /tmp/out/vitest.log 2>&1; echo "exit $?" >> /tmp/out/vitest.log) || true
+      - name: Commit formatting
+        run: |
+          cd app
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A src tests
+          git diff --cached --quiet || { git commit -m "chore: format" && git push origin HEAD:claude/fixes-20261223; }
+      - run: cd app && bunx vite build --mode production
         env:
-          OUT: /tmp/out
+          NITRO_PRESET: node-server
+      - run: cd app && bunx playwright install --with-deps chromium
+      - name: Verify
+        run: |
+          cd app && (PORT=3000 node .output/server/index.mjs > /tmp/out/server.log 2>&1 &) && sleep 8
+          cp ../tool/tests/capture/verify.mjs ./verify.mjs
+          OUT=/tmp/out/verify node verify.mjs || echo "verify crashed" >> /tmp/out/verify/verify.txt
+      - name: E2E subset
+        run: |
+          cd app
+          E2E_SERVER=prod PLAYWRIGHT_BASE_URL=http://localhost:3000 bunx playwright test --project=chromium --retries=0 --reporter=list tests/e2e/multi-location.spec.ts tests/e2e/loading-ui.spec.ts tests/e2e/guarded-release.smoke.spec.ts tests/e2e/wave2-terrain.spec.ts tests/e2e/geolocation-denied.spec.ts tests/e2e/map-click.spec.ts > /tmp/out/e2e.log 2>&1 || true
       - name: Publish
         if: always()
         run: |
-          cd /tmp/out && git init -q && git checkout -q -b claude/audit-crawl-${{ github.run_number }}
+          cd /tmp/out && git init -q && git checkout -q -b claude/verify-out-${{ github.run_number }}
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -qm crawl
-          git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" claude/audit-crawl-${{ github.run_number }}
+          git add -A && git commit -qm verify
+          git push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" claude/verify-out-${{ github.run_number }}
