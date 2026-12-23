@@ -1,0 +1,30 @@
+explore-Kisumu: address="INSPECTINGKisumu, Kisumu County, Kenya"
+explore-Kisumu: errors=["console: Failed to load resource: the server responded with a status of 404 ()"]
+explore-Mombasa: address="INSPECTINGMombasa County, Kenya"
+explore-Mombasa: errors=["console: Failed to load resource: the server responded with a status of 404 ()"]
+explore-Westlands: address="INSPECTINGWestlands, Nairobi, Nairobi City, Nairobi County, Kenya"
+explore-Westlands: errors=["console: Failed to load resource: the server responded with a status of 404 ()"]
+hero-search: LIVE MAP Pick any point in Kenya Map Satellite Street View Replay Oops! Something went wrong. This page didn't load Google Maps correctly. See the JavaScript console for technical details. + − 1 km 1 mi Leaflet | Tiles © Esri and contributors OSM FALLBACK · GOOGLE MAPS UNAVAILABLE Retry Google Nakuru, Nakuru West, Kenya -0.28027, 36.07120 · Search / administrative area VIEW LAND PASSPORT COUNTY IN
+hero-search: errors=["console: Failed to load resource: the server responded with a status of 404 ()","console: Google Maps JavaScript API error: RefererNotAllowedMapError\nhttps://developers.google.com/maps/documentation/javascript/error-messages#referer-not-allowed-map-error\nYour site URL to be authorized: htt"]
+guard /dashboard d: url=/auth?redirect=%2Fdashboard
+guard_dashboard-d: errors=["console: Failed to load resource: the server responded with a status of 404 ()"]
+guard /dashboard m: url=/auth?redirect=%2Fdashboard
+guard_dashboard-m: errors=["console: Failed to load resource: the server responded with a status of 404 ()","console: TypeError: Cannot read properties of undefined (reading 'routeId')\n    at Ic (http://localhost:3000/assets/index-C5vzF2Ae.js:13:42624)\n    at Do (http://localhost:3000/assets/index-C5vzF2Ae.js:9:47551","Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.","Minified React error #422; visit https://react.dev/errors/422 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."]
+guard /reports d: url=/auth?redirect=%2Freports
+guard_reports-d: errors=["console: Failed to load resource: the server responded with a status of 404 ()","console: TypeError: Cannot read properties of undefined (reading 'routeId')\n    at Ic (http://localhost:3000/assets/index-C5vzF2Ae.js:13:42624)\n    at Do (http://localhost:3000/assets/index-C5vzF2Ae.js:9:47551","Minified React error #520; visit https://react.dev/errors/520 for the full message or use the non-minified dev environment for full errors and additional helpful warnings.","Minified React error #422; visit https://react.dev/errors/422 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."]
+guard /reports m: url=/auth?redirect=%2Freports
+guard_reports-m: errors=["console: Failed to load resource: the server responded with a status of 404 ()"]
+clean /design-studio: url=/design-studio
+clean_design-studio: errors=["console: Failed to load resource: the server responded with a status of 404 ()"]
+clean /passport: url=/passport?status=approximate
+clean_passport: errors=["console: Failed to load resource: the server responded with a status of 404 ()"]
+clean /report: url=/report?lat=0&lng=0
+clean_report: errors=["console: Failed to load resource: the server responded with a status of 404 ()"]
+pricing: base price shown
+pricing: errors=["console: Failed to load resource: the server responded with a status of 404 ()","console: Failed to load resource: the server responded with a status of 401 ()"]
+h1 /budget: Budget planner
+h1_budget: errors=["console: Failed to load resource: the server responded with a status of 404 ()"]
+h1 /build-cost: Build cost calculator
+h1_build-cost: errors=["console: Failed to load resource: the server responded with a status of 404 ()"]
+h1 /plot-planner: Place a house on your plot
+h1_plot-planner: errors=["console: Failed to load resource: the server responded with a status of 404 ()"]
