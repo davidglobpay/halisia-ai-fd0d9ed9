@@ -1,0 +1,11 @@
+$ prettier --check .
+Checking formatting...
+[[31merror[39m] src/routes/passport.tsx: SyntaxError: Identifier expected. (2:1)
+[[31merror[39m] [0m [90m 1 |[39m [36mimport[39m {
+[[31merror[39m] [31m[1m>[22m[39m[90m 2 |[39m [36mimport[39m { dropEmptySearch } [36mfrom[39m [32m"@/lib/search-cleanup"[39m[33m;[39m
+[[31merror[39m]  [90m   |[39m [31m[1m^[22m[39m
+[[31merror[39m]  [90m 3 |[39m   [33mClimateEvidence[39m[33m,[39m
+[[31merror[39m]  [90m 4 |[39m   [33mPhysicalEvidence[39m[33m,[39m
+[[31merror[39m]  [90m 5 |[39m } [36mfrom[39m [32m"@/components/halisia/land-passport/evidence-charts"[39m[33m;[39m[0m
+Error occurred when checking code style in the above file.
+exit 2
