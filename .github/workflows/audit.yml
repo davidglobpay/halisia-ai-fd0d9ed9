@@ -20,7 +20,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: cd app && bun install --frozen-lockfile
       - name: Format changed files
-        run: cd app && git diff --name-only origin/codex/reconciled-release-20261015 -- 'src/**' 'tests/**' 2>/dev/null | xargs -r bunx prettier --write || bunx prettier --write src/lib/geocode-kenya.ts src/lib/search-cleanup.ts src/routes/_authenticated/route.tsx tests/unit/geocode-kenya.test.ts
+        run: cd app && git diff --name-only origin/codex/reconciled-release-20261015 -- 'src/**' 'tests/**' 2>/dev/null | xargs -r bunx prettier --write; bunx prettier --write src/routes/passport.tsx src/routes/design-studio.tsx src/routes/report.tsx src/routes/explore.tsx src/routes/compare-locations.tsx src/routes/pricing.tsx src/routes/budget.tsx src/routes/build-cost.tsx src/routes/plot-planner.tsx src/components/halisia/hero-map.tsx src/lib/geocode-kenya.ts src/lib/search-cleanup.ts src/routes/_authenticated/route.tsx tests/unit/geocode-kenya.test.ts
       - name: Checks
         run: |
           mkdir -p /tmp/out
