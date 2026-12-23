@@ -44,7 +44,7 @@ jobs:
       - run: cd app && bunx playwright install --with-deps chromium
       - name: Verify
         run: |
-          cd app && (PORT=3000 node .output/server/index.mjs > /tmp/out/server.log 2>&1 &) && for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 2; done
+          mkdir -p /tmp/out/verify && cd app && (PORT=3000 node .output/server/index.mjs > /tmp/out/server.log 2>&1 &) && for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 2; done
           cp ../tool/tests/capture/verify.mjs ./verify.mjs
           OUT=/tmp/out/verify node verify.mjs || echo "verify crashed" >> /tmp/out/verify/verify.txt
       - name: Publish
