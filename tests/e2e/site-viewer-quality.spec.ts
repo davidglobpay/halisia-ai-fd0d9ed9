@@ -128,6 +128,8 @@ async function openViewer(page: Page, url: string, info: TestInfo) {
 }
 
 test("masonry house: frame, controls, sofa and sky light", async ({ page }, info) => {
+  // Twelve steps on a software GPU land right at the 3-minute file limit in CI.
+  test.setTimeout(300_000);
   // CI draws with a software GPU; a smaller canvas keeps the page responsive
   // enough for clicks (lit interiors take seconds a frame at full desktop size).
   if (info.project.name === "chromium") await page.setViewportSize({ width: 1024, height: 640 });
