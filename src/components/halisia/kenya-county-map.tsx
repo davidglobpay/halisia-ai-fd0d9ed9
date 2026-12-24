@@ -2,7 +2,6 @@
 import { useEffect, useMemo, useRef, useState, lazy, Suspense } from "react";
 import { ClientOnly } from "@tanstack/react-router";
 import counties from "@/data/kenya-county-list.json";
-import countyBordersUrl from "@/data/kenya-counties.json?url";
 import { loadGoogleMaps, resetGoogleMapsLoader } from "@/lib/google-maps-loader";
 import {
   METRIC_LABELS,
@@ -56,15 +55,9 @@ const COUNTIES: County[] = counties;
 /** The only metric HALISIA can source at county level. */
 const METRIC: CountyMetric = "population";
 
-/**
- * County borders are 108 KB, so they load with the map, not with the page.
- * Fetched as a file: as an import, the bundler merges the short county list
- * into the borders and the page downloads both.
- */
+/** County borders are 108 KB, so they load with the map, not with the page. */
 async function loadCountiesGeoJson(): Promise<object> {
-  const res = await fetch(countyBordersUrl);
-  if (!res.ok) throw new Error(`County borders did not load (${res.status})`);
-  return res.json();
+  return (await import("@/data/kenya-counties.json")).default;
 }
 
 // Colour ramp: low → high across the logarithmic density range.
