@@ -904,7 +904,28 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nearbyInfra, terrain, ctxStyle, contextTerrain, relief]);
 
+  /* ---------------- ground mesh, then the house on it */
+  useEffect(() => {
+    const e = eng.current;
+    if (!e || !terrain) return;
+    if (e.ground) {
+      e.scene.remove(e.ground);
+      disposeSubtree(e.ground);
+    }
+    e.terrain = terrain;
+    e.ground = buildGround(
+      terrain,
+      imagery === "loading" || ctxStyle === "model" ? null : imagery,
+      e.renderer,
+    );
+    e.scene.add(e.ground);
+    placeHouse(stacked);
+    // Rebuilding the house on every imagery change is unnecessary; terrain and stack drive it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [terrain, imagery, ctxStyle]);
+
   /* ---------------- the land around the plot (1.6 km) */
+  // Run after ground rebuilds so the new apron, not the discarded one, is lowered.
   useEffect(() => {
     const e = eng.current;
     if (!e || !terrain) return;
@@ -932,26 +953,6 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
       apron.position.y = Math.min(apron.position.y, low - 2);
     }
   }, [terrain, contextTerrain, contextImagery, relief, ctxStyle, imagery]);
-
-  /* ---------------- ground mesh, then the house on it */
-  useEffect(() => {
-    const e = eng.current;
-    if (!e || !terrain) return;
-    if (e.ground) {
-      e.scene.remove(e.ground);
-      disposeSubtree(e.ground);
-    }
-    e.terrain = terrain;
-    e.ground = buildGround(
-      terrain,
-      imagery === "loading" || ctxStyle === "model" ? null : imagery,
-      e.renderer,
-    );
-    e.scene.add(e.ground);
-    placeHouse(stacked);
-    // Rebuilding the house on every imagery change is unnecessary; terrain and stack drive it.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [terrain, imagery, ctxStyle]);
 
   useEffect(() => {
     if (eng.current?.terrain) placeHouse(stacked);
