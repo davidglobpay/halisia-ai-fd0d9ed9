@@ -161,16 +161,24 @@ export function MaterialStudio() {
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(el);
-    renderer.setAnimationLoop(() => {
+    const draw = () => {
       controls.update();
       renderer.render(scene, camera);
-    });
+    };
+    // This sits below the house viewer, so it is usually off screen. Draw only
+    // while it can be seen; two live 3D scenes slow phones and drain batteries.
+    const seen = new IntersectionObserver(
+      ([entry]) => renderer.setAnimationLoop(entry?.isIntersecting ? draw : null),
+      { rootMargin: "100px" },
+    );
+    seen.observe(el);
 
     api.current = {
       apply: (f) => void apply(f),
       light,
       dispose: () => {
         renderer.setAnimationLoop(null);
+        seen.disconnect();
         ro.disconnect();
         controls.dispose();
         owned.forEach((t) => t.dispose());

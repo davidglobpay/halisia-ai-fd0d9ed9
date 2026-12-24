@@ -67,7 +67,9 @@ async function download(page: Page, click: () => Promise<void>) {
   return { file, via: "download-or-panel" as const };
 }
 
-const viewer = (page: Page) => page.getByTestId("model-lab-site-mode").locator("canvas");
+// Site mode also holds the material studio's canvas, so name the one meant.
+const VIEWER_CANVAS = 'canvas[aria-label="Schematic site model viewer"]';
+const viewer = (page: Page) => page.getByTestId("model-lab-site-mode").locator(VIEWER_CANVAS);
 
 /**
  * Copy the WebGL canvas into a small 2D canvas right after three.js draws
@@ -76,11 +78,11 @@ const viewer = (page: Page) => page.getByTestId("model-lab-site-mode").locator("
  */
 async function drawnColours(page: Page): Promise<number> {
   return page.evaluate(
-    () =>
+    (selector) =>
       new Promise<number>((resolve) => {
         requestAnimationFrame(() => {
           const c = document.querySelector<HTMLCanvasElement>(
-            '[data-testid="model-lab-site-mode"] canvas',
+            `[data-testid="model-lab-site-mode"] ${selector}`,
           );
           const o = document.createElement("canvas");
           o.width = 64;
@@ -95,6 +97,7 @@ async function drawnColours(page: Page): Promise<number> {
           resolve(seen.size);
         });
       }),
+    VIEWER_CANVAS,
   );
 }
 
@@ -125,6 +128,8 @@ async function openViewer(page: Page, url: string, info: TestInfo) {
 }
 
 test("masonry house: frame, controls, sofa and sky light", async ({ page }, info) => {
+  // Twelve steps on a software GPU land right at the 3-minute file limit in CI.
+  test.setTimeout(300_000);
   // CI draws with a software GPU; a smaller canvas keeps the page responsive
   // enough for clicks (lit interiors take seconds a frame at full desktop size).
   if (info.project.name === "chromium") await page.setViewportSize({ width: 1024, height: 640 });

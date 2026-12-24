@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { stubSpatialRecords } from "./helpers/spatial";
 
 /**
  * Visual snapshot coverage for the two Spatial failure-state surfaces:
@@ -41,6 +42,7 @@ test.describe("spatial failure-state visuals", () => {
   test.skip(({ viewport }) => !viewport || viewport.width < 900, "desktop viewport only");
 
   test.beforeEach(async ({ page }: { page: Page }) => {
+    await stubSpatialRecords(page);
     await page.addInitScript(() => {
       window.localStorage.setItem("halisia:navguide:v1:seen", "playwright");
     });

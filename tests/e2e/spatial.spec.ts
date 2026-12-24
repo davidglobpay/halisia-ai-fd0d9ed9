@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { stubSpatialRecords } from "./helpers/spatial";
 
 /**
  * Focused /spatial coverage: route load, capability states, unsupported-AR
@@ -8,6 +9,7 @@ import { expect, test } from "@playwright/test";
  */
 
 test.beforeEach(async ({ page }) => {
+  await stubSpatialRecords(page);
   // Keep the global first-visit guide from obscuring Spatial controls. The
   // guide has its own coverage; these tests isolate the Spatial workflow.
   await page.addInitScript(() => {
@@ -69,6 +71,9 @@ test.describe("XR permission-denied recovery (mocked WebXR)", () => {
   test("denied AR start shows a distinct error and retries deterministically", async ({ page }) => {
     await page.goto("/spatial");
     await expect(page.getByTestId("spatial-parcel-list")).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator('[data-testid="spatial-canvas"] canvas')).toBeVisible({
+      timeout: 20_000,
+    });
     const launch = page.getByTestId("spatial-start-ar");
     await expect(launch).toBeEnabled();
 
@@ -91,6 +96,9 @@ test.describe("XR permission-denied recovery (mocked WebXR)", () => {
   test("denied VR start differentiates the VR message", async ({ page }) => {
     await page.goto("/spatial");
     await expect(page.getByTestId("spatial-parcel-list")).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator('[data-testid="spatial-canvas"] canvas')).toBeVisible({
+      timeout: 20_000,
+    });
     await page.getByTestId("spatial-start-vr").click();
     await expect(page.getByTestId("spatial-ar-fallback")).toContainText(
       /permission to start the immersive VR/i,

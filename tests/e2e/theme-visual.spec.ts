@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import { HOSTED_IMAGES_REASON, hostedImagesAvailable } from "./helpers/hosted-images";
+import { stubSpatialRecords } from "./helpers/spatial";
 
 /**
  * Visual regression coverage for the approved ivory-glass skin and the
@@ -7,14 +9,16 @@ import { expect, test } from "@playwright/test";
  */
 
 test.describe("ivory glass theme visual regression", () => {
-  test("navbar renders the winged-H lockup on ivory glass", async ({ page }) => {
+  test("navbar renders the winged-H lockup on ivory glass", async ({ page, request }) => {
+    test.skip(!(await hostedImagesAvailable(request)), HOSTED_IMAGES_REASON);
     await page.goto("/");
     const nav = page.locator("header, nav").first();
     await expect(nav).toBeVisible();
     await expect(nav).toHaveScreenshot("theme-navbar.png", { maxDiffPixelRatio: 0.03 });
   });
 
-  test("hero stage renders on ivory with the brand mark", async ({ page }) => {
+  test("hero stage renders on ivory with the brand mark", async ({ page, request }) => {
+    test.skip(!(await hostedImagesAvailable(request)), HOSTED_IMAGES_REASON);
     await page.goto("/");
     const hero = page.locator("h1").first();
     await expect(hero).toBeVisible();
@@ -39,6 +43,7 @@ test.describe("ivory glass theme visual regression", () => {
   });
 
   test("spatial studio and parcel rail render consistently", async ({ page }) => {
+    await stubSpatialRecords(page);
     await page.goto("/spatial");
     const viewport = page.getByTestId("spatial-viewport");
     await expect(viewport).toBeVisible({ timeout: 30_000 });
