@@ -5,7 +5,7 @@
  */
 import counties from "@/data/kenya-county-list.json";
 import { countyForPoint } from "@/lib/county-geometry";
-import type { LocationStatus } from "@/lib/location-status";
+import { classifyGeocode, STATUS_META, type LocationStatus } from "@/lib/location-status";
 
 export const KENYA_BBOX = { minLat: -4.9, maxLat: 5.1, minLng: 33.8, maxLng: 42.0 };
 
@@ -138,7 +138,7 @@ export function validateCoordinate(
 /* ---------------- county lookup (IEBC-derived county polygons) ---------------- */
 
 export { countyForPoint };
-export { classifyGeocode, STATUS_META, type LocationStatus } from "@/lib/location-status";
+export { classifyGeocode, STATUS_META, type LocationStatus };
 
 export function countyByName(
   name: string | null | undefined,
