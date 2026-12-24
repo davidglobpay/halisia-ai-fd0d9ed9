@@ -21,7 +21,10 @@ test.describe("Kenya county map — realistic boundaries + interactions", () => 
     await expect(map).toHaveAttribute("aria-label", /Kenya counties/i);
 
     // The rail holds every county but mounts only the cards near the viewport,
-    // so scroll through it and expect to meet all 47.
+    // so scroll through it and expect to meet all 47. The server sends all 47 in
+    // the first HTML; fewer than that means the page is live and can be used.
+    const cards = page.locator('[data-testid^="county-card-"]');
+    await expect(cards).not.toHaveCount(47, { timeout: 20_000 });
     const rail = page.getByTestId("county-rail").getByRole("list");
     const seen = new Set<string>();
     await expect
@@ -40,7 +43,10 @@ test.describe("Kenya county map — realistic boundaries + interactions", () => 
         { timeout: 20_000, intervals: [150] },
       )
       .toBe(47);
-    await rail.evaluate((el) => el.scrollTo({ left: 0, behavior: "instant" }));
+
+    // Start again with the rail at its first card, Nairobi.
+    await page.goto("/");
+    await expect(cards).not.toHaveCount(47, { timeout: 20_000 });
 
     // Hover a card → syncs the map's hover state without selecting it.
     const nairobiCard = page.getByTestId("county-card-47");
