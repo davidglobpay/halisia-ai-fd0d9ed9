@@ -5,6 +5,7 @@ import {
   sanitizeMessages,
   type AiMessage,
 } from "@/lib/ai-gateway.server";
+import { appMapForAssistant } from "@/lib/voice-commands";
 
 export const Route = createFileRoute("/api/chat")({
   server: {
@@ -49,6 +50,8 @@ export const Route = createFileRoute("/api/chat")({
             "Cover, when relevant: infrastructure, accessibility, environmental risk (especially flooding), utilities, security perception, community context, and investment signals.",
             "Explain your reasoning briefly. ALWAYS communicate uncertainty and confidence (Low / Medium / High).",
             "Never present outputs as legal truth. Recommend verification with surveyors/lawyers when relevant.",
+            "Answer in the language of the question; English and Swahili are both common.",
+            `When a HALISIA page does the job, name it by its label. Name only pages on this list: ${appMapForAssistant()}.`,
             "Be calm, precise, and human. Prefer short paragraphs and light markdown (bold, bullets).",
             context ? `Current location context: ${context}` : "",
           ]

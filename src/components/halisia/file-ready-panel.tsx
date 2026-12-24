@@ -40,7 +40,7 @@ export function FileReadyPanel() {
       role="status"
       aria-live="polite"
       data-testid="file-ready-panel"
-      className="fixed inset-x-3 bottom-20 z-[2100] mx-auto max-w-md rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-xl sm:inset-x-auto sm:right-6"
+      className="fixed inset-x-3 bottom-32 z-[2100] mx-auto max-w-md rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-xl sm:inset-x-auto sm:right-6"
     >
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">

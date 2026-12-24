@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { KenyaCountyMap } from "@/components/halisia/kenya-county-map";
 
-import { AIOrb } from "@/components/halisia/ai-orb";
+import { SixDoors } from "@/components/halisia/six-doors";
 import { HoloStack } from "@/components/halisia/ds/holo-stack";
 
 import {
@@ -109,7 +109,7 @@ function HeroStage({ children }: { children?: ReactNode }) {
           maskImage: "radial-gradient(ellipse at center, black 20%, transparent 70%)",
         }}
       />
-      <div className="relative z-10 flex min-h-[calc(100svh-5rem)] flex-col justify-center py-10 sm:py-14">
+      <div className="relative z-10 flex min-h-[60svh] flex-col justify-center py-10 sm:py-14">
         <div className="mx-auto w-full max-w-7xl px-4">{children}</div>
       </div>
     </div>
@@ -229,6 +229,9 @@ function LandingBody() {
           </motion.div>
         </HeroStage>
       </section>
+
+      {/* SIX DOORS — every journey, as a picture and one word */}
+      <SixDoors />
 
       {/* HERO MAP — interactive map / satellite / Street View → Land Passport */}
       <HeroMap />
@@ -484,8 +487,6 @@ function LandingBody() {
           </div>
         </div>
       </footer>
-
-      <AIOrb />
     </div>
   );
 }
