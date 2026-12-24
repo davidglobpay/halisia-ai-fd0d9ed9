@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { stubSpatialRecords } from "./helpers/spatial";
 
 /**
  * Keyboard-only path through /spatial: the skip link jumps straight to the
@@ -7,6 +8,7 @@ import { expect, test } from "@playwright/test";
  */
 
 test.beforeEach(async ({ page }) => {
+  await stubSpatialRecords(page);
   await page.addInitScript(() => {
     window.localStorage.setItem("halisia:navguide:v1:seen", "playwright");
   });

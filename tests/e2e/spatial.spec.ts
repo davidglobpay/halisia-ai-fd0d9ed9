@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { stubSpatialRecords } from "./helpers/spatial";
 
 /**
  * Focused /spatial coverage: route load, capability states, unsupported-AR
@@ -54,6 +55,7 @@ test.describe("Spatial AR/VR studio", () => {
 
 test.describe("XR permission-denied recovery (mocked WebXR)", () => {
   test.beforeEach(async ({ page }) => {
+    await stubSpatialRecords(page);
     await page.addInitScript(() => {
       Object.defineProperty(navigator, "xr", {
         configurable: true,

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { stubSpatialRecords } from "./helpers/spatial";
 
 /**
  * Visual regression coverage for the approved ivory-glass skin and the
@@ -39,6 +40,7 @@ test.describe("ivory glass theme visual regression", () => {
   });
 
   test("spatial studio and parcel rail render consistently", async ({ page }) => {
+    await stubSpatialRecords(page);
     await page.goto("/spatial");
     const viewport = page.getByTestId("spatial-viewport");
     await expect(viewport).toBeVisible({ timeout: 30_000 });
