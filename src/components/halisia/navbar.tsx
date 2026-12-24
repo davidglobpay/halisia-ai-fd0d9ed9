@@ -52,6 +52,11 @@ const MORE_LINKS: NavLink[] = [
   { to: "/model-lab", label: "3D Model Lab", hint: "See a building and its shadows" },
   { to: "/spatial", label: "AR / VR land view", hint: "Walk a surveyed plot in 3D or AR" },
   {
+    to: "/neighbourhood-3d",
+    label: "3D neighbourhood",
+    hint: "Any area in 3D, AR or VR",
+  },
+  {
     to: "/land-transfer",
     label: "Land transfer costs",
     hint: "Fees to buy or transfer land",
