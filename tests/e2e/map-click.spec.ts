@@ -10,7 +10,8 @@ test("clicking the map reverse-geocodes and updates the sidebar address", async 
   await expect(addressPill).toBeVisible();
   const initial = (await addressPill.textContent()) ?? "";
 
-  // The Google Map container fills the map card. Click in its middle to drop a pin.
+  // The Google Map container fills the map card. Click beside its middle,
+  // where the current pin sits, to drop a new one.
   // Give the map a chance to finish loading (script + tiles).
   await page.waitForTimeout(3500);
 
@@ -18,10 +19,12 @@ test("clicking the map reverse-geocodes and updates the sidebar address", async 
   // refuses this host (as it does for localhost in CI). Both accept clicks.
   const mapCard = page.getByTestId("map-view").first();
   await expect(mapCard).toBeVisible();
+  // Raw mouse clicks do not scroll, and on a phone the map starts below the fold.
+  await mapCard.scrollIntoViewIfNeeded();
   const box = await mapCard.boundingBox();
   expect(box).not.toBeNull();
   if (!box) return;
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.click(box.x + box.width * 0.35, box.y + box.height * 0.4);
 
   // Wait for the reverse-geocode status pill to appear, then disappear.
   await expect

@@ -48,6 +48,7 @@ function parcel(id: string, code: string, county: string, lat: number, lng: numb
 const PARCELS = [
   parcel("33333333-3333-4333-8333-333333333330", "TEST-PLOT-0001", "Aa Test County", -1.31, 36.8),
   parcel("44444444-4444-4444-8444-444444444440", "TEST-PLOT-0002", "Bb Test County", -1.45, 36.95),
+  parcel("66666666-6666-4666-8666-666666666660", "TEST-PLOT-0003", "Cc Test County", -1.52, 37.05),
 ];
 
 /** Answer the studio's three table reads; nothing reaches the live database. */

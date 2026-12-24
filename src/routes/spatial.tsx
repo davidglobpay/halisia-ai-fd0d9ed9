@@ -235,11 +235,14 @@ function SpatialPage() {
     setStarting(true);
     setXrMode(kind);
     try {
+      // The 3D view loads after the page. Say so, instead of ignoring the tap.
+      const view = handle.current;
+      if (!view) throw new Error("The 3D view is still loading. Wait a moment and try again.");
       if (kind === "ar") {
         void requestLocation();
-        await handle.current?.startAr();
+        await view.startAr();
       } else {
-        await handle.current?.startVr();
+        await view.startVr();
       }
     } catch (err) {
       setXrMode(null);

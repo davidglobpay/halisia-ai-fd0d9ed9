@@ -68,7 +68,9 @@ test("Map tools — distance and area readouts, export downloads geojson", async
 
   // Distance
   await tools.getByTestId("tool-distance").click();
-  const mapEl = page.locator(".leaflet-container").first();
+  // Explore can show two Leaflet maps at once (the main map falls back to
+  // OpenStreetMap where Google refuses the host), so use the one with the tools.
+  const mapEl = page.locator(".leaflet-container", { has: page.getByTestId("map-tools") });
   const box = await mapEl.boundingBox();
   if (!box) throw new Error("map has no bounding box");
   await mapEl.click({ position: { x: box.width * 0.4, y: box.height * 0.4 } });

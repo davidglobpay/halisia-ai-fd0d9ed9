@@ -548,7 +548,7 @@ export default function SpatialCanvasInternal({
 
   const enterXr = async (sessionMode: XrSessionMode) => {
     const s = stateRef.current;
-    if (!s) return;
+    if (!s) throw new Error("The 3D view is not ready yet. Wait a moment and try again.");
     // Clear any stale error before a new attempt so recovery is visible.
     setError(null);
     // Captured before the session starts so "sessionstart"/"sessionend"

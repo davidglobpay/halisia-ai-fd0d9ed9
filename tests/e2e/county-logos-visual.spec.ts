@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { HOSTED_IMAGES_REASON, hostedImagesAvailable } from "./helpers/hosted-images";
 
 // Analyses a rendered <img> in the browser: draws it to a canvas, computes
 // the bounding box of non-white / non-transparent pixels, and returns the
@@ -76,6 +77,10 @@ const RECROPPED = [
 const OFFCENTER_TOLERANCE = 0.08;
 
 test.describe("Recropped county emblems render uncropped and centered", () => {
+  test.beforeEach(async ({ request }) => {
+    test.skip(!(await hostedImagesAvailable(request)), HOSTED_IMAGES_REASON);
+  });
+
   test("tile grid on landing page shows all recropped emblems", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByTestId("county-map")).toBeVisible({ timeout: 20_000 });
