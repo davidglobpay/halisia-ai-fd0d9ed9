@@ -11,7 +11,15 @@ test.describe("HeroMap globe intro", () => {
     await expect(intro).toHaveAttribute("data-stage", "World");
 
     // Advances to later stages within the intro's ~3.5s runtime.
-    await expect(intro).toHaveAttribute("data-stage", "Nairobi", { timeout: 4000 });
+    // "Nairobi" shows for 0.4s, which a once-a-second check can miss.
+    await page.waitForFunction(
+      () =>
+        document
+          .querySelector('[data-testid="hero-map"] [data-testid="globe-intro"]')
+          ?.getAttribute("data-stage") === "Nairobi",
+      undefined,
+      { polling: "raf", timeout: 4000 },
+    );
 
     // Intro removes itself once the sequence finishes and hands off to the map.
     await expect(intro).toBeHidden({ timeout: 1000 });

@@ -5,24 +5,7 @@
  */
 import counties from "@/data/kenya-county-list.json";
 import { countyForPoint } from "@/lib/county-geometry";
-
-export type LocationStatus =
-  | "verified_geometry"
-  | "verified_coordinate"
-  | "approximate"
-  | "administrative"
-  | "user_provided"
-  | "ai_inferred";
-
-export const STATUS_META: Record<LocationStatus, { label: string; short: string; exact: boolean }> =
-  {
-    verified_geometry: { label: "Verified parcel geometry", short: "Parcel geometry", exact: true },
-    verified_coordinate: { label: "Verified coordinate", short: "Verified point", exact: true },
-    approximate: { label: "Approximate / geocoded location", short: "Approximate", exact: false },
-    administrative: { label: "Search / administrative area", short: "Area only", exact: false },
-    user_provided: { label: "User-provided location", short: "User pin", exact: false },
-    ai_inferred: { label: "AI-inferred location", short: "AI-inferred", exact: false },
-  };
+import type { LocationStatus } from "@/lib/location-status";
 
 export const KENYA_BBOX = { minLat: -4.9, maxLat: 5.1, minLng: 33.8, maxLng: 42.0 };
 
@@ -155,6 +138,7 @@ export function validateCoordinate(
 /* ---------------- county lookup (IEBC-derived county polygons) ---------------- */
 
 export { countyForPoint };
+export { classifyGeocode, STATUS_META, type LocationStatus } from "@/lib/location-status";
 
 export function countyByName(
   name: string | null | undefined,
@@ -298,22 +282,6 @@ export function uncertaintyRadiusM(status: LocationStatus, geocodeType?: string 
   if (geocodeType === "RANGE_INTERPOLATED") return 300;
   if (geocodeType === "GEOMETRIC_CENTER") return 1500;
   return 3000;
-}
-
-/** Classify a Google geocode hit. Area-level hits never pass as a point. */
-export function classifyGeocode(types: string[] = []): LocationStatus {
-  const area = [
-    "country",
-    "administrative_area_level_1",
-    "administrative_area_level_2",
-    "locality",
-    "sublocality",
-    "political",
-    "colloquial_area",
-  ];
-  if (types.length && types.every((t) => area.includes(t) || t.startsWith("sublocality")))
-    return "administrative";
-  return "approximate";
 }
 
 export type Discrepancy = {

@@ -3,7 +3,7 @@ import { Loader2, Search } from "lucide-react";
 import { MapView, type MapTypeId } from "@/components/halisia/map-view";
 import { StreetViewPanel } from "@/components/halisia/land-passport/street-view-panel";
 import { geocodeKenya } from "@/lib/geocode-kenya";
-import { classifyGeocode, STATUS_META, type LocationStatus } from "@/lib/location-validation";
+import { classifyGeocode, STATUS_META, type LocationStatus } from "@/lib/location-status";
 import { GlobeIntro } from "@/components/halisia/globe-intro";
 import { PARCEL_IDENTIFIER_NOTICE } from "@/lib/parcel-identifier";
 
