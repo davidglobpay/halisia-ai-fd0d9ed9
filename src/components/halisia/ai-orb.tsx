@@ -61,7 +61,7 @@ export function AIOrb({ context }: { context?: string }) {
         <button
           onClick={() => setOpen(true)}
           aria-label="Open HALISIA AI assistant"
-          className="fixed bottom-5 right-4 z-40 h-12 w-12 rounded-full shadow-sm sm:right-5"
+          className="fixed bottom-44 right-4 z-40 h-12 w-12 rounded-full shadow-sm sm:bottom-20 sm:right-4"
           style={{
             background: "radial-gradient(circle at 30% 30%, #37BD63, #147B35 55%, #102D1A)",
           }}

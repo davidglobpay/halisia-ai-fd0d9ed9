@@ -20,6 +20,7 @@ import { BUILD_ID, BUILD_NOTE } from "../lib/build-info";
 import { NavGuide } from "../components/halisia/nav-guide";
 import { FileReadyPanel } from "../components/halisia/file-ready-panel";
 import { Navbar } from "../components/halisia/navbar";
+import { AskDock } from "../components/halisia/ask-dock";
 import { ServicePricing } from "../components/halisia/service-pricing";
 import { supabase } from "../integrations/supabase/client";
 import { takePostAuthRedirect } from "../lib/post-auth";
@@ -219,6 +220,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <ServicePricing />
+      <AskDock />
       <NavGuide />
       <FileReadyPanel />
     </QueryClientProvider>

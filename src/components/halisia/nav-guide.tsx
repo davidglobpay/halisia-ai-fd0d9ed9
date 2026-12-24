@@ -118,7 +118,7 @@ export function NavGuide() {
           }}
           aria-label="Open guided tour"
           title="Guided tour (press ?)"
-          className="fixed bottom-4 right-4 z-30 h-11 w-11 rounded-full glass-strong border border-accent/40 text-accent shadow-[0_0_24px_-8px_var(--h-gold-ink)] hover:scale-105 transition inline-flex items-center justify-center"
+          className="fixed bottom-28 right-4 z-30 sm:bottom-4 h-11 w-11 rounded-full glass-strong border border-accent/40 text-accent shadow-[0_0_24px_-8px_var(--h-gold-ink)] hover:scale-105 transition inline-flex items-center justify-center"
         >
           <span className="text-lg font-semibold" aria-hidden="true">
             ?
