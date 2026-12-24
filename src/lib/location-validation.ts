@@ -4,6 +4,7 @@
  * "approximate" no matter how precise the numbers look.
  */
 import counties from "@/data/kenya-county-list.json";
+import { countyForPoint } from "@/lib/county-geometry";
 
 export type LocationStatus =
   | "verified_geometry"
@@ -153,7 +154,7 @@ export function validateCoordinate(
 
 /* ---------------- county lookup (IEBC-derived county polygons) ---------------- */
 
-export { countyForPoint } from "@/lib/county-geometry";
+export { countyForPoint };
 
 export function countyByName(
   name: string | null | undefined,
