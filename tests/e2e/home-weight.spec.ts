@@ -45,4 +45,26 @@ test("home page first load stays light", async ({ page }) => {
     console.log(`[weight]   ${(f.sent / KB).toFixed(1)} KB (${(f.raw / KB).toFixed(0)}) ${f.name}`);
 
   expect(total("script")).toBeGreaterThan(0);
+  // These belong to things a visitor asks for later, never to the first load.
+  const names = files.map((f) => f.name).join(" ");
+  expect(names).not.toMatch(/jspdf|ask-sheet|kenya-counties-/);
+});
+
+test("the headline is readable before any script runs", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/");
+  const headline = page.getByRole("heading", { level: 1 });
+  await expect(headline).toBeVisible();
+  await expect
+    .poll(() =>
+      headline.evaluate((el) => {
+        let shown = 1;
+        for (let n: Element | null = el; n; n = n.parentElement)
+          shown *= Number(getComputedStyle(n).opacity);
+        return shown;
+      }),
+    )
+    .toBeGreaterThan(0.99);
+  await context.close();
 });

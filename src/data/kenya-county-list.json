@@ -1,0 +1,284 @@
+[
+  {
+    "code": 47,
+    "name": "Nairobi",
+    "lat": -1.3019,
+    "lng": 36.8286
+  },
+  {
+    "code": 1,
+    "name": "Mombasa",
+    "lat": -4.0374,
+    "lng": 39.6489
+  },
+  {
+    "code": 2,
+    "name": "Kwale",
+    "lat": -4.1836,
+    "lng": 39.1052
+  },
+  {
+    "code": 3,
+    "name": "Kilifi",
+    "lat": -3.1507,
+    "lng": 39.6751
+  },
+  {
+    "code": 4,
+    "name": "Tana River",
+    "lat": -1.5365,
+    "lng": 39.5509
+  },
+  {
+    "code": 5,
+    "name": "Lamu",
+    "lat": -2.1326,
+    "lng": 40.7914
+  },
+  {
+    "code": 6,
+    "name": "Taita Taveta",
+    "lat": -3.4076,
+    "lng": 38.3724
+  },
+  {
+    "code": 7,
+    "name": "Garissa",
+    "lat": -0.5236,
+    "lng": 40.3566
+  },
+  {
+    "code": 8,
+    "name": "Wajir",
+    "lat": 1.9366,
+    "lng": 40.0251
+  },
+  {
+    "code": 9,
+    "name": "Mandera",
+    "lat": 3.2285,
+    "lng": 40.712
+  },
+  {
+    "code": 10,
+    "name": "Marsabit",
+    "lat": 2.8579,
+    "lng": 37.7155
+  },
+  {
+    "code": 11,
+    "name": "Isiolo",
+    "lat": 1.0032,
+    "lng": 38.7485
+  },
+  {
+    "code": 12,
+    "name": "Meru",
+    "lat": 0.2255,
+    "lng": 37.7773
+  },
+  {
+    "code": 13,
+    "name": "Tharaka - Nithi",
+    "lat": -0.1937,
+    "lng": 37.9614
+  },
+  {
+    "code": 14,
+    "name": "Embu",
+    "lat": -0.536,
+    "lng": 37.6653
+  },
+  {
+    "code": 15,
+    "name": "Kitui",
+    "lat": -1.5647,
+    "lng": 38.373
+  },
+  {
+    "code": 16,
+    "name": "Machakos",
+    "lat": -1.278,
+    "lng": 37.3957
+  },
+  {
+    "code": 18,
+    "name": "Nyandarua",
+    "lat": -0.3916,
+    "lng": 36.4978
+  },
+  {
+    "code": 19,
+    "name": "Nyeri",
+    "lat": -0.3147,
+    "lng": 36.9315
+  },
+  {
+    "code": 20,
+    "name": "Kirinyaga",
+    "lat": -0.4691,
+    "lng": 37.3028
+  },
+  {
+    "code": 21,
+    "name": "Murang'A",
+    "lat": -0.8315,
+    "lng": 37.005
+  },
+  {
+    "code": 22,
+    "name": "Kiambu",
+    "lat": -1.0367,
+    "lng": 36.8443
+  },
+  {
+    "code": 23,
+    "name": "Turkana",
+    "lat": 3.1608,
+    "lng": 35.314
+  },
+  {
+    "code": 24,
+    "name": "West Pokot",
+    "lat": 1.8913,
+    "lng": 35.2135
+  },
+  {
+    "code": 25,
+    "name": "Samburu",
+    "lat": 1.5394,
+    "lng": 36.9422
+  },
+  {
+    "code": 27,
+    "name": "Uasin Gishu",
+    "lat": 0.4773,
+    "lng": 35.3051
+  },
+  {
+    "code": 28,
+    "name": "Elegeyo-Marakwet",
+    "lat": 0.7435,
+    "lng": 35.5616
+  },
+  {
+    "code": 29,
+    "name": "Nandi",
+    "lat": 0.2255,
+    "lng": 35.1245
+  },
+  {
+    "code": 30,
+    "name": "Baringo",
+    "lat": 0.7254,
+    "lng": 36.0195
+  },
+  {
+    "code": 31,
+    "name": "Laikipia",
+    "lat": 0.2858,
+    "lng": 36.8258
+  },
+  {
+    "code": 32,
+    "name": "Nakuru",
+    "lat": -0.4598,
+    "lng": 36.1007
+  },
+  {
+    "code": 33,
+    "name": "Narok",
+    "lat": -1.2779,
+    "lng": 35.4782
+  },
+  {
+    "code": 34,
+    "name": "Kajiado",
+    "lat": -2.1184,
+    "lng": 36.7827
+  },
+  {
+    "code": 17,
+    "name": "Makueni",
+    "lat": -2.2571,
+    "lng": 37.8772
+  },
+  {
+    "code": 35,
+    "name": "Kericho",
+    "lat": -0.3213,
+    "lng": 35.226
+  },
+  {
+    "code": 37,
+    "name": "Kakamega",
+    "lat": 0.4957,
+    "lng": 34.8015
+  },
+  {
+    "code": 38,
+    "name": "Vihiga",
+    "lat": 0.0835,
+    "lng": 34.7082
+  },
+  {
+    "code": 39,
+    "name": "Bungoma",
+    "lat": 0.7842,
+    "lng": 34.7192
+  },
+  {
+    "code": 40,
+    "name": "Busia",
+    "lat": 0.3725,
+    "lng": 34.2645
+  },
+  {
+    "code": 41,
+    "name": "Siaya",
+    "lat": -0.0618,
+    "lng": 34.1986
+  },
+  {
+    "code": 43,
+    "name": "Homa Bay",
+    "lat": -0.5626,
+    "lng": 34.3156
+  },
+  {
+    "code": 44,
+    "name": "Migori",
+    "lat": -1.0212,
+    "lng": 34.3096
+  },
+  {
+    "code": 45,
+    "name": "Kisii",
+    "lat": -0.7388,
+    "lng": 34.7539
+  },
+  {
+    "code": 36,
+    "name": "Bomet",
+    "lat": -0.7185,
+    "lng": 35.2393
+  },
+  {
+    "code": 46,
+    "name": "Nyamira",
+    "lat": -0.6528,
+    "lng": 34.9339
+  },
+  {
+    "code": 42,
+    "name": "Kisumu",
+    "lat": -0.1965,
+    "lng": 34.7778
+  },
+  {
+    "code": 26,
+    "name": "Trans Nzoia",
+    "lat": 1.0455,
+    "lng": 34.979
+  }
+]

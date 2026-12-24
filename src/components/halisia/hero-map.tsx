@@ -1,12 +1,18 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Loader2, Search } from "lucide-react";
 import { MapView, type MapTypeId } from "@/components/halisia/map-view";
 import { StreetViewPanel } from "@/components/halisia/land-passport/street-view-panel";
-import { PassportLinks } from "@/components/halisia/land-passport/passport-links";
 import { geocodeKenya } from "@/lib/geocode-kenya";
 import { classifyGeocode, STATUS_META, type LocationStatus } from "@/lib/location-validation";
 import { GlobeIntro } from "@/components/halisia/globe-intro";
 import { PARCEL_IDENTIFIER_NOTICE } from "@/lib/parcel-identifier";
+
+// Needs county borders, and only appears once a point has been picked.
+const PassportLinks = lazy(() =>
+  import("@/components/halisia/land-passport/passport-links").then((m) => ({
+    default: m.PassportLinks,
+  })),
+);
 
 type Mode = "map" | "satellite" | "street";
 type Picked = {
@@ -149,18 +155,21 @@ export function HeroMap() {
           <div className="mt-0.5 font-mono text-[11px] text-muted-foreground">
             {picked.lat.toFixed(5)}, {picked.lng.toFixed(5)} · {STATUS_META[picked.status].label}
           </div>
-          <PassportLinks
-            className="mt-2"
-            compact
-            target={{
-              lat: picked.lat,
-              lng: picked.lng,
-              label: picked.label,
-              source: picked.source,
-              status: picked.status,
-              gt: picked.gt,
-            }}
-          />
+          <Suspense fallback={<div className="mt-2 h-9" />}>
+            {" "}
+            <PassportLinks
+              className="mt-2"
+              compact
+              target={{
+                lat: picked.lat,
+                lng: picked.lng,
+                label: picked.label,
+                source: picked.source,
+                status: picked.status,
+                gt: picked.gt,
+              }}
+            />
+          </Suspense>
         </div>
       )}
     </section>

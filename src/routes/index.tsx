@@ -3,7 +3,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { FeatureRail } from "@/components/halisia/feature-rail";
 import { z } from "zod";
 import { fallback } from "@tanstack/zod-adapter";
-import { motion } from "framer-motion";
 import { type MouseEvent, type ReactNode } from "react";
 import {
   ArrowRight,
@@ -32,8 +31,8 @@ import {
   ContributorAndDashboardSection,
 } from "@/components/halisia/landing-sections";
 
-import halisiaSymbol from "@/assets/brand/halisia-mark.png.asset.json";
-import halisiaWordmark from "@/assets/brand/halisia-lockup.png.asset.json";
+import halisiaSymbol from "@/assets/brand/halisia-mark-512.webp?url";
+import halisiaWordmark from "@/assets/brand/halisia-lockup-760.webp?url";
 import { HeroMap } from "@/components/halisia/hero-map";
 import {
   lowestOneOffKes,
@@ -128,12 +127,8 @@ function LandingBody() {
           <SignInPrompt feature="Address search and land insights" />
         </div>
         <HeroStage>
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
-            className="mx-auto flex max-w-3xl flex-col items-center text-center"
-          >
+          {/* CSS, not script: the headline must show before any JavaScript arrives. */}
+          <div className="hero-rise mx-auto flex max-w-3xl flex-col items-center text-center">
             {/* Static brand mark with restrained depth. */}
             <div className="relative mb-4 flex items-center justify-center [perspective:1200px]">
               <div
@@ -145,7 +140,7 @@ function LandingBody() {
                 }}
               />
               <img
-                src={halisiaSymbol.url}
+                src={halisiaSymbol}
                 alt="HALISIA.AI"
                 width={200}
                 height={200}
@@ -164,10 +159,10 @@ function LandingBody() {
               />
             </div>
             <img
-              src={halisiaWordmark.url}
+              src={halisiaWordmark}
               alt="HALISIA.AI — Land Intelligence Engine"
-              width={653}
-              height={237}
+              width={760}
+              height={233}
               decoding="async"
               className="mb-5 h-auto w-[min(340px,72vw)] object-contain drop-shadow-[0_8px_24px_rgba(16,45,26,0.18)]"
             />
@@ -226,7 +221,7 @@ function LandingBody() {
                 <ShieldCheck className="h-4 w-4 text-accent" /> Never legal advice
               </div>
             </div>
-          </motion.div>
+          </div>
         </HeroStage>
       </section>
 
@@ -316,13 +311,9 @@ function LandingBody() {
           </div>
           <div className="mt-14 grid md:grid-cols-3 gap-4">
             {STEPS.map((s, i) => (
-              <motion.div
+              <div
                 key={s.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ delay: i * 0.08 }}
-                className="glass rounded-3xl p-6 relative overflow-hidden"
+                className="reveal-on-scroll glass rounded-3xl p-6 relative overflow-hidden"
               >
                 <div className="absolute top-4 right-5 text-5xl font-semibold text-white/5">
                   {String(i + 1).padStart(2, "0")}
@@ -332,7 +323,7 @@ function LandingBody() {
                 </div>
                 <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
                 <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{s.body}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -450,10 +441,10 @@ function LandingBody() {
                 }}
               />
               <img
-                src={halisiaWordmark.url}
+                src={halisiaWordmark}
                 alt="HALISIA.AI — Land Intelligence Platform"
-                width={653}
-                height={237}
+                width={760}
+                height={233}
                 loading="lazy"
                 decoding="async"
                 className="h-auto w-[min(280px,64vw)] object-contain drop-shadow-[0_6px_18px_rgba(16,45,26,0.18)]"

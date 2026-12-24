@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import halisiaLogo from "../assets/brand/halisia-mark.png.asset.json";
+import halisiaMark from "../assets/brand/halisia-mark-512.webp?url";
 import { PerfMonitor } from "../components/halisia/perf-monitor";
 import { GlobeBackdrop } from "../components/halisia/globe-backdrop";
 
@@ -138,24 +138,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      {
-        rel: "icon",
-        href: halisiaLogo.url,
-        type: "image/png",
-      },
-      { rel: "apple-touch-icon", href: halisiaLogo.url },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
-        integrity: "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=",
-        crossOrigin: "",
       },
     ],
   }),
@@ -189,7 +179,14 @@ function RootComponent() {
   // runs through an <img> and a canvas, neither of which exists during SSR,
   // and a server-side call would cache a null for the life of that module.
   useEffect(() => {
-    primeMark(halisiaLogo.url);
+    // Not urgent, so it waits until the page itself has finished loading.
+    const prime = () => primeMark(halisiaMark);
+    if (document.readyState === "complete") {
+      prime();
+      return;
+    }
+    window.addEventListener("load", prime, { once: true });
+    return () => window.removeEventListener("load", prime);
   }, []);
 
   useEffect(() => {

@@ -1,3 +1,4 @@
+import "leaflet/dist/leaflet.css";
 import { useEffect, useState } from "react";
 import { LeafletDock } from "@/components/halisia/map-controls/leaflet-dock";
 import {

@@ -81,6 +81,8 @@ test.describe("Kenya county map — realistic boundaries + interactions", () => 
   test("map GeoJSON layer loads and paints all 47 county polygons", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByTestId("county-map")).toBeVisible({ timeout: 20_000 });
+    // The map loads as a visitor scrolls towards it.
+    await page.getByTestId("county-map").scrollIntoViewIfNeeded();
 
     // Wait for Google Maps to initialize and the Data layer to ingest features.
     // We probe via window.google — if the browser key/referrer is restricted in
