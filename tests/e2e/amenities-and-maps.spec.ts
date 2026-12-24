@@ -80,10 +80,12 @@ test("Map tools — distance and area readouts, export downloads geojson", async
   // Area
   await tools.getByTestId("tool-clear").click();
   await tools.getByTestId("tool-area").click();
-  // Keep right of the toolbar, which covers the map's top-left corner.
-  await mapEl.click({ position: { x: box.width * 0.85, y: box.height * 0.4 } });
-  await mapEl.click({ position: { x: box.width * 0.85, y: box.height * 0.8 } });
-  await mapEl.click({ position: { x: box.width * 0.55, y: box.height * 0.8 } });
+  // Stay near the middle: the toolbar covers the top-left corner and the layer
+  // list the right-hand side.
+  await expect(tools.getByTestId("tool-area")).toHaveAttribute("aria-pressed", "true");
+  await mapEl.click({ position: { x: box.width * 0.4, y: box.height * 0.4 } });
+  await mapEl.click({ position: { x: box.width * 0.6, y: box.height * 0.6 } });
+  await mapEl.click({ position: { x: box.width * 0.4, y: box.height * 0.6 } });
   await expect(tools.getByTestId("tool-readout")).toContainText(/\d+(\.\d+)?\s?(m²|ha)/);
 
   // Export
