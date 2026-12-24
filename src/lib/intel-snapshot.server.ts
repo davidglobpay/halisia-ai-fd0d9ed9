@@ -158,7 +158,7 @@ export async function writeSlice(args: {
         provider: meta.provider,
         status: args.status,
         reason: args.reason ?? null,
-        payload: args.payload as Json,
+        payload: args.payload as NonNullable<Json>,
         confidence: args.confidence ?? null,
         method: meta.method,
         version: meta.version,

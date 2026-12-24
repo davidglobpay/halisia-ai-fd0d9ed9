@@ -20,7 +20,7 @@ export type ProjectApproval = {
   submitted_on: string | null;
   decided_on: string | null;
   expires_on: string | null;
-  documents_ready: Json;
+  documents_ready: NonNullable<Json>;
   screening: Json | null;
   notes: string | null;
   created_by: string | null;

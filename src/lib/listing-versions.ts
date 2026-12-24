@@ -174,8 +174,8 @@ export async function recordVersion(input: {
       title: next.title,
       description: next.description || null,
       completeness_pct: next.completenessPct,
-      checklist: next.checklist as unknown as Json,
-      changes: changes as unknown as Json,
+      checklist: next.checklist as unknown as Json[],
+      changes: changes as unknown as Json[],
     })
     .select()
     .single();

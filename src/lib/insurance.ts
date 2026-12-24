@@ -41,7 +41,7 @@ export async function upsertInsuranceBrief(
       {
         property_id: propertyId,
         generated_by: u.user.id,
-        ai_output: ai as unknown as Json,
+        ai_output: ai as unknown as NonNullable<Json>,
       },
       { onConflict: "property_id" },
     )

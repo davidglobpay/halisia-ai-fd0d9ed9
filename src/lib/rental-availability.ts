@@ -115,6 +115,6 @@ export function monthGrid(
   return cells;
 }
 
-export function toJson(v: unknown): Json {
-  return JSON.parse(JSON.stringify(v)) as Json;
+export function toJson(v: unknown[]): Json[] {
+  return JSON.parse(JSON.stringify(v)) as Json[];
 }

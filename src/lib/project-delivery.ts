@@ -178,7 +178,7 @@ export async function saveBoq(input: {
       structure: input.structure,
       finish: input.finish,
       county: input.county,
-      lines: input.lines as unknown as Json,
+      lines: input.lines as unknown as Json[],
       contingency_pct: input.contingencyPct,
       total_kes: input.total,
       total_high_kes: input.totalHigh,
