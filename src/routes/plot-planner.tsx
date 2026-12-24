@@ -285,6 +285,7 @@ function PlotPlannerPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 pb-28 pt-6" data-testid="plot-planner-page">
       <SectionHeading
+        as="h1"
         eyebrow="Plan on your plot"
         title="Place a house on your plot"
         description="Schematic massing to scale on satellite imagery. Drag the house or the plot outline, rotate them, and read the gap to each boundary."

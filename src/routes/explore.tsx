@@ -14,8 +14,7 @@ import {
 import { SearchBar } from "@/components/halisia/search-bar";
 import { MapFrame } from "@/components/halisia/map-frame";
 import { useMyLocation } from "@/hooks/use-my-location";
-import { geocodeAddress } from "@/lib/geocode.functions";
-import { reverseGeocode } from "@/lib/reverse-geocode.functions";
+import { geocodeKenya, reverseGeocodeKenya } from "@/lib/geocode-kenya";
 import { generateLocationDossier } from "@/lib/pdf-dossier";
 import { classifyMapError } from "@/lib/static-map-cache";
 import { PassportLinks } from "@/components/halisia/land-passport/passport-links";
@@ -123,7 +122,7 @@ function Explore() {
     setLoading(true);
     setGeoStage("Reverse-geocoding pin…");
     try {
-      const res = await reverseGeocode({ data: { lat, lng } });
+      const res = await reverseGeocodeKenya(lat, lng);
       if (res.ok) setLoc({ lat, lng, address: res.address });
     } catch (e) {
       console.error(e);
@@ -169,7 +168,7 @@ function Explore() {
             return;
           }
         }
-        const res = await geocodeAddress({ data: { query } });
+        const res = await geocodeKenya(query);
         if (!res.ok) {
           setError(`Couldn't find “${query}” in Kenya. Try a nearby town or road.`);
         } else {
@@ -177,7 +176,9 @@ function Explore() {
         }
       } catch (e) {
         console.error(e);
-        setError("Search failed. Please try again.");
+        setError(
+          "Search is unavailable right now. Type coordinates such as -1.2921, 36.8219, or tap the map to choose a point.",
+        );
       } finally {
         setLoading(false);
       }

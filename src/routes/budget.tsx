@@ -60,6 +60,7 @@ function BudgetPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 pb-28 pt-6" data-testid="budget-page">
       <SectionHeading
+        as="h1"
         eyebrow="Cost intelligence"
         title="Budget planner"
         description="Wards where the observed median land price plus a priced build cost fit your budget. Ranking is deterministic; no AI-generated prices."

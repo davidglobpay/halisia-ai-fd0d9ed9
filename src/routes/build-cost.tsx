@@ -140,6 +140,7 @@ function BuildCostPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 pb-28 pt-6" data-testid="build-cost-page">
       <SectionHeading
+        as="h1"
         eyebrow="Cost intelligence"
         title="Build cost calculator"
         description="Line-item bill of quantities costed from observed material prices. Unpriced lines are greyed out, never estimated; no total is shown unless at least 90% of the BoQ is priced."

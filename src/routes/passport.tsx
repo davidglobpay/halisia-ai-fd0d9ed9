@@ -1,3 +1,4 @@
+import { dropEmptySearch } from "@/lib/search-cleanup";
 import {
   ClimateEvidence,
   PhysicalEvidence,
@@ -66,6 +67,7 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/passport")({
   validateSearch: zodValidator(searchSchema),
+  search: { middlewares: [dropEmptySearch] },
   head: () => ({
     meta: [
       { title: "Land Passport — HALISIA AI" },

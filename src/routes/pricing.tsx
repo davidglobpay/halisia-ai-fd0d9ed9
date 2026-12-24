@@ -86,6 +86,9 @@ const AUDIENCES = [
 function PricingPage() {
   const catalog = useQuery({
     queryKey: ["scout-catalog"],
+    // Signed-out visitors cannot read the catalogue; the built-in prices (the
+    // same figures) are shown instead, so one quiet try is enough.
+    retry: false,
     queryFn: async () => {
       const r = await supabase.from("scout_price_catalog").select("*").order("sort");
       if (r.error) throw new Error(r.error.message);

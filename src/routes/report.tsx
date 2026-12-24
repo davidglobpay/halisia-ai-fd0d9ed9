@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { dropEmptySearch } from "@/lib/search-cleanup";
 import { z } from "zod";
 import { fallback, zodValidator } from "@tanstack/zod-adapter";
 import { useEffect, useState } from "react";
@@ -19,6 +20,7 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/report")({
   validateSearch: zodValidator(searchSchema),
+  search: { middlewares: [dropEmptySearch] },
   head: () => ({
     meta: [
       { title: "Shared Land Report — HALISIA AI" },
