@@ -3,8 +3,7 @@
  * shows. Nothing here upgrades a coordinate: a geocoded place name stays
  * "approximate" no matter how precise the numbers look.
  */
-import counties from "@/data/kenya-county-list.json";
-import { countyForPoint } from "@/lib/county-geometry";
+import { countyByName, countyForPoint } from "@/lib/county-geometry";
 import { classifyGeocode, STATUS_META, type LocationStatus } from "@/lib/location-status";
 
 export const KENYA_BBOX = { minLat: -4.9, maxLat: 5.1, minLng: 33.8, maxLng: 42.0 };
@@ -137,18 +136,8 @@ export function validateCoordinate(
 
 /* ---------------- county lookup (IEBC-derived county polygons) ---------------- */
 
-export { countyForPoint };
+export { countyByName, countyForPoint };
 export { classifyGeocode, STATUS_META, type LocationStatus };
-
-export function countyByName(
-  name: string | null | undefined,
-): { code: number; name: string } | null {
-  if (!name) return null;
-  const n = name.toLowerCase().replace(/county|city|\W/g, "");
-  if (!n) return null;
-  const f = counties.find((x) => x.name.toLowerCase().replace(/\W/g, "") === n);
-  return f ? { code: f.code, name: f.name } : null;
-}
 
 /* ---------------- confidence model ---------------- */
 

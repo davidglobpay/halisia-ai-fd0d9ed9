@@ -9,10 +9,14 @@ type Ring = number[][];
 type Feat = {
   properties: { code: number; name: string; lat: number; lng: number };
   geometry:
-    | { type: "Polygon"; coordinates: Ring[] }
-    | { type: "MultiPolygon"; coordinates: Ring[][] };
+    { type: "Polygon"; coordinates: Ring[] } | { type: "MultiPolygon"; coordinates: Ring[][] };
 };
 const FEATURES = (countiesData as unknown as { features: Feat[] }).features;
+
+// Names come from the borders here, not from `kenya-county-list.json`. That list
+// is for the home page alone: shared with this file, the bundler joins the two
+// and the home page downloads the borders with it.
+const COUNTIES = FEATURES.map((f) => f.properties);
 
 function inRing(lng: number, lat: number, ring: Ring) {
   let inside = false;
@@ -34,4 +38,14 @@ export function countyForPoint(lat: number, lng: number): { code: number; name: 
     }
   }
   return null;
+}
+
+export function countyByName(
+  name: string | null | undefined,
+): { code: number; name: string } | null {
+  if (!name) return null;
+  const n = name.toLowerCase().replace(/county|city|\W/g, "");
+  if (!n) return null;
+  const f = COUNTIES.find((x) => x.name.toLowerCase().replace(/\W/g, "") === n);
+  return f ? { code: f.code, name: f.name } : null;
 }

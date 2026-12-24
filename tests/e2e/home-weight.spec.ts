@@ -11,6 +11,7 @@ const KB = 1024;
 
 test("home page first load stays light", async ({ page }) => {
   const files: Array<{ name: string; type: string; raw: number; sent: number }> = [];
+  const withBorders: string[] = [];
   const pending: Array<Promise<void>> = [];
   page.on("response", (res) => {
     const url = new URL(res.url());
@@ -21,6 +22,10 @@ test("home page first load stays light", async ({ page }) => {
       res
         .body()
         .then((body) => {
+          // Two points on Nairobi's border: the bundler can move data between
+          // files, so look inside them instead of trusting their names.
+          if (type === "script" && body.includes("36.9415") && body.includes("37.0611"))
+            withBorders.push(url.pathname);
           files.push({
             name: url.pathname.split("/").pop() || "/",
             type,
@@ -47,7 +52,8 @@ test("home page first load stays light", async ({ page }) => {
   expect(total("script")).toBeGreaterThan(0);
   // These belong to things a visitor asks for later, never to the first load.
   const names = files.map((f) => f.name).join(" ");
-  expect(names).not.toMatch(/jspdf|ask-sheet|kenya-counties-/);
+  expect(names).not.toMatch(/jspdf|ask-sheet/);
+  expect(withBorders, "county borders in the first load").toEqual([]);
 });
 
 test("the headline is readable before any script runs", async ({ browser }) => {
