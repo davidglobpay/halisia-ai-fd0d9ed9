@@ -10,7 +10,7 @@ import {
   Mountain,
   TrendingUp,
 } from "lucide-react";
-import countiesData from "@/data/kenya-counties.json";
+import counties from "@/data/kenya-county-list.json";
 import { fetchArticle, fetchRelated, relativeTime, type PulseArticle } from "@/lib/pulse";
 import { trackArticleView } from "@/lib/pulse.functions";
 import { listProperties } from "@/lib/properties";
@@ -18,11 +18,6 @@ import { formatPrice } from "@/lib/properties";
 import { PulseAudioPlayer } from "@/components/halisia/pulse-audio";
 import { HCarousel } from "@/components/halisia/ds/h-carousel";
 import { SampleListingBadge } from "@/components/halisia/sample-listing-badge";
-
-type CountyProps = { code: number; name: string };
-const COUNTIES = (countiesData as { features: { properties: CountyProps }[] }).features.map(
-  (f) => f.properties,
-);
 
 export const Route = createFileRoute("/pulse/$id")({
   component: ArticlePage,
@@ -97,7 +92,7 @@ function ArticlePage() {
     );
   }
 
-  const countyCode = COUNTIES.find((c) => c.name === a.county)?.code ?? null;
+  const countyCode = counties.find((c) => c.name === a.county)?.code ?? null;
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-10">

@@ -15,16 +15,12 @@ import { PulseImage } from "@/components/halisia/pulse-image";
 import { fetchFeed, relativeTime } from "@/lib/pulse";
 import { listProperties, formatPrice } from "@/lib/properties";
 import { listPartnerListings, formatPartnerPrice } from "@/lib/marketplace-external";
-import countiesData from "@/data/kenya-counties.json";
+import counties from "@/data/kenya-county-list.json";
 import { SampleListingBadge } from "@/components/halisia/sample-listing-badge";
 
 type CountyProps = { code: number; name: string };
 
-const COUNTIES: CountyProps[] = (
-  countiesData as { features: { properties: CountyProps }[] }
-).features
-  .map((f) => f.properties)
-  .sort((a, b) => a.name.localeCompare(b.name));
+const COUNTIES: CountyProps[] = [...counties].sort((a, b) => a.name.localeCompare(b.name));
 
 function SectionShell({
   id,

@@ -1605,3 +1605,38 @@ html[data-reduced-motion="1"]::view-transition-new(*) {
     display: none !important;
   }
 }
+
+/* Entrances in plain CSS. They never hide content that is waiting for script. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: hero-rise 600ms var(--motion-ease) both;
+  }
+  @supports (animation-timeline: view()) {
+    .reveal-on-scroll {
+      animation: hero-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+.ask-notice {
+  position: fixed;
+  z-index: 45;
+  left: 50%;
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 108px);
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 0.75rem 1.125rem;
+  border-radius: 1rem;
+  background: var(--h-forest);
+  color: var(--h-ivory);
+  font-size: 0.9375rem;
+}

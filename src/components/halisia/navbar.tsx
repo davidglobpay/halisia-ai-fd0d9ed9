@@ -10,7 +10,7 @@ import {
   ChevronDown,
   User as UserIcon,
 } from "lucide-react";
-import halisiaLogo from "@/assets/brand/halisia-mark.png.asset.json";
+import halisiaLogo from "@/assets/brand/halisia-mark-96.webp?url";
 import { useAuth } from "@/hooks/use-auth";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
@@ -118,7 +118,7 @@ export function Navbar() {
           aria-label="HALISIA AI home"
         >
           <img
-            src={halisiaLogo.url}
+            src={halisiaLogo}
             alt=""
             className="h-9 w-9 shrink-0 object-contain drop-shadow-[0_0_14px_rgba(0,143,85,0.35)]"
           />

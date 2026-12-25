@@ -1,7 +1,7 @@
 /// <reference types="google.maps" />
 import { useEffect, useMemo, useRef, useState, lazy, Suspense } from "react";
 import { ClientOnly } from "@tanstack/react-router";
-import countiesData from "@/data/kenya-counties.json";
+import counties from "@/data/kenya-county-list.json";
 import { loadGoogleMaps, resetGoogleMapsLoader } from "@/lib/google-maps-loader";
 import {
   METRIC_LABELS,
@@ -12,7 +12,6 @@ import {
   formatMetric,
   type CountyMetric,
 } from "@/lib/county-metrics";
-import { generateCountyComparePdf } from "@/lib/pdf-county-compare";
 import { CountyEmblem } from "@/components/halisia/county-emblem";
 import { MapFrame } from "@/components/halisia/map-frame";
 import { GlobeIntro } from "@/components/halisia/globe-intro";
@@ -51,38 +50,14 @@ import {
 
 type County = { code: number; name: string; lat: number; lng: number };
 
-const COUNTIES: County[] = (countiesData as { features: { properties: County }[] }).features.map(
-  (f) => f.properties,
-);
+const COUNTIES: County[] = counties;
 
 /** The only metric HALISIA can source at county level. */
 const METRIC: CountyMetric = "population";
 
-// Session-scoped cache for the parsed GeoJSON. The file is bundled, but reusing
-// the same parsed object across re-mounts avoids re-parsing on tab switches.
-let cachedGeoJson: object | null = null;
-function getCountiesGeoJson(): object {
-  if (cachedGeoJson) return cachedGeoJson;
-  if (typeof window !== "undefined") {
-    try {
-      const cached = window.sessionStorage.getItem("halisia:counties:v1");
-      if (cached) {
-        cachedGeoJson = JSON.parse(cached);
-        return cachedGeoJson as object;
-      }
-    } catch {
-      /* ignore */
-    }
-  }
-  cachedGeoJson = countiesData as unknown as object;
-  if (typeof window !== "undefined") {
-    try {
-      window.sessionStorage.setItem("halisia:counties:v1", JSON.stringify(cachedGeoJson));
-    } catch {
-      /* quota exceeded — safe to ignore */
-    }
-  }
-  return cachedGeoJson;
+/** County borders are 108 KB, so they load with the map, not with the page. */
+async function loadCountiesGeoJson(): Promise<object> {
+  return (await import("@/data/kenya-counties.json")).default;
 }
 
 // Colour ramp: low → high across the logarithmic density range.
@@ -138,6 +113,8 @@ export function KenyaCountyMap() {
   // Automatic fallback to a Leaflet/OSM map when Google Maps refuses the
   // domain (RefererNotAllowedMapError, key disabled) or the loader throws.
   const [useLeafletFallback, setUseLeafletFallback] = useState(false);
+  // The map is far down the home page; it loads as a visitor approaches it.
+  const [near, setNear] = useState(false);
   const [mapReady, setMapReady] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -174,14 +151,32 @@ export function KenyaCountyMap() {
     };
   };
 
+  useEffect(() => {
+    const el = mapEl.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setNear(true);
+      return;
+    }
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setNear(true);
+        seen.disconnect();
+      },
+      { rootMargin: "800px 0px" },
+    );
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, []);
+
   // Init map + polygons
   useEffect(() => {
     let cancelled = false;
-    if (useLeafletFallback) return;
+    if (useLeafletFallback || !near) return;
     setMapReady(false);
     setMapError(null);
-    loadGoogleMaps()
-      .then((g: typeof google) => {
+    Promise.all([loadGoogleMaps(), loadCountiesGeoJson()])
+      .then(([g, borders]) => {
         if (cancelled || !mapEl.current) return;
         setMapError(null);
         if (typeof window !== "undefined" && window.__halisiaMapsAuthFailed) {
@@ -213,7 +208,7 @@ export function KenyaCountyMap() {
         mapRef.current = map;
         const data = new g.maps.Data({ map });
         dataLayerRef.current = data;
-        data.addGeoJson(getCountiesGeoJson());
+        data.addGeoJson(borders);
 
         data.addListener("mouseover", (e: google.maps.Data.MouseEvent) => {
           const code = e.feature.getProperty("code") as number;
@@ -241,7 +236,7 @@ export function KenyaCountyMap() {
       dataLayerRef.current = null;
       mapRef.current = null;
     };
-  }, [loadAttempt, useLeafletFallback]);
+  }, [loadAttempt, useLeafletFallback, near]);
 
   // React to gm_authFailure, which fires AFTER the Google Maps script loads
   // and the domain is rejected.
@@ -281,6 +276,8 @@ export function KenyaCountyMap() {
     setPdfError(null);
     try {
       const chosen = COUNTIES.filter((c) => selected.includes(c.code));
+      // The PDF maker is larger than this whole page; fetch it when asked for.
+      const { generateCountyComparePdf } = await import("@/lib/pdf-county-compare");
       await generateCountyComparePdf(chosen);
     } catch (e) {
       console.error(e);
@@ -415,7 +412,7 @@ export function KenyaCountyMap() {
               desktopAspect="md:aspect-[16/10] lg:aspect-[4/3]"
               className="rounded-[22px]"
             >
-              {useLeafletFallback ? (
+              {useLeafletFallback && near ? (
                 <div
                   data-testid="county-map"
                   data-fallback="leaflet"

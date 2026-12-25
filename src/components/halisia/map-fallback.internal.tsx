@@ -1,3 +1,4 @@
+import "leaflet/dist/leaflet.css";
 import { MapContainer, Marker, Popup, ScaleControl, TileLayer, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import { esriTileTemplate, retryTileOnPublicHost } from "@/lib/esri-tiles";
