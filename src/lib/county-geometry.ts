@@ -14,9 +14,6 @@ type Feat = {
 };
 const FEATURES = (countiesData as unknown as { features: Feat[] }).features;
 
-// Names come from the borders here, not from `kenya-county-list.json`. That list
-// is for the home page alone: shared with this file, the bundler joins the two
-// and the home page downloads the borders with it.
 const COUNTIES = FEATURES.map((f) => f.properties);
 
 function inRing(lng: number, lat: number, ring: Ring) {

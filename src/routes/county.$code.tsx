@@ -13,7 +13,7 @@ import {
   Download,
   Loader2,
 } from "lucide-react";
-import countiesData from "@/data/kenya-counties.json";
+import counties from "@/data/kenya-county-list.json";
 import { buildCountyProfile, COUNTY_DATA_SOURCES } from "@/lib/county-profile";
 import { DENSITY_PROVENANCE } from "@/lib/county-metrics";
 import { HoloTile } from "@/components/halisia/ds/holo-tile";
@@ -45,17 +45,12 @@ import { SaveButton } from "@/components/halisia/save-button";
  * can be followed to a source.
  */
 
-type Feature = {
-  properties: { code: number; name: string; lat: number; lng: number };
-};
-const FEATURES = (countiesData as { features: Feature[] }).features;
-
 export const Route = createFileRoute("/county/$code")({
   loader: ({ params }) => {
     const code = parseInt(params.code, 10);
-    const feat = FEATURES.find((f) => f.properties.code === code);
-    if (!feat) throw notFound();
-    const p = feat.properties;
+    // The loader ships with every page, so it must not pull in county borders.
+    const p = counties.find((c) => c.code === code);
+    if (!p) throw notFound();
     const profile = buildCountyProfile(code, { lat: p.lat, lng: p.lng });
     if (!profile) throw notFound();
     return { profile };
