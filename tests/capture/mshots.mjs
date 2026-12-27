@@ -9,7 +9,12 @@ for (const [name, route] of routes) {
   try {
     await page.goto("https://halisia-ai.lovable.app" + route, { waitUntil: "networkidle", timeout: 60000 });
   } catch (e) { console.log(name, "goto", e.message.slice(0, 80)); }
-  await page.waitForTimeout(7000);
+  await page.waitForTimeout(4000);
+  for (const label of ["Don't show again", "Don’t show again"]) {
+    await page.getByText(label, { exact: true }).first().click({ timeout: 3000 }).catch(() => {});
+  }
+  await page.keyboard.press("Escape").catch(() => {});
+  await page.waitForTimeout(3000);
   await page.screenshot({ path: `out/screens/${name}.png`, fullPage: true, animations: "disabled" });
   console.log(name, "ok");
   await page.close();
