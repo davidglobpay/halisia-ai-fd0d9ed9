@@ -2,7 +2,7 @@
 import { chromium } from "playwright";
 import fs from "fs";
 const routes = fs.readFileSync("tests/capture/mobile-routes.txt", "utf8").trim().split("\n").map(l => l.trim().split(/\s+/));
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: "chrome" });
 const ctx = await browser.newContext({ viewport: { width: 430, height: 932 }, deviceScaleFactor: 2, reducedMotion: "reduce", isMobile: true, hasTouch: true });
 for (const [name, route] of routes) {
   const page = await ctx.newPage();
