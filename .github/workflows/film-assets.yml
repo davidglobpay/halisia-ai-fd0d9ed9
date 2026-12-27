@@ -34,6 +34,15 @@ jobs:
             code=$(curl -sL -o "out/photos/$name.jpg" -w "%{http_code}" "https://images.unsplash.com/$pid?fm=jpg&q=85&w=1600&fit=max")
             echo "$name $code"
           done < tests/capture/photo-urls.txt | tee out/photos/log.txt
+      - name: Mobile screenshots
+        continue-on-error: true
+        run: |
+          mkdir -p out/screens
+          while read name route; do
+            [ -z "$name" ] && continue
+            timeout 90 google-chrome --headless=new --no-sandbox --hide-scrollbars --force-device-scale-factor=2 --window-size=430,2600 --virtual-time-budget=25000 --screenshot="out/screens/$name.png" "https://halisia-ai.lovable.app$route" >/dev/null 2>&1
+            echo "$name $(stat -c %s out/screens/$name.png 2>/dev/null)"
+          done < tests/capture/mobile-routes.txt | tee out/screens/log.txt
       - name: Voice-over
         continue-on-error: true
         run: |
