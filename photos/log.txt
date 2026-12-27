@@ -1,0 +1,9 @@
+fraud_face 200
+hands_head 200
+laptop_stress 200
+woman_window 200
+man_window 200
+father_hug 200
+father_catch 200
+builder_vest 200
+boy_vest 200
