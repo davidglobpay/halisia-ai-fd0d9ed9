@@ -22,7 +22,7 @@ jobs:
             [ -z "$id" ] && continue
             code=$(curl -sL -o out/stock/$id.mp4 -w "%{http_code}" "https://storage.orshot.com/stock/pixabay/video/$id.mp4")
             if [ "$code" = "200" ]; then
-              ffmpeg -nostdin -v error -y -i out/stock/$id.mp4 -vf "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30" -an -c:v libx264 -crf 22 -preset veryfast out/stock/$id.n.mp4 && mv out/stock/$id.n.mp4 out/stock/$id.mp4
+              ffmpeg -nostdin -v error -y -i out/stock/$id.mp4 -vf "scale='if(gt(iw,ih),-2,1080)':'if(gt(iw,ih),1080,-2)',fps=30" -an -c:v libx264 -crf 22 -preset veryfast out/stock/$id.n.mp4 && mv out/stock/$id.n.mp4 out/stock/$id.mp4
               echo "$id ok"
             else rm -f out/stock/$id.mp4; echo "$id $code"; fi
           done < tests/capture/stock-ids.txt | tee out/stock/log.txt
