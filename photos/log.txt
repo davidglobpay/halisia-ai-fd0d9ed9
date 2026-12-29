@@ -1,0 +1,13 @@
+xmas_pajama_family 200
+xmas_couple_tree 200
+xmas_gift_toss 200
+toast_couple 200
+dinner_friends 200
+big_family 200
+elder_shuka 200
+elder_sitting 200
+van_driver 200
+bus_door 200
+airport_woman 200
+sparkler_hand 200
+sparkler_sunset 200
