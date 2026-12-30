@@ -1,0 +1,29 @@
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+c40.dxf version AC1009 errors 0 fixes 0 layers 21 blocks ['HAL-DOOR', 'HAL-WINDOW', 'HAL-NORTH'] {'POLYLINE': 42, 'LINE': 134, 'TEXT': 294, 'CIRCLE': 16, 'INSERT': 2}
+m1mono.dxf version AC1009 errors 0 fixes 0 layers 21 blocks ['HAL-DOOR', 'HAL-WINDOW', 'HAL-NORTH'] {'POLYLINE': 58, 'LINE': 183, 'TEXT': 362, 'INSERT': 11, 'CIRCLE': 20}
+m2flat.dxf version AC1009 errors 0 fixes 0 layers 21 blocks ['HAL-DOOR', 'HAL-WINDOW', 'HAL-NORTH'] {'POLYLINE': 67, 'LINE': 197, 'TEXT': 392, 'INSERT': 14, 'CIRCLE': 24}
+m3gable.dxf version AC1009 errors 0 fixes 0 layers 21 blocks ['HAL-DOOR', 'HAL-WINDOW', 'HAL-NORTH'] {'POLYLINE': 71, 'LINE': 203, 'TEXT': 402, 'INSERT': 16, 'CIRCLE': 26}
+TOTAL_ERRORS 0
