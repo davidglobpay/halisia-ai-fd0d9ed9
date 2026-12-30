@@ -55,7 +55,9 @@ describe("DXF writer", () => {
     d.model.insert("A-TEST", "B1", [10, 10], 2, 2, 90);
     const p = pairs(d.toString());
     const zeros = p.filter(([c]) => c === 0).map(([, v]) => v);
-    expect(zeros.filter((v) => v === "SECTION").length).toBe(zeros.filter((v) => v === "ENDSEC").length);
+    expect(zeros.filter((v) => v === "SECTION").length).toBe(
+      zeros.filter((v) => v === "ENDSEC").length,
+    );
     expect(zeros[zeros.length - 1]).toBe("EOF");
     expect(p).toContainEqual([1, "AC1009"]);
   });
@@ -104,14 +106,18 @@ describe("editable drawing set", () => {
             if (kind === "door") doors++;
             if (kind === "window") windows++;
           }
-        const inserts = p.filter(([c], i) => c === 2 && p[i - 2]?.[1] === "INSERT").map(([, v]) => v);
+        const inserts = p
+          .filter(([c], i) => c === 2 && p[i - 2]?.[1] === "INSERT")
+          .map(([, v]) => v);
         expect(inserts.filter((v) => v === "HAL-DOOR")).toHaveLength(doors);
         expect(inserts.filter((v) => v === "HAL-WINDOW")).toHaveLength(windows);
       });
 
       it(`frames ${SHEETS.length} sheets, each marked as a concept draft`, () => {
         const texts = p.filter(([c]) => c === 1).map(([, v]) => v);
-        expect(texts.filter((t) => t === "CONCEPT DRAFT - NOT FOR CONSTRUCTION")).toHaveLength(SHEETS.length);
+        expect(texts.filter((t) => t === "CONCEPT DRAFT - NOT FOR CONSTRUCTION")).toHaveLength(
+          SHEETS.length,
+        );
         for (const s of SHEETS) expect(texts).toContain(s.no);
         expect(texts.some((t) => t.includes("FLOOR PLAN"))).toBe(true);
         expect(texts).toContain("ROOF PLAN");
@@ -120,7 +126,8 @@ describe("editable drawing set", () => {
       });
 
       it("has only finite coordinates", () => {
-        for (const [c, v] of p) if (c >= 10 && c <= 59) expect(Number.isFinite(Number(v))).toBe(true);
+        for (const [c, v] of p)
+          if (c >= 10 && c <= 59) expect(Number.isFinite(Number(v))).toBe(true);
       });
 
       it("passes its own consistency checks", () => {
@@ -147,4 +154,20 @@ describe("editable drawing set", () => {
       });
     });
   }
+});
+
+describe("rooms outside the walls", () => {
+  it("draws the outside stair but keeps it out of the floor area and the footprint check", () => {
+    const o = input("c40");
+    const stair = o.rooms.find((r) => /^outside/i.test(r.name));
+    expect(stair).toBeDefined();
+    const inside = o.rooms
+      .filter((r) => r !== stair)
+      .reduce((s, r) => s + (r.x1 - r.x0) * (r.z1 - r.z0), 0);
+    expect(drawingQuantities(o).floorAreaM2).toBeCloseTo(inside, 0);
+    const c = drawingChecks(o).find((q) => q.name === "Every room lies inside the footprint");
+    expect(c?.passed).toBe(true);
+    expect(c?.detail).toContain("outside by design");
+    expect(buildDrawingDxf(o)).toContain("OUTSIDE STAIR");
+  });
 });

@@ -18,7 +18,11 @@
  * (building code, zoning, structure, survey). A dimensioned CAD file looks
  * authoritative, so the limit has to travel with the file.
  */
-import type { DrawnOpening, DrawnWall, PlanRect } from "@/components/halisia/model-lab/site/site-house";
+import type {
+  DrawnOpening,
+  DrawnWall,
+  PlanRect,
+} from "@/components/halisia/model-lab/site/site-house";
 import {
   faceU,
   model,
@@ -203,12 +207,28 @@ function markFor(sched: ScheduleItem[], w: DrawnWall, op: DrawnOpening): string 
   )?.mark;
 }
 
+/** Rooms outside the walls by design (outside stair, verandah): drawn, but not floor area. */
+export const isOutsideRoom = (r: { name: string }) => /^outside\b/i.test(r.name.trim());
+
+/** The house footprint: walls and unit outlines. */
 function bounds(m: Model, outlines: PlanRect[]) {
   return {
     minX: Math.min(-m.L / 2, ...outlines.map((r) => r.x0)),
     maxX: Math.max(m.L / 2, ...outlines.map((r) => r.x1)),
     minZ: Math.min(-m.W / 2, ...outlines.map((r) => r.z0)),
     maxZ: Math.max(m.W / 2, ...outlines.map((r) => r.z1)),
+  };
+}
+
+/** Footprint plus anything drawn outside it (an outside stair), for placing the plan. */
+function drawnBounds(m: Model, o: DrawingSetInput) {
+  const b = bounds(m, o.outlines);
+  const rs = o.rooms;
+  return {
+    minX: Math.min(b.minX, ...rs.map((r) => r.x0)),
+    maxX: Math.max(b.maxX, ...rs.map((r) => r.x1)),
+    minZ: Math.min(b.minZ, ...rs.map((r) => r.z0)),
+    maxZ: Math.max(b.maxZ, ...rs.map((r) => r.z1)),
   };
 }
 
@@ -282,10 +302,11 @@ function defineBlocks(doc: DxfDocument) {
 function sheetPlan(sh: Sheet, m: Model, o: DrawingSetInput) {
   const { e, s, p } = sh;
   const bb = bounds(m, o.outlines);
+  const db = drawnBounds(m, o);
   const cx = AREA.x + AREA.w / 2;
   const cy = AREA.y + 12 + (AREA.h - 12) / 2;
-  const midX = (bb.minX + bb.maxX) / 2;
-  const midZ = (bb.minZ + bb.maxZ) / 2;
+  const midX = (db.minX + db.maxX) / 2;
+  const midZ = (db.minZ + db.maxZ) / 2;
   // House-local metres (x east, z south) to model millimetres, north up.
   const P = (x: number, z: number): Pt => {
     const c = p(cx, cy);
@@ -324,7 +345,8 @@ function sheetPlan(sh: Sheet, m: Model, o: DrawingSetInput) {
         if (w.axis === "x") {
           const hz = w.at + (sign * t) / 2;
           e.insert("A-DOOR", "HAL-DOOR", P(a, hz), k, sign > 0 ? -k : k, 0);
-          if (op.width > leaf + 0.05) e.line("A-DOOR", P(b, hz), P(b, hz + sign * (op.width - leaf)));
+          if (op.width > leaf + 0.05)
+            e.line("A-DOOR", P(b, hz), P(b, hz + sign * (op.width - leaf)));
         } else {
           const hx = w.at + (sign * t) / 2;
           e.insert("A-DOOR", "HAL-DOOR", P(hx, a), k, sign > 0 ? k : -k, -90);
@@ -334,7 +356,8 @@ function sheetPlan(sh: Sheet, m: Model, o: DrawingSetInput) {
       if (mark && (w.exterior || kind !== "opening")) {
         const off = (t / 2 + 0.45) * (w.exterior ? (w.at > 0 ? 1 : -1) : 1);
         const c = w.axis === "x" ? P(op.at, w.at + off) : P(w.at + off, op.at);
-        if (kind === "window") e.rect("A-ANNO-TAGS", c[0] - 2.8 * s, c[1] - 1.8 * s, c[0] + 2.8 * s, c[1] + 1.8 * s);
+        if (kind === "window")
+          e.rect("A-ANNO-TAGS", c[0] - 2.8 * s, c[1] - 1.8 * s, c[0] + 2.8 * s, c[1] + 1.8 * s);
         else e.circle("A-ANNO-TAGS", c, 2.2 * s);
         e.text("A-ANNO-TAGS", mark, [c[0], c[1] - 0.9 * s], 1.8 * s, "center");
       }
@@ -355,8 +378,12 @@ function sheetPlan(sh: Sheet, m: Model, o: DrawingSetInput) {
     e.rect("A-UPPR", ...P(r.x0, r.z0), ...P(r.x1, r.z1));
 
   // Grids on wall centre lines.
-  const xs = [...new Set(m.walls.filter((w) => w.axis === "z").map((w) => +w.at.toFixed(3)))].sort((a, b) => a - b);
-  const zs = [...new Set(m.walls.filter((w) => w.axis === "x").map((w) => +w.at.toFixed(3)))].sort((a, b) => a - b);
+  const xs = [...new Set(m.walls.filter((w) => w.axis === "z").map((w) => +w.at.toFixed(3)))].sort(
+    (a, b) => a - b,
+  );
+  const zs = [...new Set(m.walls.filter((w) => w.axis === "x").map((w) => +w.at.toFixed(3)))].sort(
+    (a, b) => a - b,
+  );
   const gTop = bb.minZ - 2.4;
   const gLeft = bb.minX - 2.4;
   xs.forEach((x, i) => {
@@ -367,26 +394,48 @@ function sheetPlan(sh: Sheet, m: Model, o: DrawingSetInput) {
   zs.forEach((z, i) => {
     e.line("A-GRID", P(gLeft + 0.4, z), P(bb.maxX + 0.6, z));
     e.circle("A-GRID", P(gLeft, z), 3.5 * s);
-    e.text("A-GRID", String.fromCharCode(65 + i), [P(gLeft, z)[0], P(gLeft, z)[1] - 1.2 * s], 3 * s, "center");
+    e.text(
+      "A-GRID",
+      String.fromCharCode(65 + i),
+      [P(gLeft, z)[0], P(gLeft, z)[1] - 1.2 * s],
+      3 * s,
+      "center",
+    );
   });
 
   // Dimension chains: overall and wall-to-wall on the north side and the west side; front openings on the south.
   dimChain(sh, [P(bb.minX, bb.minZ), P(bb.maxX, bb.minZ)], true, mm(1.6));
   if (xs.length > 2) {
     const xb = [bb.minX, ...xs.slice(1, -1), bb.maxX];
-    dimChain(sh, xb.map((x) => P(x, bb.minZ)), true, mm(1.0));
+    dimChain(
+      sh,
+      xb.map((x) => P(x, bb.minZ)),
+      true,
+      mm(1.0),
+    );
   }
   dimChain(sh, [P(bb.minX, bb.maxZ), P(bb.minX, bb.minZ)], false, -mm(1.6));
   if (zs.length > 2) {
     const zb = [bb.maxZ, ...zs.slice(1, -1).reverse(), bb.minZ];
-    dimChain(sh, zb.map((z) => P(bb.minX, z)), false, -mm(1.0));
+    dimChain(
+      sh,
+      zb.map((z) => P(bb.minX, z)),
+      false,
+      -mm(1.0),
+    );
   }
   const front = m.walls.find((w) => w.exterior && w.axis === "x" && w.at > 0);
   if (front && front.openings.length) {
     const pts = [bb.minX];
-    for (const op of [...front.openings].sort((a, b) => a.at - b.at)) pts.push(op.at - op.width / 2, op.at + op.width / 2);
+    for (const op of [...front.openings].sort((a, b) => a.at - b.at))
+      pts.push(op.at - op.width / 2, op.at + op.width / 2);
     pts.push(bb.maxX);
-    dimChain(sh, pts.map((x) => P(x, bb.maxZ)), true, -mm(1.0));
+    dimChain(
+      sh,
+      pts.map((x) => P(x, bb.maxZ)),
+      true,
+      -mm(1.0),
+    );
   }
 
   // Section marks, as on the PDF.
@@ -404,8 +453,20 @@ function sheetPlan(sh: Sheet, m: Model, o: DrawingSetInput) {
     e.text("A-SECT-MARK", l, [q[0], q[1] - 1 * s], 2.4 * s, "center");
   }
 
-  e.insert("A-ANNO-NOTE", "HAL-NORTH", p(AREA.x + AREA.w - 10, AREA.y + AREA.h - 14), 14 * s, 14 * s);
-  viewTitle(sh, "1", o.levels > 1 ? "Ground floor plan (upper level dashed)" : "Floor plan", AREA.x, AREA.y + 6);
+  e.insert(
+    "A-ANNO-NOTE",
+    "HAL-NORTH",
+    p(AREA.x + AREA.w - 10, AREA.y + AREA.h - 14),
+    14 * s,
+    14 * s,
+  );
+  viewTitle(
+    sh,
+    "1",
+    o.levels > 1 ? "Ground floor plan (upper level dashed)" : "Floor plan",
+    AREA.x,
+    AREA.y + 6,
+  );
   const ext = m.walls.find((w) => w.exterior)?.thick ?? 0.2;
   const int = m.walls.find((w) => !w.exterior)?.thick ?? 0.1;
   sh.text(
@@ -434,10 +495,17 @@ function sheetRoof(sh: Sheet, m: Model, o: DrawingSetInput) {
     else if (m.roof.form === "hip") {
       const rx = Math.max(0, hl - hw);
       e.line("A-ROOF", P(-rx, 0), P(rx, 0));
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) e.line("A-ROOF", P(sx * rx, 0), P(sx * hl, sz * hw));
+      for (const sx of [-1, 1])
+        for (const sz of [-1, 1]) e.line("A-ROOF", P(sx * rx, 0), P(sx * hl, sz * hw));
     } else if (m.roof.form === "flat") {
       e.rect("A-ROOF", ...P(-m.L / 2 + 0.2, -m.W / 2 + 0.2), ...P(m.L / 2 - 0.2, m.W / 2 - 0.2));
-      e.text("A-ANNO-NOTE", "FLAT ROOF BEHIND PARAPET - FALLS TO OUTLETS", P(0, 0), 2.4 * sh.s, "center");
+      e.text(
+        "A-ANNO-NOTE",
+        "FLAT ROOF BEHIND PARAPET - FALLS TO OUTLETS",
+        P(0, 0),
+        2.4 * sh.s,
+        "center",
+      );
     } else {
       // Mono-pitch, high along the south (front): fall arrow to the north.
       e.line("A-ROOF", P(0, hw * 0.6), P(0, -hw * 0.6));
@@ -447,11 +515,18 @@ function sheetRoof(sh: Sheet, m: Model, o: DrawingSetInput) {
     }
   } else {
     const top = Math.max(...o.outlines.map((r) => r.level));
-    for (const r of o.outlines) e.rect(r.level === top ? "A-ROOF" : "A-WALL-HIDN", ...P(r.x0, r.z0), ...P(r.x1, r.z1));
+    for (const r of o.outlines)
+      e.rect(r.level === top ? "A-ROOF" : "A-WALL-HIDN", ...P(r.x0, r.z0), ...P(r.x1, r.z1));
   }
   dimChain(sh, [P(-hl, -hw), P(hl, -hw)], true, mm(1.2));
   dimChain(sh, [P(-hl, hw), P(-hl, -hw)], false, -mm(1.2));
-  e.insert("A-ANNO-NOTE", "HAL-NORTH", p(AREA.x + AREA.w - 10, AREA.y + AREA.h - 14), 14 * sh.s, 14 * sh.s);
+  e.insert(
+    "A-ANNO-NOTE",
+    "HAL-NORTH",
+    p(AREA.x + AREA.w - 10, AREA.y + AREA.h - 14),
+    14 * sh.s,
+    14 * sh.s,
+  );
   viewTitle(sh, "1", "Roof plan", AREA.x, AREA.y + 6);
   const form = m.masonry ? m.roof.form : "container roofs";
   sh.text(
@@ -492,7 +567,11 @@ function elevation(sh: Sheet, m: Model, o: DrawingSetInput, face: Face, cx: numb
       const [u0, u1] = long
         ? [faceU(face, r.x0, 0), faceU(face, r.x1, 0)].sort((a, b) => a - b)
         : [faceU(face, 0, r.z0), faceU(face, 0, r.z1)].sort((a, b) => a - b);
-      e.rect("A-ELEV", ...E(u0, plinth + r.level * m.levelH), ...E(u1, plinth + (r.level + 1) * m.levelH));
+      e.rect(
+        "A-ELEV",
+        ...E(u0, plinth + r.level * m.levelH),
+        ...E(u1, plinth + (r.level + 1) * m.levelH),
+      );
     }
   }
   const prof = roofProfile(m, face).map(([u, y]) => E(u, y + plinth));
@@ -513,9 +592,13 @@ function elevation(sh: Sheet, m: Model, o: DrawingSetInput, face: Face, cx: numb
   const lv: Array<[string, number]> = [
     ["+/-0.000 GROUND (ASSUMED)", 0],
     [`+${(plinth + m.floor).toFixed(3)} FFL`, plinth + m.floor],
-    [`+${(plinth + (m.masonry ? m.H : m.levelH * o.levels)).toFixed(3)} WALL TOP`, plinth + (m.masonry ? m.H : m.levelH * o.levels)],
+    [
+      `+${(plinth + (m.masonry ? m.H : m.levelH * o.levels)).toFixed(3)} WALL TOP`,
+      plinth + (m.masonry ? m.H : m.levelH * o.levels),
+    ],
   ];
-  if (m.masonry) lv.push([`+${((top - base[1]) / 1000).toFixed(3)} ROOF TOP`, (top - base[1]) / 1000]);
+  if (m.masonry)
+    lv.push([`+${((top - base[1]) / 1000).toFixed(3)} ROOF TOP`, (top - base[1]) / 1000]);
   for (const [label, y] of lv) {
     const a = E(half + 0.6, y);
     e.line("A-ANNO-NOTE", E(half + 0.2, y), E(half + 2.4, y));
@@ -577,7 +660,9 @@ export function drawingQuantities(o: DrawingSetInput): DrawingQuantities {
       else archways++;
     }
   const grossWallAreaM2 = (exteriorWallM + interiorWallM) * H;
-  const floorAreaM2 = o.rooms.reduce((s, r) => s + (r.x1 - r.x0) * (r.z1 - r.z0), 0);
+  const floorAreaM2 = o.rooms
+    .filter((r) => !isOutsideRoom(r))
+    .reduce((s, r) => s + (r.x1 - r.x0) * (r.z1 - r.z0), 0);
   const r1 = (v: number) => Math.round(v * 10) / 10;
   return {
     floorAreaM2: r1(floorAreaM2),
@@ -615,7 +700,8 @@ export function drawingChecks(o: DrawingSetInput): DrawingCheck[] {
   out.push({
     name: "Every door and window sits inside its wall",
     passed: outside === 0,
-    detail: outside === 0 ? `${total} openings checked` : `${outside} of ${total} run past a wall end`,
+    detail:
+      outside === 0 ? `${total} openings checked` : `${outside} of ${total} run past a wall end`,
   });
   out.push({
     name: "No two openings overlap in one wall",
@@ -623,13 +709,22 @@ export function drawingChecks(o: DrawingSetInput): DrawingCheck[] {
     detail: overlap === 0 ? "No overlaps" : `${overlap} overlapping pairs`,
   });
   const bb = bounds(m, o.outlines);
-  const loose = o.rooms.filter(
-    (r) => r.x0 < bb.minX - 0.01 || r.x1 > bb.maxX + 0.01 || r.z0 < bb.minZ - 0.01 || r.z1 > bb.maxZ + 0.01,
+  const inside = o.rooms.filter((r) => !isOutsideRoom(r));
+  const outsideByDesign = o.rooms.length - inside.length;
+  const loose = inside.filter(
+    (r) =>
+      r.x0 < bb.minX - 0.01 ||
+      r.x1 > bb.maxX + 0.01 ||
+      r.z0 < bb.minZ - 0.01 ||
+      r.z1 > bb.maxZ + 0.01,
   ).length;
   out.push({
     name: "Every room lies inside the footprint",
     passed: loose === 0,
-    detail: loose === 0 ? `${o.rooms.length} rooms checked` : `${loose} rooms outside`,
+    detail:
+      loose === 0
+        ? `${inside.length} rooms checked${outsideByDesign ? `; ${outsideByDesign} outside by design (not floor area)` : ""}`
+        : `${loose} rooms outside`,
   });
   const sched = openingSchedule(m.walls);
   const counted = sched.reduce((n, q) => n + q.count, 0);
@@ -662,7 +757,13 @@ function sheetCover(sh: Sheet, o: DrawingSetInput, checks: DrawingCheck[]) {
     t("A-ANNO-NOTE", `Site point: ${o.place} (not a surveyed position)`, AREA.x, y, 2.8);
     y -= 6;
   }
-  t("A-ANNO-NOTE", `Issued ${o.issued}. Drawn at 1:1 in millimetres; each sheet is framed at its A3 print scale.`, AREA.x, y, 2.8);
+  t(
+    "A-ANNO-NOTE",
+    `Issued ${o.issued}. Drawn at 1:1 in millimetres; each sheet is framed at its A3 print scale.`,
+    AREA.x,
+    y,
+    2.8,
+  );
   y -= 12;
   t("A-ANNO-NOTE", "SHEETS", AREA.x, y, 3.4);
   y -= 6;
@@ -698,7 +799,14 @@ function sheetCover(sh: Sheet, o: DrawingSetInput, checks: DrawingCheck[]) {
   t("A-ANNO-NOTE", "BLOCKS: HAL-DOOR (leaf + swing), HAL-WINDOW, HAL-NORTH", lx, ly, 2.2);
 }
 
-function table(sh: Sheet, x: number, y: number, cols: number[], rows: string[][], size = 2.4): number {
+function table(
+  sh: Sheet,
+  x: number,
+  y: number,
+  cols: number[],
+  rows: string[][],
+  size = 2.4,
+): number {
   const rowH = size * 2.2;
   const w = cols.reduce((s, c) => s + c, 0);
   let yy = y;
@@ -800,14 +908,20 @@ function sheetSchedules(sh: Sheet, m: Model, o: DrawingSetInput) {
 export function buildDrawingDxf(o: DrawingSetInput): string {
   const m = model(o);
   const doc = new DxfDocument();
-  for (const l of LAYERS) doc.addLayer({ name: l.name, color: l.color, lineType: "lineType" in l ? l.lineType : undefined });
+  for (const l of LAYERS)
+    doc.addLayer({
+      name: l.name,
+      color: l.color,
+      lineType: "lineType" in l ? l.lineType : undefined,
+    });
   defineBlocks(doc);
-  const bb = bounds(m, o.outlines);
+  const bb = drawnBounds(m, o);
   const planW = bb.maxX - bb.minX + 7;
   const planH = bb.maxZ - bb.minZ + 7;
   const sPlan = dxfScale(planW, planH + 1.5);
   const sRoof = dxfScale(m.L + 2 * m.roof.eaveM + 5, m.W + 2 * m.roof.eaveM + 6);
-  const tall = Math.max(m.masonry ? m.H + m.roof.riseM : m.levelH * o.levels, 3) + Math.max(0, m.plinth) + 3;
+  const tall =
+    Math.max(m.masonry ? m.H + m.roof.riseM : m.levelH * o.levels, 3) + Math.max(0, m.plinth) + 3;
   const sElev = Math.max(dxfScale(Math.max(m.L, m.W) + 8, 2 * tall + 4), sPlan);
   const scales = [sPlan, sPlan, sRoof, sElev, sElev, sPlan];
   const gap = 50; // paper mm between sheets
