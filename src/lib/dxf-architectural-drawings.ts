@@ -765,12 +765,7 @@ const NOT_CHECKED = [
 
 /* ------------------------------------------------------- cover, schedules */
 
-function sheetCover(
-  sh: Sheet,
-  o: DrawingSetInput,
-  checks: DrawingCheck[],
-  code: CodeCheck[],
-) {
+function sheetCover(sh: Sheet, o: DrawingSetInput, checks: DrawingCheck[], code: CodeCheck[]) {
   const t = sh.text;
   let y = AREA.y + AREA.h - 8;
   t("A-ANNO-NOTE", "CONCEPT DRAWING SET (EDITABLE CAD)", AREA.x, y, 6);
@@ -976,7 +971,11 @@ function section(
   const uOf = (v: number) => (across ? -v : v);
   const E = (u: number, y: number): Pt => [base[0] + mm(u), base[1] + mm(y)];
   const rect = (layer: string, u0: number, y0: number, u1: number, y1: number) =>
-    e.rect(layer, ...E(Math.min(u0, u1), Math.min(y0, y1)), ...E(Math.max(u0, u1), Math.max(y0, y1)));
+    e.rect(
+      layer,
+      ...E(Math.min(u0, u1), Math.min(y0, y1)),
+      ...E(Math.max(u0, u1), Math.max(y0, y1)),
+    );
   e.line("A-GRND", E(-half - 1.4, 0), E(half + 1.4, 0));
   const fd = TYPICAL.footingDepth;
   const columns = o.foundation.kind === "columns_beams";
@@ -1083,7 +1082,12 @@ function sheetFoundation(sh: Sheet, m: Model, o: DrawingSetInput) {
       const t = w.thick;
       if (w.axis === "x") {
         e.rect("A-WALL-HIDN", ...P(w.from, w.at - t / 2), ...P(w.to, w.at + t / 2));
-        if (!columns) e.rect("A-FNDN", ...P(w.from - (w.exterior ? fw / 2 : 0), w.at - fw / 2), ...P(w.to + (w.exterior ? fw / 2 : 0), w.at + fw / 2));
+        if (!columns)
+          e.rect(
+            "A-FNDN",
+            ...P(w.from - (w.exterior ? fw / 2 : 0), w.at - fw / 2),
+            ...P(w.to + (w.exterior ? fw / 2 : 0), w.at + fw / 2),
+          );
       } else {
         e.rect("A-WALL-HIDN", ...P(w.at - t / 2, w.from), ...P(w.at + t / 2, w.to));
         if (!columns) e.rect("A-FNDN", ...P(w.at - fw / 2, w.from), ...P(w.at + fw / 2, w.to));
@@ -1092,7 +1096,8 @@ function sheetFoundation(sh: Sheet, m: Model, o: DrawingSetInput) {
     if (columns) {
       const xs = gridLines(m.walls.filter((w) => w.axis === "z" && w.exterior).map((w) => w.at));
       const zs = gridLines(m.walls.filter((w) => w.axis === "x" && w.exterior).map((w) => w.at));
-      for (const x of xs) for (const z of zs) e.rect("A-FNDN", ...P(x - 0.5, z - 0.5), ...P(x + 0.5, z + 0.5));
+      for (const x of xs)
+        for (const z of zs) e.rect("A-FNDN", ...P(x - 0.5, z - 0.5), ...P(x + 0.5, z + 0.5));
     }
   } else {
     for (const r of o.outlines.filter((q) => q.level === 0)) {
@@ -1100,19 +1105,30 @@ function sheetFoundation(sh: Sheet, m: Model, o: DrawingSetInput) {
       const n = Math.max(2, Math.round((r.x1 - r.x0) / 3) + 1);
       for (let i = 0; i < n; i++) {
         const x = r.x0 + 0.3 + ((r.x1 - r.x0 - 0.6) * i) / (n - 1);
-        for (const z of [r.z0 + 0.3, r.z1 - 0.3]) e.rect("A-FNDN", ...P(x - 0.45, z - 0.45), ...P(x + 0.45, z + 0.45));
+        for (const z of [r.z0 + 0.3, r.z1 - 0.3])
+          e.rect("A-FNDN", ...P(x - 0.45, z - 0.45), ...P(x + 0.45, z + 0.45));
       }
     }
   }
   dimChain(sh, [P(bb.minX, bb.minZ), P(bb.maxX, bb.minZ)], true, mm(1.4));
   dimChain(sh, [P(bb.minX, bb.maxZ), P(bb.minX, bb.minZ)], false, -mm(1.4 + bb.minX - db.minX));
-  e.insert("A-ANNO-NOTE", "HAL-NORTH", p(AREA.x + AREA.w - 10, AREA.y + AREA.h - 14), 14 * sh.s, 14 * sh.s);
+  e.insert(
+    "A-ANNO-NOTE",
+    "HAL-NORTH",
+    p(AREA.x + AREA.w - 10, AREA.y + AREA.h - 14),
+    14 * sh.s,
+    14 * sh.s,
+  );
   viewTitle(sh, "1", "Foundation plan", AREA.x, AREA.y + 6);
   const f = o.foundation;
   let y = AREA.y + 44;
   for (const l of [
     `Suggested foundation: ${f.name}. ${f.summary} ${f.why}`,
-    m.masonry ? (columns ? FOOTING_NOTE.columns : FOOTING_NOTE.strip) : "Container pads (typical): 900 x 900 x 300 mm concrete under the corner castings and along the long sides. Engineer to design.",
+    m.masonry
+      ? columns
+        ? FOOTING_NOTE.columns
+        : FOOTING_NOTE.strip
+      : "Container pads (typical): 900 x 900 x 300 mm concrete under the corner castings and along the long sides. Engineer to design.",
     ...f.checks.map((q) => `Check: ${q}`),
   ])
     for (const w of wrap(l, 120)) {
@@ -1137,7 +1153,8 @@ export type CodeCheck = {
 };
 
 const HABITABLE = /bed|living|lounge|dining|study|family|sitting|master/i;
-const NOT_HABITABLE = /bath|wc|toilet|shower|store|dressing|corridor|hall|passage|stair|garage|laundry|pantry|outside/i;
+const NOT_HABITABLE =
+  /bath|wc|toilet|shower|store|dressing|corridor|hall|passage|stair|garage|laundry|pantry|outside/i;
 const WET = /bath|wc|toilet|shower/i;
 const STAIR = /stair/i;
 
@@ -1146,12 +1163,22 @@ export const isHabitable = (name: string) => HABITABLE.test(name) && !NOT_HABITA
 /** Windows (glass openings) whose centre lies on the side of the wall facing this room. */
 function roomWindows(m: Model, r: PlanRect): DrawnOpening[] {
   const out: DrawnOpening[] = [];
-  const inside = (x: number, z: number) => x >= r.x0 - 0.02 && x <= r.x1 + 0.02 && z >= r.z0 - 0.02 && z <= r.z1 + 0.02;
+  const inside = (x: number, z: number) =>
+    x >= r.x0 - 0.02 && x <= r.x1 + 0.02 && z >= r.z0 - 0.02 && z <= r.z1 + 0.02;
   for (const w of m.walls)
     for (const op of w.openings) {
       if (!op.glass) continue;
       const d = w.thick / 2 + 0.06;
-      const pts: Pt[] = w.axis === "x" ? [[op.at, w.at - d], [op.at, w.at + d]] : [[w.at - d, op.at], [w.at + d, op.at]];
+      const pts: Pt[] =
+        w.axis === "x"
+          ? [
+              [op.at, w.at - d],
+              [op.at, w.at + d],
+            ]
+          : [
+              [w.at - d, op.at],
+              [w.at + d, op.at],
+            ];
       if (pts.some(([x, z]) => inside(x, z))) out.push(op);
     }
   return out;
@@ -1176,8 +1203,22 @@ export function codeChecks(o: DrawingSetInput): CodeCheck[] {
     const area = w * d;
     const minDim = Math.min(w, d);
     if (isHabitable(r.name)) {
-      push({ para: "87(2)", rule: "Habitable room area", item: r.name, required: ">= 7.0 m2", found: `${area.toFixed(1)} m2`, ok: area >= 7.0 });
-      push({ para: "87(2)", rule: "Habitable room internal dimension", item: r.name, required: ">= 2.10 m", found: `${f2(minDim)} m`, ok: minDim >= 2.1 });
+      push({
+        para: "87(2)",
+        rule: "Habitable room area",
+        item: r.name,
+        required: ">= 7.0 m2",
+        found: `${area.toFixed(1)} m2`,
+        ok: area >= 7.0,
+      });
+      push({
+        para: "87(2)",
+        rule: "Habitable room internal dimension",
+        item: r.name,
+        required: ">= 2.10 m",
+        found: `${f2(minDim)} m`,
+        ok: minDim >= 2.1,
+      });
       push({
         para: "93(1)",
         rule: "Habitable room height, floor to ceiling",
@@ -1186,7 +1227,12 @@ export function codeChecks(o: DrawingSetInput): CodeCheck[] {
         found: clear === null ? "unit height not modelled" : `${f2(clear)} m (to wall plate)`,
         ok: clear === null ? null : clear >= 2.4,
       });
-      const win = m.masonry ? roomWindows(m, r).reduce((s, q) => s + q.width * Math.max(0, q.top - Math.max(0, q.bottom)), 0) : null;
+      const win = m.masonry
+        ? roomWindows(m, r).reduce(
+            (s, q) => s + q.width * Math.max(0, q.top - Math.max(0, q.bottom)),
+            0,
+          )
+        : null;
       push({
         para: "143(1)",
         rule: "Window area for daylight",
@@ -1197,8 +1243,20 @@ export function codeChecks(o: DrawingSetInput): CodeCheck[] {
       });
     }
     if (WET.test(r.name)) {
-      push({ para: "300(1)", rule: "Bathroom area and width", item: r.name, required: ">= 2.5 m2, >= 0.90 m", found: `${area.toFixed(1)} m2, ${f2(minDim)} m`, ok: area >= 2.5 && minDim >= 0.9 });
-      const win = m.masonry ? roomWindows(m, r).reduce((s, q) => s + q.width * Math.max(0, q.top - Math.max(0, q.bottom)), 0) : null;
+      push({
+        para: "300(1)",
+        rule: "Bathroom area and width",
+        item: r.name,
+        required: ">= 2.5 m2, >= 0.90 m",
+        found: `${area.toFixed(1)} m2, ${f2(minDim)} m`,
+        ok: area >= 2.5 && minDim >= 0.9,
+      });
+      const win = m.masonry
+        ? roomWindows(m, r).reduce(
+            (s, q) => s + q.width * Math.max(0, q.top - Math.max(0, q.bottom)),
+            0,
+          )
+        : null;
       push({
         para: "301(1)",
         rule: "Opening for lighting and ventilation",
@@ -1209,13 +1267,27 @@ export function codeChecks(o: DrawingSetInput): CodeCheck[] {
       });
     }
     if (STAIR.test(r.name))
-      push({ para: "203(1)", rule: "Staircase clear width", item: r.name, required: ">= 0.90 m", found: `${f2(minDim)} m (stair zone)`, ok: minDim >= 0.9 });
+      push({
+        para: "203(1)",
+        rule: "Staircase clear width",
+        item: r.name,
+        required: ">= 0.90 m",
+        found: `${f2(minDim)} m (stair zone)`,
+        ok: minDim >= 0.9,
+      });
   }
   if (m.masonry) {
     const sched = openingSchedule(m.walls).filter((q) => q.kind === "window");
     for (const q of sched) {
       const head = q.sill + q.height - m.floor;
-      push({ para: "165(2)(b)", rule: "Top of window above floor", item: `Window ${q.mark}`, required: ">= 2.10 m", found: `${f2(head)} m above finished floor`, ok: head >= 2.1 - 1e-6 });
+      push({
+        para: "165(2)(b)",
+        rule: "Top of window above floor",
+        item: `Window ${q.mark}`,
+        required: ">= 2.10 m",
+        found: `${f2(head)} m above finished floor`,
+        ok: head >= 2.1 - 1e-6,
+      });
     }
   }
   return out;
@@ -1231,7 +1303,13 @@ export function codeTally(c: CodeCheck[]) {
 
 function sheetCode(sh: Sheet, code: CodeCheck[]) {
   let y = AREA.y + AREA.h - 6;
-  sh.text("A-ANNO-NOTE", "INDICATIVE CHECKS: NATIONAL BUILDING CODE 2024 (LEGAL NOTICE NO. 47 OF 2024)", AREA.x, y, 3.2);
+  sh.text(
+    "A-ANNO-NOTE",
+    "INDICATIVE CHECKS: NATIONAL BUILDING CODE 2024 (LEGAL NOTICE NO. 47 OF 2024)",
+    AREA.x,
+    y,
+    3.2,
+  );
   y -= 5;
   for (const l of [
     "Read from this concept drawing only. 'Meets' is not compliance; 'below' flags something to fix in design.",

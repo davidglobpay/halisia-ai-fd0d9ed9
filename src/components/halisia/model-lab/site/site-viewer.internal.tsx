@@ -1431,9 +1431,8 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     setFileError(null);
     try {
       const h = e.built;
-      const { buildDrawingDxf, codeChecks, codeTally } = await import(
-        "@/lib/dxf-architectural-drawings"
-      );
+      const { buildDrawingDxf, codeChecks, codeTally } =
+        await import("@/lib/dxf-architectural-drawings");
       const input = {
         title: `${typologyName(params.typology)} · ${structureLabel(params.structure)}${
           h.levels > 1 ? " (stacked two high)" : ""

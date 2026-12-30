@@ -130,9 +130,9 @@ describe("editable drawing set", () => {
         expect(texts).toContain("SECTION A-A");
         expect(texts).toContain("SECTION B-B");
         expect(texts).toContain("FOUNDATION PLAN");
-        expect(texts.some((t) => t.startsWith("INDICATIVE CHECKS: NATIONAL BUILDING CODE 2024"))).toBe(
-          true,
-        );
+        expect(
+          texts.some((t) => t.startsWith("INDICATIVE CHECKS: NATIONAL BUILDING CODE 2024")),
+        ).toBe(true);
       });
 
       it("has only finite coordinates", () => {
@@ -218,8 +218,12 @@ describe("indicative building code checks", () => {
 
   it("does not guess for containers, whose openings and inside height are not modelled", () => {
     const c = codeChecks(input("c40"));
-    expect(c.filter((q) => q.para === "143(1)").every((q) => q.status === "not assessed")).toBe(true);
-    expect(c.filter((q) => q.para === "93(1)").every((q) => q.status === "not assessed")).toBe(true);
+    expect(c.filter((q) => q.para === "143(1)").every((q) => q.status === "not assessed")).toBe(
+      true,
+    );
+    expect(c.filter((q) => q.para === "93(1)").every((q) => q.status === "not assessed")).toBe(
+      true,
+    );
     expect(c.some((q) => q.para === "203(1)")).toBe(true);
     const t = codeTally(c);
     expect(t.meets + t.below + t.notAssessed).toBe(c.length);
