@@ -1381,7 +1381,7 @@ function siteFootprint(m: Model, o: DrawingSetInput): PlanRect[] {
   const base: PlanRect[] = ground.length
     ? ground
     : [{ x0: -m.L / 2, x1: m.L / 2, z0: -m.W / 2, z1: m.W / 2, level: 0 }];
-  const outside = o.rooms.filter((r) => r.level === 0 && isOutsideRoom(r.name));
+  const outside = o.rooms.filter((r) => r.level === 0 && isOutsideRoom(r));
   return [...base, ...outside];
 }
 
