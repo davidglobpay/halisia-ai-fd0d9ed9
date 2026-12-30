@@ -68,7 +68,12 @@ export const LAYERS = [
   { name: "A-SCHD", color: 7, desc: "Schedules and quantity tables" },
   { name: "A-FNDN", color: 34, lineType: "HIDDEN", desc: "Footings, pads and ground beams" },
   { name: "A-SECT-FILL", color: 8, desc: "Slab, hardcore and fill in sections" },
-  { name: "C-PLOT", color: 3, lineType: "DASHED", desc: "Plot outline from Plot Planner (not a survey)" },
+  {
+    name: "C-PLOT",
+    color: 3,
+    lineType: "DASHED",
+    desc: "Plot outline from Plot Planner (not a survey)",
+  },
   { name: "A-TTLB", color: 7, desc: "Sheet frames and title blocks" },
 ] as const;
 
@@ -1440,7 +1445,12 @@ export function siteGaps(o: DxfDrawingInput): SiteGaps | null {
     .filter((r) => !("name" in r))
     .reduce((a, r) => a + (r.x1 - r.x0) * (r.z1 - r.z0), 0);
   const plotAreaM2 = plot.widthM * plot.depthM;
-  const g = { front: r1(n.front.gap), back: r1(n.back.gap), left: r1(n.left.gap), right: r1(n.right.gap) };
+  const g = {
+    front: r1(n.front.gap),
+    back: r1(n.back.gap),
+    left: r1(n.left.gap),
+    right: r1(n.right.gap),
+  };
   return {
     ...g,
     inside: Math.min(g.front, g.back, g.left, g.right) >= 0,
@@ -1533,19 +1543,20 @@ function sheetSite(sh: Sheet, m: Model, o: DxfDrawingInput) {
     Math.round(upright * 10) / 10,
   );
   const wl = fromPlot({ x: 0, z: hd + 1.2 });
-  e.text("A-ANNO-NOTE", `PLOT ${plot.widthM.toFixed(1)} x ${plot.depthM.toFixed(1)} m (CHOSEN, NOT SURVEYED)`, wl, 2.4 * s, "center");
+  e.text(
+    "A-ANNO-NOTE",
+    `PLOT ${plot.widthM.toFixed(1)} x ${plot.depthM.toFixed(1)} m (CHOSEN, NOT SURVEYED)`,
+    wl,
+    2.4 * s,
+    "center",
+  );
 
   // The house footprint.
   for (const r of siteFootprint(m, o)) {
     const layer = "name" in r ? "A-WALL-INT" : "A-WALL-EXT";
     e.polyline(
       layer,
-      [
-        fromHouse(r.x0, r.z0),
-        fromHouse(r.x1, r.z0),
-        fromHouse(r.x1, r.z1),
-        fromHouse(r.x0, r.z1),
-      ],
+      [fromHouse(r.x0, r.z0), fromHouse(r.x1, r.z0), fromHouse(r.x1, r.z1), fromHouse(r.x0, r.z1)],
       true,
     );
   }
@@ -1572,12 +1583,19 @@ function sheetSite(sh: Sheet, m: Model, o: DxfDrawingInput) {
     const a = fromPlot(n[k].at);
     const b = fromPlot(foot[k](n[k].at));
     e.line("A-ANNO-DIMS", a, b);
-    for (const q of [a, b]) e.line("A-ANNO-DIMS", [q[0] - tick, q[1] - tick], [q[0] + tick, q[1] + tick]);
+    for (const q of [a, b])
+      e.line("A-ANNO-DIMS", [q[0] - tick, q[1] - tick], [q[0] + tick, q[1] + tick]);
     const mid: Pt = [(a[0] + b[0]) / 2 + 1.5 * s, (a[1] + b[1]) / 2 + 1.5 * s];
     e.text("A-ANNO-DIMS", `${k.toUpperCase()} ${n[k].gap.toFixed(1)} m`, mid, 2.2 * s, "left");
   }
 
-  e.insert("A-ANNO-NOTE", "HAL-NORTH", p(AREA.x + AREA.w - 10, AREA.y + AREA.h - 14), 14 * s, 14 * s);
+  e.insert(
+    "A-ANNO-NOTE",
+    "HAL-NORTH",
+    p(AREA.x + AREA.w - 10, AREA.y + AREA.h - 14),
+    14 * s,
+    14 * s,
+  );
   viewTitle(sh, "1", "Site plan", AREA.x + 2, AREA.y + notesH - 6);
 
   const g = siteGaps(o);
@@ -1634,7 +1652,9 @@ export function architectBrief(o: DxfDrawingInput): string {
     `Drawn ${o.issued} by HALISIA from its 3D concept house. Concept draft, not for construction.`,
     "",
     "What I am sending",
-    `- Editable CAD drawings (DXF, millimetres, ${sheetList(o).length} A3 sheets on named layers): ${sheetList(o)
+    `- Editable CAD drawings (DXF, millimetres, ${sheetList(o).length} A3 sheets on named layers): ${sheetList(
+      o,
+    )
       .map((s) => s.no)
       .join(", ")}.`,
     `- Floor area about ${q.floorAreaM2.toFixed(1)} m2; ${q.doors} doors, ${q.windows} windows; wall height ${q.wallHeightM.toFixed(2)} m.`,
@@ -1646,7 +1666,10 @@ export function architectBrief(o: DxfDrawingInput): string {
     `Indicative National Building Code 2024 checks (sheet A-602): ${t.meets} meet, ${t.below} below, ${t.notAssessed} not assessed.`,
     ...code
       .filter((c) => c.status === "below")
-      .map((c) => `- Below: ${c.item}, para. ${c.para} ${c.rule}: needs ${c.required}, drawn ${c.found}.`),
+      .map(
+        (c) =>
+          `- Below: ${c.item}, para. ${c.para} ${c.rule}: needs ${c.required}, drawn ${c.found}.`,
+      ),
     "",
     "Not covered, please advise",
     ...NOT_COVERED.map((l) => `- ${l}`),
@@ -1676,7 +1699,13 @@ function sheetReview(sh: Sheet, o: DxfDrawingInput, code: CodeCheck[]) {
   text("A-ANNO-NOTE", `FLAGGED ON SHEET A-602 (${below.length})`, AREA.x, y, 2.8);
   y -= 5;
   for (const c of below.slice(0, 8)) {
-    text("A-ANNO-NOTE", `- ${c.item}: ${c.rule} (para. ${c.para}) needs ${c.required}, drawn ${c.found}`, AREA.x + 2, y, 2.1);
+    text(
+      "A-ANNO-NOTE",
+      `- ${c.item}: ${c.rule} (para. ${c.para}) needs ${c.required}, drawn ${c.found}`,
+      AREA.x + 2,
+      y,
+      2.1,
+    );
     y -= 3.8;
   }
   if (below.length > 8) {
@@ -1684,7 +1713,13 @@ function sheetReview(sh: Sheet, o: DxfDrawingInput, code: CodeCheck[]) {
     y -= 3.8;
   }
   if (!below.length) {
-    text("A-ANNO-NOTE", "- None of the indicative checks read below the Code figures.", AREA.x + 2, y, 2.1);
+    text(
+      "A-ANNO-NOTE",
+      "- None of the indicative checks read below the Code figures.",
+      AREA.x + 2,
+      y,
+      2.1,
+    );
     y -= 3.8;
   }
   y -= 3;
@@ -1695,7 +1730,13 @@ function sheetReview(sh: Sheet, o: DxfDrawingInput, code: CodeCheck[]) {
     y -= 3.8;
   }
   if (!o.plot) {
-    text("A-ANNO-NOTE", "- Site plan: open the house from Plot Planner to add one.", AREA.x + 2, y, 2.1);
+    text(
+      "A-ANNO-NOTE",
+      "- Site plan: open the house from Plot Planner to add one.",
+      AREA.x + 2,
+      y,
+      2.1,
+    );
     y -= 3.8;
   }
   y -= 3;
@@ -1722,7 +1763,8 @@ function sheetReview(sh: Sheet, o: DxfDrawingInput, code: CodeCheck[]) {
   let fy = top - 11;
   for (const f of fields) {
     text("A-ANNO-NOTE", f, AREA.x + 3, fy, 2.2);
-    if (!f.startsWith("Result")) e.line("A-SCHD", p(AREA.x + 48, fy - 0.6), p(AREA.x + 150, fy - 0.6));
+    if (!f.startsWith("Result"))
+      e.line("A-SCHD", p(AREA.x + 48, fy - 0.6), p(AREA.x + 150, fy - 0.6));
     fy -= 6;
   }
   text("A-ANNO-NOTE", "Comments", AREA.x + 158, top - 11, 2.2);
@@ -1761,7 +1803,13 @@ export function buildDrawingDxf(o: DxfDrawingInput): string {
     [SHEETS[1], sPlan, (sh) => sheetPlan(sh, m, o)],
     [SHEETS[2], sRoof, (sh) => sheetRoof(sh, m, o)],
     ...(o.plot
-      ? [[SITE_SHEET, sSite, (sh: Sheet) => sheetSite(sh, m, o)] as [SheetDef, number, (sh: Sheet) => void]]
+      ? [
+          [SITE_SHEET, sSite, (sh: Sheet) => sheetSite(sh, m, o)] as [
+            SheetDef,
+            number,
+            (sh: Sheet) => void,
+          ],
+        ]
       : []),
     [SHEETS[3], sElev, (sh) => sheetElevations(sh, m, o, ["south", "north"])],
     [SHEETS[4], sElev, (sh) => sheetElevations(sh, m, o, ["east", "west"])],

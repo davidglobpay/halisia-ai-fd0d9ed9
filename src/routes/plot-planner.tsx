@@ -820,7 +820,8 @@ function PlotPlannerPage() {
                   className="underline"
                   data-testid="pp-walk-link"
                 >
-                  Walk through it in 3D, with foundation, rooms, site pack PDF and CAD drawings on this plot
+                  Walk through it in 3D, with foundation, rooms, site pack PDF and CAD drawings on
+                  this plot
                 </Link>
               )}
             </p>
