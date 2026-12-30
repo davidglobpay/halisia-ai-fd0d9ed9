@@ -31,7 +31,7 @@ jobs:
         run: bunx vitest run tests/unit/dxf-architectural-drawings.test.ts tests/unit/pdf-architectural-drawings.test.ts 2>&1 | tee out/logs/vitest.txt
       - name: Generate fixture DXFs
         continue-on-error: true
-        run: bunx vitest run tests/capture/dxf-gen.test.ts --dir tests/capture 2>&1 | tee out/logs/gen.txt
+        run: bunx vitest run tests/unit/zz-dxf-gen.test.ts 2>&1 | tee out/logs/gen.txt
       - name: Open with ezdxf and render sheets
         continue-on-error: true
         run: |
