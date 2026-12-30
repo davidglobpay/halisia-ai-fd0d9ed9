@@ -28,7 +28,21 @@ import { parseSiteParams } from "@/components/halisia/model-lab/site/site-params
 import { structureLabel } from "@/components/halisia/model-lab/site/house-spec";
 import { QuickLookMaker } from "@/components/halisia/model-lab/quick-look-maker";
 
-type ModelLabSearch = { type?: string; lat?: string; lng?: string; area?: string };
+type ModelLabSearch = {
+  type?: string;
+  lat?: string;
+  lng?: string;
+  area?: string;
+  pw?: string;
+  pd?: string;
+  pr?: string;
+  hx?: string;
+  hz?: string;
+  hr?: string;
+};
+
+const searchNum = (v: unknown) =>
+  typeof v === "string" || typeof v === "number" ? String(v) : undefined;
 
 export const Route = createFileRoute("/model-lab")({
   head: () => ({
@@ -54,6 +68,12 @@ export const Route = createFileRoute("/model-lab")({
     lat: typeof s.lat === "string" || typeof s.lat === "number" ? String(s.lat) : undefined,
     lng: typeof s.lng === "string" || typeof s.lng === "number" ? String(s.lng) : undefined,
     area: typeof s.area === "string" || typeof s.area === "number" ? String(s.area) : undefined,
+    pw: searchNum(s.pw),
+    pd: searchNum(s.pd),
+    pr: searchNum(s.pr),
+    hx: searchNum(s.hx),
+    hz: searchNum(s.hz),
+    hr: searchNum(s.hr),
   }),
   component: ModelLabRoute,
 });

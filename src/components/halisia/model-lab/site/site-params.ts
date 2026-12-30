@@ -11,7 +11,46 @@ export type SiteParams = {
   typology: string;
   structure: SiteStructure;
   floorAreaM2: number | null;
+  /** The plot from Plot Planner, when the house was opened from there. */
+  plot: PlotOnSite | null;
 };
+
+/**
+ * The plot the house was placed on in Plot Planner: its chosen size, turn,
+ * and where the house sits on it. Not a survey or registry boundary.
+ * Metres, x east and z south; degrees.
+ */
+export type PlotOnSite = {
+  widthM: number;
+  depthM: number;
+  rotationDeg: number;
+  houseX: number;
+  houseZ: number;
+  houseRotationDeg: number;
+};
+
+/** Parse the plot fields; null unless the size is present and sensible. */
+export function parsePlot(search: Record<string, unknown>): PlotOnSite | null {
+  const w = num(search.pw);
+  const d = num(search.pd);
+  if (w === null || d === null || w < 3 || d < 3 || w > 1000 || d > 1000) return null;
+  const turnOf = (v: unknown) => {
+    const n = num(v) ?? 0;
+    return Math.abs(n) <= 360 ? n : 0;
+  };
+  const off = (v: unknown) => {
+    const n = num(v) ?? 0;
+    return Math.abs(n) <= 1000 ? n : 0;
+  };
+  return {
+    widthM: w,
+    depthM: d,
+    rotationDeg: turnOf(search.pr),
+    houseX: off(search.hx),
+    houseZ: off(search.hz),
+    houseRotationDeg: turnOf(search.hr),
+  };
+}
 
 const TYPOLOGY_RE = /^(bedsitter|[1-6]br)$/;
 
@@ -55,6 +94,7 @@ export function parseSiteParams(search: Record<string, unknown>): SiteParams | n
     lat,
     lng,
     floorAreaM2: area !== null && area >= 10 && area <= 2000 ? area : null,
+    plot: parsePlot(search),
   };
 }
 
@@ -82,20 +122,41 @@ export function readLastPassportLocation(): { lat: number; lng: number } | null 
   }
 }
 
+export type SiteModeSearch = {
+  type: string;
+  lat?: string;
+  lng?: string;
+  area?: string;
+  pw?: string;
+  pd?: string;
+  pr?: string;
+  hx?: string;
+  hz?: string;
+  hr?: string;
+};
+
 /** Build the /model-lab site-mode search object. */
 export function siteModeSearch(
   typology: string,
   structure: string,
   loc: { lat: number; lng: number } | null,
   floorAreaM2?: number | null,
-): { type: string; lat?: string; lng?: string; area?: string } {
-  const out: { type: string; lat?: string; lng?: string; area?: string } = {
-    type: `${typology}_${structure}`,
-  };
+  plot?: PlotOnSite | null,
+): SiteModeSearch {
+  const out: SiteModeSearch = { type: `${typology}_${structure}` };
   if (loc) {
     out.lat = loc.lat.toFixed(6);
     out.lng = loc.lng.toFixed(6);
   }
   if (floorAreaM2) out.area = String(Math.round(floorAreaM2));
+  if (plot) {
+    const r2 = (v: number) => String(Math.round(v * 100) / 100);
+    out.pw = r2(plot.widthM);
+    out.pd = r2(plot.depthM);
+    out.pr = r2(plot.rotationDeg);
+    out.hx = r2(plot.houseX);
+    out.hz = r2(plot.houseZ);
+    out.hr = r2(plot.houseRotationDeg);
+  }
   return out;
 }
