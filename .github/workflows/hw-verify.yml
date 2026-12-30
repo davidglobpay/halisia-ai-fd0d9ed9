@@ -1,0 +1,39 @@
+name: hw-verify
+on:
+  push:
+    branches: [claude/hw-verify-20261230]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - name: Format
+        run: |
+          mkdir -p out/fmt out/logs
+          FILES="src/components/halisia/model-lab/site/site-house.ts tests/unit/site-house-openings.test.ts"
+          bunx prettier --write $FILES
+          for f in $FILES; do mkdir -p out/fmt/$(dirname $f); cp $f out/fmt/$f; done
+      - name: Lint
+        continue-on-error: true
+        run: bunx eslint src/components/halisia/model-lab/site/site-house.ts tests/unit/site-house-openings.test.ts --max-warnings=0 > out/logs/lint.txt 2>&1
+      - name: Typecheck
+        continue-on-error: true
+        run: bun run typecheck > out/logs/typecheck.txt 2>&1
+      - name: Unit tests (all)
+        continue-on-error: true
+        run: bunx vitest run > out/logs/vitest.txt 2>&1
+      - name: Build
+        continue-on-error: true
+        run: bunx vite build --mode production > out/logs/build.txt 2>&1; echo "exit $?" >> out/logs/build.txt
+      - name: Publish
+        run: |
+          cd out && git init -q && git checkout -q -b out
+          git config user.email "ci@example.invalid" && git config user.name "ci"
+          git add -A && git commit -qm "hw verify" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:claude/hw-out-${{ github.run_id }}
