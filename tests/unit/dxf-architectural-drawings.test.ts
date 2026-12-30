@@ -4,6 +4,9 @@ import {
   LAYERS,
   SHEETS,
   buildDrawingDxf,
+  codeChecks,
+  codeTally,
+  isHabitable,
   drawingChecks,
   drawingQuantities,
   dxfScale,
@@ -124,6 +127,12 @@ describe("editable drawing set", () => {
         expect(texts).toContain("ROOF PLAN");
         expect(texts).toContain("SOUTH ELEVATION");
         expect(texts).toContain("DOOR AND WINDOW SCHEDULE");
+        expect(texts).toContain("SECTION A-A");
+        expect(texts).toContain("SECTION B-B");
+        expect(texts).toContain("FOUNDATION PLAN");
+        expect(texts.some((t) => t.startsWith("INDICATIVE CHECKS: NATIONAL BUILDING CODE 2024"))).toBe(
+          true,
+        );
       });
 
       it("has only finite coordinates", () => {
@@ -176,5 +185,43 @@ describe("rooms outside the walls", () => {
 describe("grid lines", () => {
   it("merges back-to-back walls into one grid line", () => {
     expect(gridLines([-0.025, 2.4, 0.025, -2.4])).toEqual([-2.4, -0.025, 2.4]);
+  });
+});
+
+describe("indicative building code checks", () => {
+  it("knows which rooms are habitable", () => {
+    expect(isHabitable("Bedroom 2")).toBe(true);
+    expect(isHabitable("Living / dining")).toBe(true);
+    expect(isHabitable("Bathroom")).toBe(false);
+    expect(isHabitable("Outside stair")).toBe(false);
+    expect(isHabitable("Dressing / store")).toBe(false);
+  });
+
+  it("checks every habitable room against paragraphs 87(2), 93(1) and 143(1)", () => {
+    const o = input("m3gable");
+    const c = codeChecks(o);
+    const habitable = o.rooms.filter((r) => isHabitable(r.name));
+    for (const para of ["87(2)", "93(1)", "143(1)"])
+      expect(c.filter((q) => q.para === para).length).toBeGreaterThanOrEqual(habitable.length);
+    // The fixture's bedrooms are 15.9 m2: well above 7.0 m2.
+    const bed = c.find((q) => q.item === "Bedroom 1" && q.rule === "Habitable room area");
+    expect(bed?.status).toBe("meets");
+    for (const q of c) expect(["meets", "below", "not assessed"]).toContain(q.status);
+  });
+
+  it("checks bathrooms (300(1), 301(1)) and window heads (165(2)(b))", () => {
+    const c = codeChecks(input("m3gable"));
+    expect(c.some((q) => q.para === "300(1)")).toBe(true);
+    expect(c.some((q) => q.para === "301(1)")).toBe(true);
+    expect(c.some((q) => q.para === "165(2)(b)")).toBe(true);
+  });
+
+  it("does not guess for containers, whose openings and inside height are not modelled", () => {
+    const c = codeChecks(input("c40"));
+    expect(c.filter((q) => q.para === "143(1)").every((q) => q.status === "not assessed")).toBe(true);
+    expect(c.filter((q) => q.para === "93(1)").every((q) => q.status === "not assessed")).toBe(true);
+    expect(c.some((q) => q.para === "203(1)")).toBe(true);
+    const t = codeTally(c);
+    expect(t.meets + t.below + t.notAssessed).toBe(c.length);
   });
 });
