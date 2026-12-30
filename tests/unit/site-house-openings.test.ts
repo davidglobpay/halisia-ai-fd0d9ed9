@@ -55,7 +55,8 @@ describe("masonry house openings meet the National Building Code 2024 numbers", 
           if (HABITABLE.test(r.name) && !WET.test(r.name))
             expect(glassFor(r), r.name).toBeGreaterThanOrEqual(area / 10 - 1e-6);
           // 301(1): bathroom opening at least 10% of its floor.
-          if (WET.test(r.name)) expect(glassFor(r), r.name).toBeGreaterThanOrEqual(area * 0.1 - 1e-6);
+          if (WET.test(r.name))
+            expect(glassFor(r), r.name).toBeGreaterThanOrEqual(area * 0.1 - 1e-6);
         }
       });
     }
