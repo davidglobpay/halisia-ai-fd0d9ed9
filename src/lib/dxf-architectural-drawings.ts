@@ -364,6 +364,9 @@ function sheetPlan(sh: Sheet, m: Model, o: DrawingSetInput) {
     }
   }
 
+  // Rooms outside the walls (an outside stair): their outline, since no wall draws it.
+  for (const r of o.rooms.filter((q) => ground(q) && isOutsideRoom(q)))
+    e.rect("A-WALL-INT", ...P(r.x0, r.z0), ...P(r.x1, r.z1));
   for (const r of o.rooms.filter(ground)) {
     const c = P((r.x0 + r.x1) / 2, (r.z0 + r.z1) / 2);
     const w = r.x1 - r.x0;
@@ -385,7 +388,9 @@ function sheetPlan(sh: Sheet, m: Model, o: DrawingSetInput) {
     (a, b) => a - b,
   );
   const gTop = bb.minZ - 2.4;
-  const gLeft = bb.minX - 2.4;
+  // Left-side annotation sits beyond anything drawn outside the walls.
+  const spill = bb.minX - db.minX;
+  const gLeft = db.minX - 2.4;
   xs.forEach((x, i) => {
     e.line("A-GRID", P(x, gTop + 0.4), P(x, bb.maxZ + 0.6));
     e.circle("A-GRID", P(x, gTop), 3.5 * s);
@@ -414,14 +419,14 @@ function sheetPlan(sh: Sheet, m: Model, o: DrawingSetInput) {
       mm(1.0),
     );
   }
-  dimChain(sh, [P(bb.minX, bb.maxZ), P(bb.minX, bb.minZ)], false, -mm(1.6));
+  dimChain(sh, [P(bb.minX, bb.maxZ), P(bb.minX, bb.minZ)], false, -mm(1.6 + spill));
   if (zs.length > 2) {
     const zb = [bb.maxZ, ...zs.slice(1, -1).reverse(), bb.minZ];
     dimChain(
       sh,
       zb.map((z) => P(bb.minX, z)),
       false,
-      -mm(1.0),
+      -mm(1.0 + spill),
     );
   }
   const front = m.walls.find((w) => w.exterior && w.axis === "x" && w.at > 0);
@@ -441,12 +446,13 @@ function sheetPlan(sh: Sheet, m: Model, o: DrawingSetInput) {
   // Section marks, as on the PDF.
   const ax = sectionAX(o);
   const bz = sectionBZ(m, o);
-  e.line("A-SECT-MARK", P(ax, bb.minZ - 0.6), P(ax, bb.maxZ + 0.6));
-  e.line("A-SECT-MARK", P(bb.minX - 0.6, bz), P(bb.maxX + 0.6, bz));
+  e.line("A-SECT-MARK", P(ax, bb.minZ - 2.7), P(ax, bb.maxZ + 1.5));
+  e.line("A-SECT-MARK", P(db.minX - 0.6, bz), P(bb.maxX + 0.6, bz));
   for (const [q, l] of [
-    [P(ax, bb.minZ - 0.9), "A"],
-    [P(ax, bb.maxZ + 0.9), "A"],
-    [P(bb.minX - 0.9, bz), "B"],
+    // Clear of the grid bubbles (north) and the front dimension chain (south).
+    [P(ax, bb.minZ - 3.0), "A"],
+    [P(ax, bb.maxZ + 1.8), "A"],
+    [P(db.minX - 0.9, bz), "B"],
     [P(bb.maxX + 0.9, bz), "B"],
   ] as Array<[Pt, string]>) {
     e.circle("A-SECT-MARK", q, 2.6 * s);
@@ -575,7 +581,7 @@ function elevation(sh: Sheet, m: Model, o: DrawingSetInput, face: Face, cx: numb
     }
   }
   const prof = roofProfile(m, face).map(([u, y]) => E(u, y + plinth));
-  if (m.masonry) e.polyline("A-ROOF", prof, m.roof.form === "flat");
+  if (m.masonry) e.polyline("A-ROOF", prof, true);
   for (const w of faceWalls(m, face))
     for (const op of w.openings) {
       const [ua, ub] =
@@ -599,10 +605,12 @@ function elevation(sh: Sheet, m: Model, o: DrawingSetInput, face: Face, cx: numb
   ];
   if (m.masonry)
     lv.push([`+${((top - base[1]) / 1000).toFixed(3)} ROOF TOP`, (top - base[1]) / 1000]);
-  for (const [label, y] of lv) {
+  for (const [i, [label, y]] of lv.entries()) {
     const a = E(half + 0.6, y);
     e.line("A-ANNO-NOTE", E(half + 0.2, y), E(half + 2.4, y));
-    e.text("A-ANNO-NOTE", label, [a[0], a[1] + 0.6 * sh.s], 2 * sh.s);
+    // Ground reads below its line, the rest above, so close levels never overprint.
+    const dy = i === 0 ? -2.6 * sh.s : 0.6 * sh.s;
+    e.text("A-ANNO-NOTE", label, [a[0], a[1] + dy], 2 * sh.s);
   }
   dimChain(sh, [E(-half, 0), E(half, 0)], true, -mm(1.0));
 }
