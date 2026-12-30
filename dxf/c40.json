@@ -1,0 +1,36 @@
+{
+ "checks": [
+  {
+   "name": "Every door and window sits inside its wall",
+   "passed": true,
+   "detail": "0 openings checked"
+  },
+  {
+   "name": "No two openings overlap in one wall",
+   "passed": true,
+   "detail": "No overlaps"
+  },
+  {
+   "name": "Every room lies inside the footprint",
+   "passed": true,
+   "detail": "6 rooms checked; 1 outside by design (not floor area)"
+  },
+  {
+   "name": "Every opening is on the door and window schedule",
+   "passed": true,
+   "detail": "0 scheduled of 0"
+  }
+ ],
+ "q": {
+  "floorAreaM2": 84.8,
+  "exteriorWallM": 58.1,
+  "interiorWallM": 0,
+  "wallHeightM": 5.79,
+  "grossWallAreaM2": 336.6,
+  "openingAreaM2": 0,
+  "netWallAreaM2": 336.6,
+  "doors": 0,
+  "windows": 0,
+  "archways": 0
+ }
+}
