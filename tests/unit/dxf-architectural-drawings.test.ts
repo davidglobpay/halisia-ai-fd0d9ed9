@@ -7,6 +7,7 @@ import {
   drawingChecks,
   drawingQuantities,
   dxfScale,
+  gridLines,
   wallSegments,
 } from "@/lib/dxf-architectural-drawings";
 import { DxfDocument, dxfText, num } from "@/lib/dxf-writer";
@@ -169,5 +170,11 @@ describe("rooms outside the walls", () => {
     expect(c?.passed).toBe(true);
     expect(c?.detail).toContain("outside by design");
     expect(buildDrawingDxf(o)).toContain("OUTSIDE STAIR");
+  });
+});
+
+describe("grid lines", () => {
+  it("merges back-to-back walls into one grid line", () => {
+    expect(gridLines([-0.025, 2.4, 0.025, -2.4])).toEqual([-2.4, -0.025, 2.4]);
   });
 });

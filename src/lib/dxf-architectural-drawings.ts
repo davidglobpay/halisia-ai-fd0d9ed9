@@ -232,6 +232,14 @@ function drawnBounds(m: Model, o: DrawingSetInput) {
   };
 }
 
+/** Wall centre lines as grid lines, merging lines closer than 300 mm (back-to-back walls). */
+export function gridLines(ats: number[]): number[] {
+  const out: number[] = [];
+  for (const v of [...ats].sort((a, b) => a - b))
+    if (!out.length || v - out[out.length - 1] > 0.3) out.push(v);
+  return out;
+}
+
 /** A chain of dimensions with 45° ticks; values in millimetres. */
 function dimChain(sh: Sheet, pts: Pt[], horizontal: boolean, offset: number) {
   const { e, s } = sh;
@@ -381,12 +389,8 @@ function sheetPlan(sh: Sheet, m: Model, o: DrawingSetInput) {
     e.rect("A-UPPR", ...P(r.x0, r.z0), ...P(r.x1, r.z1));
 
   // Grids on wall centre lines.
-  const xs = [...new Set(m.walls.filter((w) => w.axis === "z").map((w) => +w.at.toFixed(3)))].sort(
-    (a, b) => a - b,
-  );
-  const zs = [...new Set(m.walls.filter((w) => w.axis === "x").map((w) => +w.at.toFixed(3)))].sort(
-    (a, b) => a - b,
-  );
+  const xs = gridLines(m.walls.filter((w) => w.axis === "z").map((w) => w.at));
+  const zs = gridLines(m.walls.filter((w) => w.axis === "x").map((w) => w.at));
   const gTop = bb.minZ - 2.4;
   // Left-side annotation sits beyond anything drawn outside the walls.
   const spill = bb.minX - db.minX;
