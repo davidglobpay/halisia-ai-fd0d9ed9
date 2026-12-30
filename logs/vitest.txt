@@ -1,0 +1,67 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90m/home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9[39m
+
+ [32m✓[39m tests/unit/pdf-architectural-drawings.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 198[2mms[22m[39m
+ [31m❯[39m tests/unit/dxf-architectural-drawings.test.ts [2m([22m[2m32 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 220[2mms[22m[39m
+     [32m✓[39m writes finite, short numbers and plain ASCII text[32m 3[2mms[22m[39m
+     [32m✓[39m closes every section and ends with EOF[32m 3[2mms[22m[39m
+     [32m✓[39m refuses layer and block names CAD programs reject[32m 1[2mms[22m[39m
+     [32m✓[39m picks the largest standard scale that fits an A3 sheet[32m 0[2mms[22m[39m
+       [32m✓[39m declares every named layer and only draws on declared layers[32m 25[2mms[22m[39m
+       [32m✓[39m inserts one door or window block per opening[32m 2[2mms[22m[39m
+       [32m✓[39m frames 6 sheets, each marked as a concept draft[32m 2[2mms[22m[39m
+       [32m✓[39m has only finite coordinates[32m 41[2mms[22m[39m
+       [32m✓[39m passes its own consistency checks[32m 0[2mms[22m[39m
+       [32m✓[39m measures sensible quantities[32m 0[2mms[22m[39m
+       [32m✓[39m leaves no solid wall across an opening[32m 1[2mms[22m[39m
+       [32m✓[39m declares every named layer and only draws on declared layers[32m 9[2mms[22m[39m
+       [32m✓[39m inserts one door or window block per opening[32m 1[2mms[22m[39m
+       [32m✓[39m frames 6 sheets, each marked as a concept draft[32m 1[2mms[22m[39m
+       [32m✓[39m has only finite coordinates[32m 38[2mms[22m[39m
+       [32m✓[39m passes its own consistency checks[32m 0[2mms[22m[39m
+       [32m✓[39m measures sensible quantities[32m 0[2mms[22m[39m
+       [32m✓[39m leaves no solid wall across an opening[32m 1[2mms[22m[39m
+       [32m✓[39m declares every named layer and only draws on declared layers[32m 14[2mms[22m[39m
+       [32m✓[39m inserts one door or window block per opening[32m 0[2mms[22m[39m
+       [32m✓[39m frames 6 sheets, each marked as a concept draft[32m 1[2mms[22m[39m
+       [32m✓[39m has only finite coordinates[32m 33[2mms[22m[39m
+       [32m✓[39m passes its own consistency checks[32m 0[2mms[22m[39m
+       [32m✓[39m measures sensible quantities[32m 0[2mms[22m[39m
+       [32m✓[39m leaves no solid wall across an opening[32m 0[2mms[22m[39m
+       [32m✓[39m declares every named layer and only draws on declared layers[32m 6[2mms[22m[39m
+       [32m✓[39m inserts one door or window block per opening[32m 0[2mms[22m[39m
+       [32m✓[39m frames 6 sheets, each marked as a concept draft[32m 0[2mms[22m[39m
+       [32m✓[39m has only finite coordinates[32m 25[2mms[22m[39m
+[31m       [31m×[31m passes its own consistency checks[39m[32m 6[2mms[22m[39m
+       [32m✓[39m measures sensible quantities[32m 0[2mms[22m[39m
+       [32m✓[39m leaves no solid wall across an opening[32m 0[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/dxf-architectural-drawings.test.ts[2m > [22meditable drawing set[2m > [22mc40[2m > [22mpasses its own consistency checks
+[31m[1mAssertionError[22m: Every room lies inside the footprint: 1 rooms outside: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m tests/unit/dxf-architectural-drawings.test.ts:[2m134:86[22m[39m
+    [90m132|[39m
+    [90m133|[39m       [34mit[39m([32m"passes its own consistency checks"[39m[33m,[39m () [33m=>[39m {
+    [90m134|[39m         for (const c of drawingChecks(o)) expect(c.passed, `${c.name}:…
+    [90m   |[39m                                                                                      [31m^[39m
+    [90m135|[39m       })[33m;[39m
+    [90m136|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m42 passed[39m[22m[90m (43)[39m
+[2m   Start at [22m 02:32:13
+[2m   Duration [22m 1.67s[2m (transform 312ms, setup 134ms, import 752ms, tests 418ms, environment 1.35s)[22m
+
+
+::error file=/home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/tests/unit/dxf-architectural-drawings.test.ts,title=tests/unit/dxf-architectural-drawings.test.ts > editable drawing set > c40 > passes its own consistency checks,line=134,column=86::AssertionError: Every room lies inside the footprint: 1 rooms outside: expected false to be true // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- true%0A+ false%0A%0A ❯ tests/unit/dxf-architectural-drawings.test.ts:134:86%0A%0A

@@ -1,0 +1,1056 @@
+[33mThe plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the [1mresolve.tsconfigPaths[22m option. You can remove the plugin and set [1mresolve.tsconfigPaths: true[22m in your Vite config instead.[39m
+[36mvite v8.0.16 [32mbuilding client environment for production...[36m[39m
+[2Ktransforming...[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/geocode.functions.ts:5:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/deed-extract.functions.ts:217:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/elevation.functions.ts:10:36 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/ai-listing.functions.ts:168:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/site-buildings.functions.ts:60:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/listing-coach.functions.ts:99:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/financing-ai.functions.ts:88:38 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/cost-intel.functions.ts:70:36 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/cost-intel.functions.ts:102:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/cost-intel.functions.ts:251:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/cost-intel.functions.ts:409:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/location-intel.functions.ts:378:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/location-intel.functions.ts:657:32 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/development-studio.functions.ts:13:43 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/neighbourhood-3d.functions.ts:49:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/ai-narrative.functions.ts:143:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/geotech.functions.ts:233:32 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/wave4-intel.functions.ts:461:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/reverse-geocode.functions.ts:5:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/landmarks.functions.ts:65:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/passport-street-view.functions.ts:5:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/insurance-ai.functions.ts:91:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/web-findings.functions.ts:30:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/static-map.functions.ts:23:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/wave4-overlays.functions.ts:67:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/pulse.functions.ts:16:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/pulse.functions.ts:41:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/pulse.functions.ts:68:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/pulse.functions.ts:86:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/pulse.functions.ts:137:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:client] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/design-inspiration.functions.ts:82:38 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+✓ 4171 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/public/assets/halisia-mark-512-CKBJP21E.webp                 39.03 kB
+.output/public/assets/halisia-lockup-760-CN5DkWKZ.webp               63.15 kB
+.output/public/assets/46-nyamira-CY56OwMo.png                        66.07 kB
+.output/public/assets/47-nairobi-city-BAxnCapY.png                   68.16 kB
+.output/public/assets/45-kisii-BgomrHjx.png                          68.89 kB
+.output/public/assets/33-narok-C8MPSReC.png                          70.04 kB
+.output/public/assets/14-embu-BYK2hIB1.png                           70.14 kB
+.output/public/assets/34-kajiado-BNjbTqGg.png                        74.79 kB
+.output/public/assets/42-kisumu-VGkKNCYv.png                         75.08 kB
+.output/public/assets/37-kakamega-D8i2IgJc.png                       75.77 kB
+.output/public/assets/18-nyandarua-C-E3TQMk.png                      76.13 kB
+.output/public/assets/44-migori-B5Zx3pjQ.png                         76.82 kB
+.output/public/assets/17-makueni-CQeaHgkP.png                        77.78 kB
+.output/public/assets/43-homa-bay-Ckn21Nuc.png                       78.01 kB
+.output/public/assets/31-laikipia-BS2O4qCL.png                       78.09 kB
+.output/public/assets/15-kitui-CMNpaHNJ.png                          79.07 kB
+.output/public/assets/41-siaya-BvOMf7JP.png                          79.62 kB
+.output/public/assets/halisia-mark-B4ErjtiX.png                     443.32 kB
+.output/public/assets/halisia-lockup-HEw3LrI7.png                   686.48 kB
+.output/public/assets/pdf.worker.min-yatZIOMy.mjs                 1,375.83 kB
+.output/public/assets/TileLayer-vh-t_kPv.css                         15.09 kB │ gzip:   6.36 kB
+.output/public/assets/styles-B_9Pl6Tf.css                           196.58 kB │ gzip:  30.68 kB
+.output/public/assets/root-DLTE-HSj.js                                0.03 kB │ gzip:   0.05 kB
+.output/public/assets/invariant-DEEwAagU.js                           0.06 kB │ gzip:   0.08 kB
+.output/public/assets/pdf.worker.min-Crr82RAx.js                      0.06 kB │ gzip:   0.08 kB
+.output/public/assets/auth-middleware-DzPzY9rD.js                     0.07 kB │ gzip:   0.09 kB
+.output/public/assets/minus-CobDjwBy.js                               0.11 kB │ gzip:   0.13 kB
+.output/public/assets/not-found-i5RsCZif.js                           0.11 kB │ gzip:   0.11 kB
+.output/public/assets/chevron-left-N4pcVKtR.js                        0.13 kB │ gzip:   0.14 kB
+.output/public/assets/marketplace-CCnlK83x.js                         0.14 kB │ gzip:   0.13 kB
+.output/public/assets/route-CCnlK83x.js                               0.14 kB │ gzip:   0.13 kB
+.output/public/assets/plus-BOsqPBqJ.js                                0.15 kB │ gzip:   0.15 kB
+.output/public/assets/matchContext-mhdgg9Wq.js                        0.16 kB │ gzip:   0.14 kB
+.output/public/assets/arrow-left-XS-cBgJR.js                          0.16 kB │ gzip:   0.16 kB
+.output/public/assets/arrow-right-iV652F4X.js                         0.16 kB │ gzip:   0.16 kB
+.output/public/assets/ScaleControl-CukVcSCd.js                        0.16 kB │ gzip:   0.15 kB
+.output/public/assets/clock-CNlKIrn5.js                               0.16 kB │ gzip:   0.16 kB
+.output/public/assets/useRouter-BiHDD-zA.js                           0.17 kB │ gzip:   0.15 kB
+.output/public/assets/trending-up-D5DbhZd5.js                         0.17 kB │ gzip:   0.17 kB
+.output/public/assets/gauge-Cagk6k3D.js                               0.17 kB │ gzip:   0.16 kB
+.output/public/assets/circle-check-DJMuKTck.js                        0.17 kB │ gzip:   0.16 kB
+.output/public/assets/trending-down-Dr_Z5q7y.js                       0.17 kB │ gzip:   0.17 kB
+.output/public/assets/flame-BnVKbX-q.js                               0.19 kB │ gzip:   0.18 kB
+.output/public/assets/rotate-ccw-BBhoZaiZ.js                          0.20 kB │ gzip:   0.18 kB
+.output/public/assets/info-D60NL1-X.js                                0.20 kB │ gzip:   0.17 kB
+.output/public/assets/lock-BxXzcSuq.js                                0.20 kB │ gzip:   0.19 kB
+.output/public/assets/circle-x-Dcd2C8w6.js                            0.20 kB │ gzip:   0.17 kB
+.output/public/assets/ai-narrative.functions-BfvEwLbT.js              0.20 kB │ gzip:   0.19 kB
+.output/public/assets/elevation.functions-Bb6E8S0W.js                 0.20 kB │ gzip:   0.19 kB
+.output/public/assets/briefcase-DeUit47D.js                           0.22 kB │ gzip:   0.19 kB
+.output/public/assets/message-square-BRfLfS6w.js                      0.23 kB │ gzip:   0.20 kB
+.output/public/assets/map-image-quality-BLudxqyL.js                   0.23 kB │ gzip:   0.19 kB
+.output/public/assets/history-B4X-xBYy.js                             0.23 kB │ gzip:   0.19 kB
+.output/public/assets/maximize-2-DpZwuV1X.js                          0.23 kB │ gzip:   0.18 kB
+.output/public/assets/link-2-G1DJ-hdf.js                              0.24 kB │ gzip:   0.21 kB
+.output/public/assets/_._lovable.oauth.consent-ChiwicI_.js            0.24 kB │ gzip:   0.22 kB
+.output/public/assets/circle-question-mark-BjdqD6Wj.js                0.24 kB │ gzip:   0.20 kB
+.output/public/assets/chart-column-3p0EPE4G.js                        0.25 kB │ gzip:   0.19 kB
+.output/public/assets/external-link-DFD25vUe.js                       0.25 kB │ gzip:   0.20 kB
+.output/public/assets/eye-Qlommwas.js                                 0.25 kB │ gzip:   0.20 kB
+.output/public/assets/triangle-alert-C7G1EvW1.js                      0.26 kB │ gzip:   0.21 kB
+.output/public/assets/geocode.functions-BQwv6eRD.js                   0.27 kB │ gzip:   0.22 kB
+.output/public/assets/reverse-geocode.functions-CF6ZgDaG.js           0.27 kB │ gzip:   0.22 kB
+.output/public/assets/book-open-L_wjWgux.js                           0.27 kB │ gzip:   0.20 kB
+.output/public/assets/git-compare-2qh9S2GX.js                         0.28 kB │ gzip:   0.21 kB
+.output/public/assets/lightbulb-DwSfSHVz.js                           0.28 kB │ gzip:   0.22 kB
+.output/public/assets/bell-kpMuT7nG.js                                0.29 kB │ gzip:   0.23 kB
+.output/public/assets/send-C1GxmgBk.js                                0.29 kB │ gzip:   0.23 kB
+.output/public/assets/folder-plus-rzueCeXO.js                         0.30 kB │ gzip:   0.22 kB
+.output/public/assets/users-9Z88kXKr.js                               0.30 kB │ gzip:   0.22 kB
+.output/public/assets/box-6IfRRt1D.js                                 0.31 kB │ gzip:   0.22 kB
+.output/public/assets/badge-check-UVdZ4vu-.js                         0.31 kB │ gzip:   0.21 kB
+.output/public/assets/gavel-DJxiiape.js                               0.31 kB │ gzip:   0.22 kB
+.output/public/assets/public-browser-keys-DbiZmojS.js                 0.31 kB │ gzip:   0.29 kB
+.output/public/assets/hard-hat-CFDkTeDc.js                            0.31 kB │ gzip:   0.23 kB
+.output/public/assets/shield-check-Z7sKm0eD.js                        0.32 kB │ gzip:   0.25 kB
+.output/public/assets/trash-2-DF5IcPoa.js                             0.32 kB │ gzip:   0.21 kB
+.output/public/assets/kenya-motif-CeLgaYDs.js                         0.32 kB │ gzip:   0.25 kB
+.output/public/assets/camera-BjQlb35B.js                              0.33 kB │ gzip:   0.25 kB
+.output/public/assets/newspaper-DScz-4ED.js                           0.34 kB │ gzip:   0.24 kB
+.output/public/assets/mountain-C1hq1J13.js                            0.34 kB │ gzip:   0.27 kB
+.output/public/assets/play-DOSTf-Yu.js                                0.34 kB │ gzip:   0.25 kB
+.output/public/assets/crosshair-rgAkSWnW.js                           0.35 kB │ gzip:   0.21 kB
+.output/public/assets/shield-alert-DY20_FtK.js                        0.35 kB │ gzip:   0.26 kB
+.output/public/assets/ClientOnly-C3GOX-p7.js                          0.35 kB │ gzip:   0.25 kB
+.output/public/assets/key-round-BVleaLuS.js                           0.35 kB │ gzip:   0.26 kB
+.output/public/assets/use-user-persona-CtKRBC9x.js                    0.35 kB │ gzip:   0.26 kB
+.output/public/assets/glasses-DzdDcIWE.js                             0.35 kB │ gzip:   0.24 kB
+.output/public/assets/image-plus-C82wRgA2.js                          0.36 kB │ gzip:   0.25 kB
+.output/public/assets/calendar-clock-C_FD8rd6.js                      0.37 kB │ gzip:   0.25 kB
+.output/public/assets/building-2-BR721N3P.js                          0.38 kB │ gzip:   0.24 kB
+.output/public/assets/file-text-CnJobDZz.js                           0.38 kB │ gzip:   0.25 kB
+.output/public/assets/redirect-DmtLUW0N.js                            0.38 kB │ gzip:   0.25 kB
+.output/public/assets/volume-2-CaEhF4HM.js                            0.39 kB │ gzip:   0.27 kB
+.output/public/assets/use-persisted-state-BftVgDL7.js                 0.39 kB │ gzip:   0.27 kB
+.output/public/assets/location-intel.functions-CfIiGmu8.js            0.39 kB │ gzip:   0.27 kB
+.output/public/assets/ruler-BPAGqc7V.js                               0.39 kB │ gzip:   0.24 kB
+.output/public/assets/map-pinned-DmekWrGC.js                          0.39 kB │ gzip:   0.29 kB
+.output/public/assets/landmark-BWwLU6GQ.js                            0.40 kB │ gzip:   0.26 kB
+.output/public/assets/county._code-C2wVfxKy.js                        0.41 kB │ gzip:   0.27 kB
+.output/public/assets/halisia-mark.png.asset-DirVOjVA.js              0.42 kB │ gzip:   0.24 kB
+.output/public/assets/jsx-runtime-sLPvdpSW.js                         0.42 kB │ gzip:   0.29 kB
+.output/public/assets/waves-BDyUigYR.js                               0.42 kB │ gzip:   0.21 kB
+.output/public/assets/eye-off-0z-45m27.js                             0.43 kB │ gzip:   0.27 kB
+.output/public/assets/useServerFn-CqDpzHC_.js                         0.43 kB │ gzip:   0.29 kB
+.output/public/assets/format-datetime-ntV9Clg6.js                     0.47 kB │ gzip:   0.27 kB
+.output/public/assets/star-DPrBdhre.js                                0.47 kB │ gzip:   0.29 kB
+.output/public/assets/sun-D1MHyyf-.js                                 0.47 kB │ gzip:   0.26 kB
+.output/public/assets/leaflet-basemaps-DpRqgYEe.js                    0.48 kB │ gzip:   0.35 kB
+.output/public/assets/marketplace._id-DE0X4XiQ.js                     0.50 kB │ gzip:   0.33 kB
+.output/public/assets/marketplace._id-Btb0Ps46.js                     0.50 kB │ gzip:   0.33 kB
+.output/public/assets/map-evidence-BXllar5A.js                        0.50 kB │ gzip:   0.30 kB
+.output/public/assets/palette-iRxMeD_n.js                             0.51 kB │ gzip:   0.28 kB
+.output/public/assets/use-dev-mode-kPXMQOT3.js                        0.52 kB │ gzip:   0.33 kB
+.output/public/assets/calculator-D1vFgEcS.js                          0.53 kB │ gzip:   0.28 kB
+.output/public/assets/read-aloud-dUbo4LyW.js                          0.53 kB │ gzip:   0.34 kB
+.output/public/assets/house-spec-DgLa9mY9.js                          0.53 kB │ gzip:   0.35 kB
+.output/public/assets/Marker-CIjzDAXe.js                              0.60 kB │ gzip:   0.33 kB
+.output/public/assets/user-cog-DGcvbVaa.js                            0.64 kB │ gzip:   0.33 kB
+.output/public/assets/Popup-pWbdczTR.js                               0.65 kB │ gzip:   0.37 kB
+.output/public/assets/scroll-text-BhI_Q1_t.js                         0.67 kB │ gzip:   0.37 kB
+.output/public/assets/useMatch-CV2Vgvy-.js                            0.67 kB │ gzip:   0.41 kB
+.output/public/assets/surface-BeaaSS_y.js                             0.68 kB │ gzip:   0.44 kB
+.output/public/assets/Pass-DPGDr_ZA.js                                0.69 kB │ gzip:   0.40 kB
+.output/public/assets/button-DIAttDnn.js                              0.71 kB │ gzip:   0.45 kB
+.output/public/assets/section-heading-C0rQJFy5.js                     0.72 kB │ gzip:   0.41 kB
+.output/public/assets/county._code-C0EATJD_.js                        0.72 kB │ gzip:   0.42 kB
+.output/public/assets/location-status-Dx1P0L1R.js                     0.76 kB │ gzip:   0.36 kB
+.output/public/assets/ai-listing.functions-CgjIfLs2.js                0.77 kB │ gzip:   0.44 kB
+.output/public/assets/boxes-Da7LQPTx.js                               0.85 kB │ gzip:   0.39 kB
+.output/public/assets/scale-DbxIH_Jj.js                               0.85 kB │ gzip:   0.41 kB
+.output/public/assets/framing-Z_3-sAXi.js                             0.89 kB │ gzip:   0.52 kB
+.output/public/assets/sample-listing-badge-EiDNfRjr.js                0.90 kB │ gzip:   0.53 kB
+.output/public/assets/cesium-loader-CtnujySN.js                       0.91 kB │ gzip:   0.49 kB
+.output/public/assets/store-DCEIZ6Vi.js                               0.92 kB │ gzip:   0.47 kB
+.output/public/assets/pulse.functions-DTUJOcyU.js                     0.96 kB │ gzip:   0.52 kB
+.output/public/assets/sign-in-prompt-C7c5TuWL.js                      0.99 kB │ gzip:   0.60 kB
+.output/public/assets/use-reduced-motion-pref-Cl_DjD4T.js             1.02 kB │ gzip:   0.49 kB
+.output/public/assets/wave4-intel.functions-CEoMopGL.js               1.02 kB │ gzip:   0.52 kB
+.output/public/assets/scout-pricing-DifM8PNe.js                       1.09 kB │ gzip:   0.62 kB
+.output/public/assets/segmented-tabs-CpsFE7Sl.js                      1.10 kB │ gzip:   0.64 kB
+.output/public/assets/site-params-CSqjXvlq.js                         1.13 kB │ gzip:   0.61 kB
+.output/public/assets/disposal-BrAdXVTr.js                            1.14 kB │ gzip:   0.51 kB
+.output/public/assets/use-voice-input-Cm0gGEqO.js                     1.17 kB │ gzip:   0.62 kB
+.output/public/assets/preload-helper-zJ_50EbN.js                      1.19 kB │ gzip:   0.68 kB
+.output/public/assets/site-context-CIZxno8I.js                        1.19 kB │ gzip:   0.62 kB
+.output/public/assets/chunk-CMxvf4Kt.js                               1.21 kB │ gzip:   0.67 kB
+.output/public/assets/createLucideIcon-DsQZXInX.js                    1.21 kB │ gzip:   0.70 kB
+.output/public/assets/listing-coach.functions-bkOGu8Ji.js             1.26 kB │ gzip:   0.79 kB
+.output/public/assets/leaflet-dock-Dz6DbCFv.js                        1.38 kB │ gzip:   0.71 kB
+.output/public/assets/_._lovable.oauth.consent-C6wg_PEo.js            1.43 kB │ gzip:   0.75 kB
+.output/public/assets/esri-tiles-omkCsInZ.js                          1.54 kB │ gzip:   1.00 kB
+.output/public/assets/pdf-cost-estimate-D_f1JV3P.js                   1.58 kB │ gzip:   0.96 kB
+.output/public/assets/confidence-indicator-Be-IB-r8.js                1.61 kB │ gzip:   0.72 kB
+.output/public/assets/saved-items-CS7rN0S4.js                         1.62 kB │ gzip:   0.65 kB
+.output/public/assets/pin-picker.internal-GjPLHY76.js                 1.64 kB │ gzip:   0.86 kB
+.output/public/assets/contributions-CPPYIiw2.js                       1.69 kB │ gzip:   0.89 kB
+.output/public/assets/site-terrain-3VSNPBN8.js                        1.72 kB │ gzip:   0.90 kB
+.output/public/assets/bids-CCEJrII8.js                                1.84 kB │ gzip:   0.55 kB
+.output/public/assets/useSelector-BwkJEeUQ.js                         1.91 kB │ gzip:   0.84 kB
+.output/public/assets/static-map-osm-D0TVYJgy.js                      1.97 kB │ gzip:   1.07 kB
+.output/public/assets/kenya-county-leaflet.internal-BEiPdOHj.js       2.01 kB │ gzip:   1.19 kB
+.output/public/assets/save-button-D6FJACr6.js                         2.02 kB │ gzip:   0.95 kB
+.output/public/assets/RoomEnvironment-BXaWZZY6.js                     2.03 kB │ gzip:   0.88 kB
+.output/public/assets/cost-intel.functions-BlA9dRKf.js                2.04 kB │ gzip:   1.04 kB
+.output/public/assets/google-maps-loader-B8EZzrdY.js                  2.19 kB │ gzip:   1.04 kB
+.output/public/assets/fixture-model-preview.internal-aR_MMSNb.js      2.19 kB │ gzip:   1.23 kB
+.output/public/assets/status-badge-CH9ADo9W.js                        2.21 kB │ gzip:   0.99 kB
+.output/public/assets/useMutation-CbTRPHTF.js                         2.28 kB │ gzip:   0.95 kB
+.output/public/assets/leaflet-layers-map-CWIm_QxU.js                  2.28 kB │ gzip:   1.14 kB
+.output/public/assets/land-price-panel-Bel3Uxk_.js                    2.31 kB │ gzip:   1.00 kB
+.output/public/assets/photoreal-viewer.internal-LqRrOOgu.js           2.38 kB │ gzip:   1.31 kB
+.output/public/assets/map-fallback.internal-Cz_SDN9k.js               2.40 kB │ gzip:   1.23 kB
+.output/public/assets/location-status-WpZo5Jzi.js                     2.46 kB │ gzip:   1.04 kB
+.output/public/assets/h-carousel-DGHxLx6S.js                          2.73 kB │ gzip:   1.26 kB
+.output/public/assets/evidence-trail-D_LAUIWi.js                      2.75 kB │ gzip:   1.20 kB
+.output/public/assets/viewer-guide-72WTbXtr.js                        2.76 kB │ gzip:   1.14 kB
+.output/public/assets/registry-7bnTVu0V.js                            2.84 kB │ gzip:   1.21 kB
+.output/public/assets/marketplace-external-DLzrpahA.js                2.86 kB │ gzip:   1.37 kB
+.output/public/assets/build-recommendation-DGFVXnc8.js                2.94 kB │ gzip:   1.48 kB
+.output/public/assets/passport-links-CH4s2Y66.js                      3.03 kB │ gzip:   1.13 kB
+.output/public/assets/county-emblem-Bo1HXLds.js                       3.07 kB │ gzip:   1.49 kB
+.output/public/assets/report-collections-DEE3M3SI.js                  3.17 kB │ gzip:   1.12 kB
+.output/public/assets/pin-picker-D1Ee6c7G.js                          3.21 kB │ gzip:   1.48 kB
+.output/public/assets/reset-password-Bt-o4SQf.js                      3.23 kB │ gzip:   1.50 kB
+.output/public/assets/street-view-panel-Cu9JVBfm.js                   3.31 kB │ gzip:   1.51 kB
+.output/public/assets/roles-CApgp2_X.js                               3.45 kB │ gzip:   1.17 kB
+.output/public/assets/pdf-county-compare-DQ0trxlw.js                  3.46 kB │ gzip:   1.48 kB
+.output/public/assets/geocode-kenya-DPUZm_Ep.js                       3.49 kB │ gzip:   1.71 kB
+.output/public/assets/admin-CCc5U-NG.js                               3.50 kB │ gzip:   1.17 kB
+.output/public/assets/map-frame-CVph-faz.js                           3.65 kB │ gzip:   1.54 kB
+.output/public/assets/static-map-cache-Cfnu-mFL.js                    3.67 kB │ gzip:   1.60 kB
+.output/public/assets/terrain-grid-BaQAg_Nz.js                        3.89 kB │ gzip:   1.76 kB
+.output/public/assets/report-DZgFjqow.js                              3.90 kB │ gzip:   1.58 kB
+.output/public/assets/privacy-BlHjYkej.js                             3.95 kB │ gzip:   1.82 kB
+.output/public/assets/logo-qa-CSDLhSfm.js                             3.99 kB │ gzip:   1.57 kB
+.output/public/assets/system-status-DMFbp3Wb.js                       4.01 kB │ gzip:   1.77 kB
+.output/public/assets/projects-BzHFHu14.js                            4.16 kB │ gzip:   1.74 kB
+.output/public/assets/holo-tile-CRVz7p55.js                           4.41 kB │ gzip:   1.60 kB
+.output/public/assets/projects-nWhMfkM3.js                            4.44 kB │ gzip:   1.87 kB
+.output/public/assets/createServerFn-DxGwMWrD.js                      4.45 kB │ gzip:   1.87 kB
+.output/public/assets/location-validation-B_hsCW7n.js                 4.64 kB │ gzip:   2.08 kB
+.output/public/assets/BufferGeometryUtils-B8Cl6bs2.js                 4.77 kB │ gzip:   1.40 kB
+.output/public/assets/cesium-globe.internal-D3rL3i3E.js               5.00 kB │ gzip:   2.28 kB
+.output/public/assets/voice-commands-C7MmG-xB.js                      5.14 kB │ gzip:   2.03 kB
+.output/public/assets/loader-DvxpKpMt.js                              5.19 kB │ gzip:   2.39 kB
+.output/public/assets/shared-report._token-Crb1kKSa.js                5.20 kB │ gzip:   1.88 kB
+.output/public/assets/listing-wizard-CHd35_Hd.js                      5.21 kB │ gzip:   2.15 kB
+.output/public/assets/budget-Xmz5jfb0.js                              5.29 kB │ gzip:   1.73 kB
+.output/public/assets/saved-B4TiwHX_.js                               5.30 kB │ gzip:   1.96 kB
+.output/public/assets/county-politics-B0IdD7rb.js                     5.60 kB │ gzip:   1.92 kB
+.output/public/assets/weather-panel-BD7iVYGh.js                       5.77 kB │ gzip:   1.93 kB
+.output/public/assets/listen-button-DgnAUlhe.js                       5.79 kB │ gzip:   2.54 kB
+.output/public/assets/site-layout-ClivrVJZ.js                         5.79 kB │ gzip:   2.39 kB
+.output/public/assets/map-control-dock-D3AD4Aob.js                    5.98 kB │ gzip:   2.31 kB
+.output/public/assets/account-CDaRb7RV.js                             6.10 kB │ gzip:   2.18 kB
+.output/public/assets/pros-JmvMyZVY.js                                6.20 kB │ gzip:   2.04 kB
+.output/public/assets/token-audit-JFTXISQr.js                         6.58 kB │ gzip:   2.31 kB
+.output/public/assets/ask-sheet-Bq7yEo1G.js                           6.64 kB │ gzip:   3.09 kB
+.output/public/assets/heatmap.internal-DotYeaXZ.js                    7.15 kB │ gzip:   3.03 kB
+.output/public/assets/compare-B9krQe5L.js                             7.16 kB │ gzip:   2.39 kB
+.output/public/assets/cost-estimator-CbaAlYY-.js                      7.35 kB │ gzip:   3.40 kB
+.output/public/assets/react-cS1o3OVs.js                               7.52 kB │ gzip:   2.87 kB
+.output/public/assets/contributions-CdgLqvog.js                       7.78 kB │ gzip:   2.46 kB
+.output/public/assets/pulse.index-BukS7Yp3.js                         8.32 kB │ gzip:   2.95 kB
+.output/public/assets/dialog-CpSEpEQF.js                              8.46 kB │ gzip:   3.13 kB
+.output/public/assets/useQuery-DI1mezJ2.js                            8.86 kB │ gzip:   3.24 kB
+.output/public/assets/studio-viewer.internal-BbQVpcy9.js              8.96 kB │ gzip:   4.02 kB
+.output/public/assets/output-tools-CJwpH7wn.js                        9.07 kB │ gzip:   3.75 kB
+.output/public/assets/scout-BMomq9Jy.js                               9.32 kB │ gzip:   3.33 kB
+.output/public/assets/link-B9NInSHc.js                                9.38 kB │ gzip:   4.32 kB
+.output/public/assets/use-my-location-DVdqewiK.js                     9.46 kB │ gzip:   4.20 kB
+.output/public/assets/partner-listing._id-DFoFobCh.js                 9.90 kB │ gzip:   3.26 kB
+.output/public/assets/pulse._id-1dUPLopK.js                          10.31 kB │ gzip:   3.41 kB
+.output/public/assets/auth-CggTVXtH.js                               10.47 kB │ gzip:   4.16 kB
+.output/public/assets/pulse.admin-Dd4yearV.js                        10.56 kB │ gzip:   2.88 kB
+.output/public/assets/financing--Li3pr9u.js                          11.15 kB │ gzip:   3.32 kB
+.output/public/assets/professionals-Bt48rWgS.js                      12.49 kB │ gzip:   4.02 kB
+.output/public/assets/spatial-canvas.internal-D-pnEXYR.js            12.74 kB │ gzip:   4.91 kB
+.output/public/assets/build-cost-BHHnbnBu.js                         13.00 kB │ gzip:   4.49 kB
+.output/public/assets/leaflet-layers-map.internal-Cqml3TnH.js        13.28 kB │ gzip:   4.75 kB
+.output/public/assets/intelligence-engine-Bsr7mXra.js                13.31 kB │ gzip:   5.08 kB
+.output/public/assets/county-logos-a__5oDEg.js                       13.40 kB │ gzip:   2.30 kB
+.output/public/assets/compare-locations-CgyVeeNW.js                  13.49 kB │ gzip:   4.34 kB
+.output/public/assets/map-view-BVzipoFZ.js                           13.59 kB │ gzip:   4.71 kB
+.output/public/assets/kenya-county-facts-CwohYgsC.js                 13.82 kB │ gzip:   4.48 kB
+.output/public/assets/seller-tools-8MredDuz.js                       14.21 kB │ gzip:   4.86 kB
+.output/public/assets/open-viewer.internal-DxCTzV-E.js               15.38 kB │ gzip:   6.40 kB
+.output/public/assets/land-transfer-NssoFzNt.js                      15.42 kB │ gzip:   5.18 kB
+.output/public/assets/pricing-DbdCkQTS.js                            15.58 kB │ gzip:   4.77 kB
+.output/public/assets/neighbourhood-3d-D_2up1Bj.js                   15.99 kB │ gzip:   6.20 kB
+.output/public/assets/pdf-dossier-CMfZqAjb.js                        16.45 kB │ gzip:   6.02 kB
+.output/public/assets/viewer.internal-Ba8zzgTe.js                    16.95 kB │ gzip:   6.77 kB
+.output/public/assets/document-vault-C7kWrt8l.js                     17.17 kB │ gzip:   5.23 kB
+.output/public/assets/src-Qm_Y4mi8.js                                17.23 kB │ gzip:   7.31 kB
+.output/public/assets/pro-profile-Cc2uh4Df.js                        18.08 kB │ gzip:   4.76 kB
+.output/public/assets/model-lab-STXSI5sB.js                          18.31 kB │ gzip:   6.54 kB
+.output/public/assets/geotech.functions-BNZt871d.js                  18.79 kB │ gzip:   6.94 kB
+.output/public/assets/dist-DMY0vHy-.js                               18.95 kB │ gzip:   4.37 kB
+.output/public/assets/explore-CJPEdFBT.js                            19.09 kB │ gzip:   6.61 kB
+.output/public/assets/OrbitControls-DCzv2bsc.js                      19.67 kB │ gzip:   4.39 kB
+.output/public/assets/dxf-architectural-drawings-9VkUrL5g.js         21.00 kB │ gzip:   8.43 kB
+.output/public/assets/rentals-gM9cTSrn.js                            21.35 kB │ gzip:   6.74 kB
+.output/public/assets/inspiration-panel-BzMjNPmd.js                  21.55 kB │ gzip:   8.46 kB
+.output/public/assets/admin-CKPuSKFv.js                              21.57 kB │ gzip:   6.14 kB
+.output/public/assets/reports-fe5AsEzl.js                            22.21 kB │ gzip:   5.70 kB
+.output/public/assets/sell.new-BNsj-LOt.js                           22.54 kB │ gzip:   5.95 kB
+.output/public/assets/clarify-CtvSNqcv.js                            22.59 kB │ gzip:   6.75 kB
+.output/public/assets/plot-planner-Ba-Ij6Sx.js                       22.74 kB │ gzip:   8.24 kB
+.output/public/assets/sell.edit._id-By3C0fUk.js                      22.98 kB │ gzip:   6.55 kB
+.output/public/assets/browser-Cq6Nr4ps.js                            23.46 kB │ gzip:   8.85 kB
+.output/public/assets/connections-BvsFBC14.js                        24.48 kB │ gzip:   6.35 kB
+.output/public/assets/dashboard-BHhGPJPg.js                          24.49 kB │ gzip:   5.65 kB
+.output/public/assets/USDZExporter-BA-tIp_n.js                       25.14 kB │ gzip:   9.73 kB
+.output/public/assets/develop._id-Bw3P5krO.js                        25.59 kB │ gzip:   8.27 kB
+.output/public/assets/style-guide-BOfvapqc.js                        26.04 kB │ gzip:   7.94 kB
+.output/public/assets/utils-DXalBF5w.js                              26.41 kB │ gzip:   8.43 kB
+.output/public/assets/design-studio-Dr0EV9UD.js                      26.84 kB │ gzip:   9.34 kB
+.output/public/assets/purify.es-adlwq8Pz.js                          26.85 kB │ gzip:  10.45 kB
+.output/public/assets/county._code-qzpx_XQI.js                       28.79 kB │ gzip:   8.56 kB
+.output/public/assets/scout-hub-DQVRHJcs.js                          30.44 kB │ gzip:   9.20 kB
+.output/public/assets/plot-viewer.internal-BckFgWca.js               31.99 kB │ gzip:  12.10 kB
+.output/public/assets/passport-pdf-BEDnJesq.js                       34.06 kB │ gzip:  13.29 kB
+.output/public/assets/land-intelligence-score-DvzcVbZ0.js            34.15 kB │ gzip:  10.47 kB
+.output/public/assets/spatial-sI6VBHFf.js                            35.62 kB │ gzip:  11.79 kB
+.output/public/assets/context-terrain-gJIKaboZ.js                    39.48 kB │ gzip:  12.03 kB
+.output/public/assets/passport-CKzcLLuO.js                           40.21 kB │ gzip:  13.02 kB
+.output/public/assets/GLTFLoader-rCz1vngc.js                         43.43 kB │ gzip:  12.96 kB
+.output/public/assets/pdf-architectural-drawings-DrzXTSWF.js         47.23 kB │ gzip:  17.42 kB
+.output/public/assets/xr-stage-ZAcrwi_q.js                           49.39 kB │ gzip:  19.07 kB
+.output/public/assets/marketplace.index-Dy5eb-Wk.js                  49.51 kB │ gzip:  14.58 kB
+.output/public/assets/render-quality-sGZMdQU_.js                     53.84 kB │ gzip:  14.03 kB
+.output/public/assets/types-Bu5mRcN4.js                              57.04 kB │ gzip:  13.08 kB
+.output/public/assets/kenya-counties-BG6EhO2c.js                     58.78 kB │ gzip:  19.05 kB
+.output/public/assets/routes-CFsWAiTk.js                             67.49 kB │ gzip:  20.48 kB
+.output/public/assets/timeline-panel-BtsM0vwa.js                     74.67 kB │ gzip:  29.32 kB
+.output/public/assets/project._id-ChWIzAOj.js                        90.81 kB │ gzip:  23.66 kB
+.output/public/assets/site-viewer.internal-31QXzImh.js              113.77 kB │ gzip:  40.84 kB
+.output/public/assets/lib-KKg7O_4Y.js                               115.54 kB │ gzip:  34.96 kB
+.output/public/assets/title-deed-C2fiXCVK.js                        127.77 kB │ gzip:  37.04 kB
+.output/public/assets/index.es-DPV0LCKm.js                          151.42 kB │ gzip:  48.90 kB
+.output/public/assets/TileLayer-Cemgk2Fz.js                         153.09 kB │ gzip:  44.87 kB
+.output/public/assets/html2canvas-BdJsst-T.js                       199.56 kB │ gzip:  46.78 kB
+.output/public/assets/three-gpu-pathtracer-B28lx3Uy.js              203.21 kB │ gzip:  58.27 kB
+.output/public/assets/client-BuCU1hWu.js                            207.97 kB │ gzip:  53.64 kB
+.output/public/assets/intelligence-dashboard-B813EEKk.js            229.60 kB │ gzip:  67.57 kB
+.output/public/assets/pdf-BkDy_9vk.js                               330.03 kB │ gzip:  97.04 kB
+.output/public/assets/jspdf.es.min-Bx1JSDrC.js                      399.89 kB │ gzip: 129.85 kB
+.output/public/assets/marketplace._id-Cn8BTGdC.js                   405.13 kB │ gzip: 112.33 kB
+.output/public/assets/index-DExlENBk.js                             528.81 kB │ gzip: 171.61 kB
+.output/public/assets/three.module-voS2_JS9.js                      609.70 kB │ gzip: 154.82 kB
+.output/public/assets/esm-B4XxC1D1.js                             1,135.77 kB │ gzip: 377.34 kB
+
+[33m[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - vite-tsconfig-paths (62%)
+  - tanstack-start-core:import-protection (21%)
+  - tanstack-start-core:import-protection-transform-cache (11%)
+See https://rolldown.rs/options/checks#plugintimings for more details.
+[39m
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 6.75s[39m
+[36mvite v8.0.16 [32mbuilding ssr environment for production...[36m[39m
+[2Ktransforming...[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/geocode.functions.ts?tss-serverfn-split:5:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/elevation.functions.ts?tss-serverfn-split:10:36 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/insurance-ai.functions.ts?tss-serverfn-split:91:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/wave4-overlays.functions.ts?tss-serverfn-split:67:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/ai-listing.functions.ts?tss-serverfn-split:168:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/web-findings.functions.ts?tss-serverfn-split:30:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/financing-ai.functions.ts?tss-serverfn-split:88:38 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/listing-coach.functions.ts?tss-serverfn-split:99:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/passport-street-view.functions.ts?tss-serverfn-split:5:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/site-buildings.functions.ts?tss-serverfn-split:60:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/deed-extract.functions.ts?tss-serverfn-split:217:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/neighbourhood-3d.functions.ts?tss-serverfn-split:49:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/reverse-geocode.functions.ts?tss-serverfn-split:5:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/location-intel.functions.ts?tss-serverfn-split:378:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/location-intel.functions.ts?tss-serverfn-split:657:32 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/cost-intel.functions.ts?tss-serverfn-split:70:36 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/cost-intel.functions.ts?tss-serverfn-split:102:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/cost-intel.functions.ts?tss-serverfn-split:251:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/cost-intel.functions.ts?tss-serverfn-split:409:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/ai-narrative.functions.ts?tss-serverfn-split:143:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/geotech.functions.ts?tss-serverfn-split:233:32 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/landmarks.functions.ts?tss-serverfn-split:65:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/static-map.functions.ts?tss-serverfn-split:23:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/development-studio.functions.ts?tss-serverfn-split:13:43 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/wave4-intel.functions.ts?tss-serverfn-split:461:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/pulse.functions.ts?tss-serverfn-split:16:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/pulse.functions.ts?tss-serverfn-split:41:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/pulse.functions.ts?tss-serverfn-split:68:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/pulse.functions.ts?tss-serverfn-split:86:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/pulse.functions.ts?tss-serverfn-split:137:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/design-inspiration.functions.ts?tss-serverfn-split:82:38 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/location-intel.functions.ts:378:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/location-intel.functions.ts:657:32 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/ai-narrative.functions.ts:143:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/cost-intel.functions.ts:70:36 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/cost-intel.functions.ts:102:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/cost-intel.functions.ts:251:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/cost-intel.functions.ts:409:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/elevation.functions.ts:10:36 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/neighbourhood-3d.functions.ts:49:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/development-studio.functions.ts:13:43 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/ai-listing.functions.ts:168:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/listing-coach.functions.ts:99:29 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/geotech.functions.ts:233:32 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/wave4-intel.functions.ts:461:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/reverse-geocode.functions.ts:5:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/financing-ai.functions.ts:88:38 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/deed-extract.functions.ts:217:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/geocode.functions.ts:5:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/site-buildings.functions.ts:60:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/insurance-ai.functions.ts:91:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/web-findings.functions.ts:30:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/pulse.functions.ts:16:33 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/pulse.functions.ts:41:34 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/pulse.functions.ts:68:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/pulse.functions.ts:86:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/pulse.functions.ts:137:37 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/static-map.functions.ts:23:31 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/passport-street-view.functions.ts:5:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/landmarks.functions.ts:65:30 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+[33m[plugin tanstack-start-core::server-fn:ssr] /home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/src/lib/design-inspiration.functions.ts:82:38 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.[39m
+✓ 748 modules transformed.
+rendering chunks...
+computing gzip size...
+node_modules/.nitro/vite/services/ssr/assets/halisia-mark-512-CKBJP21E.webp                        39.03 kB
+node_modules/.nitro/vite/services/ssr/assets/halisia-lockup-760-CN5DkWKZ.webp                      63.15 kB
+node_modules/.nitro/vite/services/ssr/assets/46-nyamira-CY56OwMo.png                               66.07 kB
+node_modules/.nitro/vite/services/ssr/assets/47-nairobi-city-BAxnCapY.png                          68.16 kB
+node_modules/.nitro/vite/services/ssr/assets/45-kisii-BgomrHjx.png                                 68.89 kB
+node_modules/.nitro/vite/services/ssr/assets/33-narok-C8MPSReC.png                                 70.04 kB
+node_modules/.nitro/vite/services/ssr/assets/14-embu-BYK2hIB1.png                                  70.14 kB
+node_modules/.nitro/vite/services/ssr/assets/34-kajiado-BNjbTqGg.png                               74.79 kB
+node_modules/.nitro/vite/services/ssr/assets/42-kisumu-VGkKNCYv.png                                75.08 kB
+node_modules/.nitro/vite/services/ssr/assets/37-kakamega-D8i2IgJc.png                              75.77 kB
+node_modules/.nitro/vite/services/ssr/assets/18-nyandarua-C-E3TQMk.png                             76.13 kB
+node_modules/.nitro/vite/services/ssr/assets/44-migori-B5Zx3pjQ.png                                76.82 kB
+node_modules/.nitro/vite/services/ssr/assets/17-makueni-CQeaHgkP.png                               77.78 kB
+node_modules/.nitro/vite/services/ssr/assets/43-homa-bay-Ckn21Nuc.png                              78.01 kB
+node_modules/.nitro/vite/services/ssr/assets/31-laikipia-BS2O4qCL.png                              78.09 kB
+node_modules/.nitro/vite/services/ssr/assets/15-kitui-CMNpaHNJ.png                                 79.07 kB
+node_modules/.nitro/vite/services/ssr/assets/41-siaya-BvOMf7JP.png                                 79.62 kB
+node_modules/.nitro/vite/services/ssr/assets/halisia-mark-B4ErjtiX.png                            443.32 kB
+node_modules/.nitro/vite/services/ssr/assets/halisia-lockup-HEw3LrI7.png                          686.48 kB
+node_modules/.nitro/vite/services/ssr/assets/pdf.worker.min-yatZIOMy.mjs                        1,375.83 kB
+node_modules/.nitro/vite/services/ssr/assets/map-fallback-vh-t_kPv.css                             15.09 kB │ gzip:  6.36 kB
+node_modules/.nitro/vite/services/ssr/assets/styles-B_9Pl6Tf.css                                  196.58 kB │ gzip: 30.68 kB
+node_modules/.nitro/vite/services/ssr/assets/halisia-mark-512-Cz17-4F6.js                           0.18 kB │ gzip:  0.14 kB
+node_modules/.nitro/vite/services/ssr/assets/utils-C_uf36nf.js                                      0.18 kB │ gzip:  0.15 kB
+node_modules/.nitro/vite/services/ssr/assets/pdf.worker.min-rIC0noZo.js                             0.19 kB │ gzip:  0.15 kB
+node_modules/.nitro/vite/services/ssr/assets/empty-plugin-adapters-D9UWiqvJ.js                      0.22 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/marketplace-CEWb55O5.js                                0.26 kB │ gzip:  0.19 kB
+node_modules/.nitro/vite/services/ssr/assets/route-Di7iQBCH.js                                      0.26 kB │ gzip:  0.19 kB
+node_modules/.nitro/vite/services/ssr/assets/rolldown-runtime-D7D4PA-g.js                           0.36 kB │ gzip:  0.25 kB
+node_modules/.nitro/vite/services/ssr/assets/createServerRpc-Tu4ILPlO.js                            0.39 kB │ gzip:  0.27 kB
+node_modules/.nitro/vite/services/ssr/assets/_._lovable.oauth.consent-3RXvZGlQ.js                   0.40 kB │ gzip:  0.29 kB
+node_modules/.nitro/vite/services/ssr/assets/lovable-error-reporting-4GCzfVkY.js                    0.41 kB │ gzip:  0.27 kB
+node_modules/.nitro/vite/services/ssr/assets/project._id-Bb3IV9my.js                                0.43 kB │ gzip:  0.28 kB
+node_modules/.nitro/vite/services/ssr/assets/amenity-count-UGO2mXKI.js                              0.47 kB │ gzip:  0.34 kB
+node_modules/.nitro/vite/services/ssr/assets/halisia-mark.png.asset-C0dqjrkq.js                     0.52 kB │ gzip:  0.29 kB
+node_modules/.nitro/vite/services/ssr/assets/read-aloud-yleXKn_o.js                                 0.53 kB │ gzip:  0.35 kB
+node_modules/.nitro/vite/services/ssr/assets/ai-narrative.functions-mfiajvdX.js                     0.54 kB │ gzip:  0.33 kB
+node_modules/.nitro/vite/services/ssr/assets/createSsrRpc-Cj7cu9RO.js                               0.59 kB │ gzip:  0.37 kB
+node_modules/.nitro/vite/services/ssr/assets/county._code-LtZvUgFD.js                               0.61 kB │ gzip:  0.34 kB
+node_modules/.nitro/vite/services/ssr/assets/partner-listing._id-B52bp5Pl.js                        0.63 kB │ gzip:  0.39 kB
+node_modules/.nitro/vite/services/ssr/assets/useServerFn-CrZF2pjq.js                                0.63 kB │ gzip:  0.35 kB
+node_modules/.nitro/vite/services/ssr/assets/ai-listing.functions-9Ns4VnzV.js                       0.63 kB │ gzip:  0.38 kB
+node_modules/.nitro/vite/services/ssr/assets/search-cleanup-ukjurAV4.js                             0.63 kB │ gzip:  0.41 kB
+node_modules/.nitro/vite/services/ssr/assets/geocode.functions-CC6GvXFp.js                          0.64 kB │ gzip:  0.41 kB
+node_modules/.nitro/vite/services/ssr/assets/kenya-motif-Dz7eTBZq.js                                0.65 kB │ gzip:  0.43 kB
+node_modules/.nitro/vite/services/ssr/assets/sell.edit._id-DrLiTa9Z.js                              0.65 kB │ gzip:  0.41 kB
+node_modules/.nitro/vite/services/ssr/assets/reverse-geocode.functions-DiiRXABi.js                  0.65 kB │ gzip:  0.42 kB
+node_modules/.nitro/vite/services/ssr/assets/marketplace._id-B6ZXV9Jv.js                            0.74 kB │ gzip:  0.41 kB
+node_modules/.nitro/vite/services/ssr/assets/marketplace._id-DirxY1Bu.js                            0.74 kB │ gzip:  0.41 kB
+node_modules/.nitro/vite/services/ssr/assets/leaflet-layers-map-CmdJH42m.js                         0.79 kB │ gzip:  0.46 kB
+node_modules/.nitro/vite/services/ssr/assets/elevation.functions-IYQxqfmi.js                        0.80 kB │ gzip:  0.52 kB
+node_modules/.nitro/vite/services/ssr/assets/use-dev-mode-DyqP9r0f.js                               0.80 kB │ gzip:  0.44 kB
+node_modules/.nitro/vite/services/ssr/assets/projects-_CgvU75-.js                                   0.82 kB │ gzip:  0.48 kB
+node_modules/.nitro/vite/services/ssr/assets/use-auth-71IDHnyb.js                                   0.88 kB │ gzip:  0.48 kB
+node_modules/.nitro/vite/services/ssr/assets/sample-listing-C8k5cMYI.js                             0.89 kB │ gzip:  0.54 kB
+node_modules/.nitro/vite/services/ssr/assets/pulse._id-B8zmQw58.js                                  0.91 kB │ gzip:  0.48 kB
+node_modules/.nitro/vite/services/ssr/assets/explore-CEYMK2gI.js                                    0.95 kB │ gzip:  0.49 kB
+node_modules/.nitro/vite/services/ssr/assets/shared-report._token-D3YzDQ_Z.js                       0.96 kB │ gzip:  0.47 kB
+node_modules/.nitro/vite/services/ssr/assets/county._code-9xkNO4ve.js                               1.03 kB │ gzip:  0.51 kB
+node_modules/.nitro/vite/services/ssr/assets/button-CJJgdn_C.js                                     1.05 kB │ gzip:  0.60 kB
+node_modules/.nitro/vite/services/ssr/assets/location-intel.functions-CrXJqaiq.js                   1.06 kB │ gzip:  0.55 kB
+node_modules/.nitro/vite/services/ssr/assets/plot-planner-C9tpvAyv.js                               1.06 kB │ gzip:  0.56 kB
+node_modules/.nitro/vite/services/ssr/assets/develop._id-DgwvlLwq.js                                1.07 kB │ gzip:  0.53 kB
+node_modules/.nitro/vite/services/ssr/assets/start-DQfZFPtG.js                                      1.07 kB │ gzip:  0.56 kB
+node_modules/.nitro/vite/services/ssr/assets/spatial-BiETcOpm.js                                    1.08 kB │ gzip:  0.58 kB
+node_modules/.nitro/vite/services/ssr/assets/use-user-persona-DGqolTV-.js                           1.08 kB │ gzip:  0.55 kB
+node_modules/.nitro/vite/services/ssr/assets/format-datetime-ByzNMrp7.js                            1.10 kB │ gzip:  0.56 kB
+node_modules/.nitro/vite/services/ssr/assets/surface-B72GaOLA.js                                    1.11 kB │ gzip:  0.62 kB
+node_modules/.nitro/vite/services/ssr/assets/compare-locations-21ZWTNDN.js                          1.13 kB │ gzip:  0.54 kB
+node_modules/.nitro/vite/services/ssr/assets/location-status-nhvCjzdL.js                            1.13 kB │ gzip:  0.50 kB
+node_modules/.nitro/vite/services/ssr/assets/public-browser-keys-DyuWJdyq.js                        1.13 kB │ gzip:  0.80 kB
+node_modules/.nitro/vite/services/ssr/assets/sample-listing-badge-CL2WA9_o.js                       1.20 kB │ gzip:  0.58 kB
+node_modules/.nitro/vite/services/ssr/assets/report-B5sHk8hP.js                                     1.21 kB │ gzip:  0.59 kB
+node_modules/.nitro/vite/services/ssr/assets/section-heading-M_bwRml3.js                            1.22 kB │ gzip:  0.59 kB
+node_modules/.nitro/vite/services/ssr/assets/house-spec-D-7iJfiu.js                                 1.36 kB │ gzip:  0.69 kB
+node_modules/.nitro/vite/services/ssr/assets/model-lab-iWIONT7a.js                                  1.36 kB │ gzip:  0.61 kB
+node_modules/.nitro/vite/services/ssr/assets/neighbourhood-3d-D-C3WPbz.js                           1.41 kB │ gzip:  0.71 kB
+node_modules/.nitro/vite/services/ssr/assets/design-studio-BUtzTbum.js                              1.42 kB │ gzip:  0.66 kB
+node_modules/.nitro/vite/services/ssr/assets/auth-C7ckIyUr.js                                       1.51 kB │ gzip:  0.75 kB
+node_modules/.nitro/vite/services/ssr/assets/wave4-intel.functions-DKRKR8q_.js                      1.59 kB │ gzip:  0.70 kB
+node_modules/.nitro/vite/services/ssr/assets/createStart-Dt05N14y.js                                1.65 kB │ gzip:  0.57 kB
+node_modules/.nitro/vite/services/ssr/assets/sign-in-prompt-BQNUBWU9.js                             1.66 kB │ gzip:  0.89 kB
+node_modules/.nitro/vite/services/ssr/assets/marketplace._id-B6e-VxPs.js                            1.72 kB │ gzip:  0.70 kB
+node_modules/.nitro/vite/services/ssr/assets/client.server-Bw6iWMJ-.js                              1.72 kB │ gzip:  0.78 kB
+node_modules/.nitro/vite/services/ssr/assets/scout-CsCzEzQw.js                                      1.73 kB │ gzip:  0.84 kB
+node_modules/.nitro/vite/services/ssr/assets/_._lovable.oauth.consent-pODdALn_.js                   1.77 kB │ gzip:  0.78 kB
+node_modules/.nitro/vite/services/ssr/assets/passport-BD9wFmP6.js                                   1.79 kB │ gzip:  0.78 kB
+node_modules/.nitro/vite/services/ssr/assets/scout-pricing-Cbv3i-UR.js                              1.82 kB │ gzip:  0.83 kB
+node_modules/.nitro/vite/services/ssr/assets/use-reduced-motion-pref-B3IEMbmy.js                    1.85 kB │ gzip:  0.78 kB
+node_modules/.nitro/vite/services/ssr/assets/parcel-identifier-gTNioVrR.js                          1.86 kB │ gzip:  1.00 kB
+node_modules/.nitro/vite/services/ssr/assets/status-badge-CSvezQ2h.js                               1.90 kB │ gzip:  0.79 kB
+node_modules/.nitro/vite/services/ssr/assets/segmented-tabs-Bnl08oxw.js                             1.93 kB │ gzip:  0.91 kB
+node_modules/.nitro/vite/services/ssr/assets/elevation.functions-DktHY1Lw.js                        1.94 kB │ gzip:  0.93 kB
+node_modules/.nitro/vite/services/ssr/assets/use-voice-input-CesDI-3-.js                            2.03 kB │ gzip:  0.79 kB
+node_modules/.nitro/vite/services/ssr/assets/_._lovable.oauth.consent-BAL6Hm3M.js                   2.13 kB │ gzip:  0.89 kB
+node_modules/.nitro/vite/services/ssr/assets/marketplace.index-X_z570Zx.js                          2.14 kB │ gzip:  0.87 kB
+node_modules/.nitro/vite/services/ssr/assets/request-guards-8S5T4EpG.js                             2.25 kB │ gzip:  1.14 kB
+node_modules/.nitro/vite/services/ssr/assets/disposal-CpiRFWxI.js                                   2.27 kB │ gzip:  0.95 kB
+node_modules/.nitro/vite/services/ssr/assets/listing-coach.functions-CqicwEcg.js                    2.31 kB │ gzip:  1.15 kB
+node_modules/.nitro/vite/services/ssr/assets/pdf-cost-estimate-C_wfiiN2.js                          2.35 kB │ gzip:  1.22 kB
+node_modules/.nitro/vite/services/ssr/assets/pin-picker-Cyz9H8QE.js                                 2.37 kB │ gzip:  1.02 kB
+node_modules/.nitro/vite/services/ssr/assets/pulse-image-BEnBq-UA.js                                2.39 kB │ gzip:  1.14 kB
+node_modules/.nitro/vite/services/ssr/assets/confidence-indicator-B5WHvr4Y.js                       2.40 kB │ gzip:  0.95 kB
+node_modules/.nitro/vite/services/ssr/assets/contributions-m4gdDrg6.js                              2.47 kB │ gzip:  1.08 kB
+node_modules/.nitro/vite/services/ssr/assets/passport-street-view.functions-CyRxicjs.js             2.47 kB │ gzip:  1.22 kB
+node_modules/.nitro/vite/services/ssr/assets/site-params-wKf5U8CT.js                                2.59 kB │ gzip:  1.16 kB
+node_modules/.nitro/vite/services/ssr/assets/saved-items-CulRZ-R5.js                                2.60 kB │ gzip:  0.90 kB
+node_modules/.nitro/vite/services/ssr/assets/save-button-C1BNUyGz.js                                2.66 kB │ gzip:  1.03 kB
+node_modules/.nitro/vite/services/ssr/assets/pdf-delivery-DY2p7fYO.js                               2.70 kB │ gzip:  1.19 kB
+node_modules/.nitro/vite/services/ssr/assets/bids-Cff863UE.js                                       2.79 kB │ gzip:  0.72 kB
+node_modules/.nitro/vite/services/ssr/assets/cost-intel.functions-BYg3ZDSF.js                       2.79 kB │ gzip:  1.40 kB
+node_modules/.nitro/vite/services/ssr/assets/auth-middleware-Bn3QVY8Z.js                            2.82 kB │ gzip:  1.15 kB
+node_modules/.nitro/vite/services/ssr/assets/site-terrain-CRk3CJRi.js                               2.85 kB │ gzip:  1.24 kB
+node_modules/.nitro/vite/services/ssr/assets/web-findings.functions-BfPtoIy7.js                     2.86 kB │ gzip:  1.54 kB
+node_modules/.nitro/vite/services/ssr/assets/device-uGntyW5r.js                                     2.93 kB │ gzip:  1.36 kB
+node_modules/.nitro/vite/services/ssr/assets/site-buildings.functions-CP9QLfS1.js                   2.94 kB │ gzip:  1.45 kB
+node_modules/.nitro/vite/services/ssr/assets/ai-gateway.server-Dw09tZ4K.js                          3.02 kB │ gzip:  1.31 kB
+node_modules/.nitro/vite/services/ssr/assets/request-response-B7GxCXoC.js                           3.02 kB │ gzip:  1.02 kB
+node_modules/.nitro/vite/services/ssr/assets/dialog-3HhpKDcy.js                                     3.03 kB │ gzip:  0.98 kB
+node_modules/.nitro/vite/services/ssr/assets/pulse.functions-Fl9AbqXx.js                            3.10 kB │ gzip:  1.40 kB
+node_modules/.nitro/vite/services/ssr/assets/geocode.functions-BiV5LFyJ.js                          3.12 kB │ gzip:  1.48 kB
+node_modules/.nitro/vite/services/ssr/assets/reverse-geocode.functions-C90AELMB.js                  3.12 kB │ gzip:  1.48 kB
+node_modules/.nitro/vite/services/ssr/assets/static-map-osm-CDV-s07M.js                             3.15 kB │ gzip:  1.38 kB
+node_modules/.nitro/vite/services/ssr/assets/static-map.functions-l-N4gsOB.js                       3.26 kB │ gzip:  1.56 kB
+node_modules/.nitro/vite/services/ssr/assets/map-fallback.internal-CO1vJGsV.js                      3.27 kB │ gzip:  1.46 kB
+node_modules/.nitro/vite/services/ssr/assets/wave4-overlays.functions-CknzMYgY.js                   3.27 kB │ gzip:  1.48 kB
+node_modules/.nitro/vite/services/ssr/assets/neighbourhood-3d.functions-DwkcEZip.js                 3.28 kB │ gzip:  1.55 kB
+node_modules/.nitro/vite/services/ssr/index.js                                                      3.41 kB │ gzip:  1.46 kB
+node_modules/.nitro/vite/services/ssr/assets/land-price-panel-Tk5I_fzD.js                           3.49 kB │ gzip:  1.33 kB
+node_modules/.nitro/vite/services/ssr/assets/location-status-Cs_Vdmmg.js                            3.65 kB │ gzip:  1.33 kB
+node_modules/.nitro/vite/services/ssr/assets/development-studio.functions-D_C_JfzO.js               3.65 kB │ gzip:  1.49 kB
+node_modules/.nitro/vite/services/ssr/assets/kenya-county-list-_ffUaXCA.js                          3.70 kB │ gzip:  1.03 kB
+node_modules/.nitro/vite/services/ssr/assets/news-ranking-BDPA4zKq.js                               3.73 kB │ gzip:  1.76 kB
+node_modules/.nitro/vite/services/ssr/assets/google-maps-loader-DS09U0zF.js                         3.78 kB │ gzip:  1.37 kB
+node_modules/.nitro/vite/services/ssr/assets/tts.server-C7u_UqQ4.js                                 3.79 kB │ gzip:  1.58 kB
+node_modules/.nitro/vite/services/ssr/assets/county-metrics-C1JEsMhM.js                             3.80 kB │ gzip:  1.75 kB
+node_modules/.nitro/vite/services/ssr/assets/neighbourhood-3d-B4TolEox.js                           3.80 kB │ gzip:  1.76 kB
+node_modules/.nitro/vite/services/ssr/assets/properties-CIMA3Imo.js                                 3.83 kB │ gzip:  1.11 kB
+node_modules/.nitro/vite/services/ssr/assets/passport-links-CZ7nenGm.js                             3.89 kB │ gzip:  1.27 kB
+node_modules/.nitro/vite/services/ssr/assets/admin-Chb6DuzQ.js                                      3.93 kB │ gzip:  1.30 kB
+node_modules/.nitro/vite/services/ssr/assets/power-climate-B-0VmkbF.js                              4.03 kB │ gzip:  1.75 kB
+node_modules/.nitro/vite/services/ssr/assets/viewer-guide-8Le4DGHo.js                               4.07 kB │ gzip:  1.51 kB
+node_modules/.nitro/vite/services/ssr/assets/evidence-trail-BWN0gF09.js                             4.17 kB │ gzip:  1.56 kB
+node_modules/.nitro/vite/services/ssr/assets/server-input-C1mYkd3y.js                               4.38 kB │ gzip:  1.53 kB
+node_modules/.nitro/vite/services/ssr/assets/build-recommendation-Bd1eQKT4.js                       4.39 kB │ gzip:  1.89 kB
+node_modules/.nitro/vite/services/ssr/assets/reset-password-gyG12Y9B.js                             4.55 kB │ gzip:  1.75 kB
+node_modules/.nitro/vite/services/ssr/assets/h-carousel-BcccxIik.js                                 4.62 kB │ gzip:  1.78 kB
+node_modules/.nitro/vite/services/ssr/assets/evidence-observation-CChXCl9C.js                       4.65 kB │ gzip:  2.03 kB
+node_modules/.nitro/vite/services/ssr/assets/roles-y_C1LRDx.js                                      4.67 kB │ gzip:  1.41 kB
+node_modules/.nitro/vite/services/ssr/assets/system-status-hIidtbmM.js                              4.74 kB │ gzip:  1.81 kB
+node_modules/.nitro/vite/services/ssr/assets/privacy-CmF8PKb3.js                                    4.75 kB │ gzip:  2.02 kB
+node_modules/.nitro/vite/services/ssr/assets/report-collections-DbEf9add.js                         4.80 kB │ gzip:  1.36 kB
+node_modules/.nitro/vite/services/ssr/assets/media-cache-D9B06PqO.js                                4.85 kB │ gzip:  1.89 kB
+node_modules/.nitro/vite/services/ssr/assets/marketplace-external-Cpumvtxq.js                       4.91 kB │ gzip:  2.01 kB
+node_modules/.nitro/vite/services/ssr/assets/map-image-quality-BWcMwyOz.js                          4.92 kB │ gzip:  2.42 kB
+node_modules/.nitro/vite/services/ssr/assets/service-pricing-CIw7L3kY.js                            4.93 kB │ gzip:  1.60 kB
+node_modules/.nitro/vite/services/ssr/assets/county-emblem-Zh207yRT.js                              4.93 kB │ gzip:  2.10 kB
+node_modules/.nitro/vite/services/ssr/assets/landmarks.functions-DHBMyREj.js                        5.01 kB │ gzip:  2.32 kB
+node_modules/.nitro/vite/services/ssr/assets/photoreal-viewer.internal-CRVHlmnl.js                  5.09 kB │ gzip:  2.17 kB
+node_modules/.nitro/vite/services/ssr/assets/listen-button-BR5v4OEV.js                              5.16 kB │ gzip:  2.00 kB
+node_modules/.nitro/vite/services/ssr/assets/intel-snapshot.server-DhyCC0Dt.js                      5.21 kB │ gzip:  1.85 kB
+node_modules/.nitro/vite/services/ssr/assets/map-frame-DSZqgzf6.js                                  5.23 kB │ gzip:  2.02 kB
+node_modules/.nitro/vite/services/ssr/assets/development-studio-BQiVNTnN.js                         5.24 kB │ gzip:  2.39 kB
+node_modules/.nitro/vite/services/ssr/assets/geocode-kenya-Ck27N7Qu.js                              5.33 kB │ gzip:  2.19 kB
+node_modules/.nitro/vite/services/ssr/assets/ai-narrative.functions-DsuteckE.js                     5.64 kB │ gzip:  2.45 kB
+node_modules/.nitro/vite/services/ssr/assets/render-quality-BwEpT969.js                             5.77 kB │ gzip:  2.56 kB
+node_modules/.nitro/vite/services/ssr/assets/projects-D0ANoyOY.js                                   5.80 kB │ gzip:  2.05 kB
+node_modules/.nitro/vite/services/ssr/assets/report-Wn_rvpcU.js                                     5.80 kB │ gzip:  1.91 kB
+node_modules/.nitro/vite/services/ssr/assets/pdf-county-compare-BEreL89n.js                         5.81 kB │ gzip:  2.21 kB
+node_modules/.nitro/vite/services/ssr/assets/logo-qa-BqUO5r9c.js                                    5.96 kB │ gzip:  1.92 kB
+node_modules/.nitro/vite/services/ssr/assets/insurance-ai.functions-CNGUJLJR.js                     5.97 kB │ gzip:  2.53 kB
+node_modules/.nitro/vite/services/ssr/assets/financing-ai.functions-DDLT1sVT.js                     5.98 kB │ gzip:  2.40 kB
+node_modules/.nitro/vite/services/ssr/assets/design-inspiration.functions-CwI4AcSV.js               6.03 kB │ gzip:  2.53 kB
+node_modules/.nitro/vite/services/ssr/assets/county._code-D6xfQoox.js                               6.10 kB │ gzip:  2.54 kB
+node_modules/.nitro/vite/services/ssr/assets/listing-coach.functions-QO2x-1GH.js                    6.13 kB │ gzip:  2.66 kB
+node_modules/.nitro/vite/services/ssr/assets/static-map-cache-BAMLRmpi.js                           6.13 kB │ gzip:  2.20 kB
+node_modules/.nitro/vite/services/ssr/assets/client-BuDyShl6.js                                     6.28 kB │ gzip:  2.32 kB
+node_modules/.nitro/vite/services/ssr/assets/street-view-panel-DO7OGdN3.js                          6.51 kB │ gzip:  2.59 kB
+node_modules/.nitro/vite/services/ssr/assets/context-terrain-BVOvH70-.js                            6.52 kB │ gzip:  2.80 kB
+node_modules/.nitro/vite/services/ssr/assets/projects-CGaq54d9.js                                   6.53 kB │ gzip:  2.23 kB
+node_modules/.nitro/vite/services/ssr/assets/site-context-CdwvjZOa.js                               6.55 kB │ gzip:  2.57 kB
+node_modules/.nitro/vite/services/ssr/assets/saved-BirnAuQv.js                                      6.74 kB │ gzip:  1.99 kB
+node_modules/.nitro/vite/services/ssr/assets/holo-tile-B-eZW4_5.js                                  6.82 kB │ gzip:  2.09 kB
+node_modules/.nitro/vite/services/ssr/assets/__23tanstack-start-server-fn-resolver-CW2U6VSY.js      7.16 kB │ gzip:  2.49 kB
+node_modules/.nitro/vite/services/ssr/assets/voice-commands-BQ0JHIni.js                             7.29 kB │ gzip:  2.56 kB
+node_modules/.nitro/vite/services/ssr/assets/listing-wizard-CQa4yrml.js                             7.35 kB │ gzip:  2.63 kB
+node_modules/.nitro/vite/services/ssr/assets/timeline-panel-D-z0Ozq0.js                             7.40 kB │ gzip:  2.55 kB
+node_modules/.nitro/vite/services/ssr/assets/terrain-grid-DdQNaNN6.js                               7.64 kB │ gzip:  2.69 kB
+node_modules/.nitro/vite/services/ssr/assets/shared-report._token-BrXUJ6n9.js                       7.73 kB │ gzip:  2.29 kB
+node_modules/.nitro/vite/services/ssr/assets/budget-BjGHiHh-.js                                     8.20 kB │ gzip:  2.16 kB
+node_modules/.nitro/vite/services/ssr/assets/location-validation-DjDqf1tJ.js                        8.24 kB │ gzip:  3.10 kB
+node_modules/.nitro/vite/services/ssr/assets/county-politics-D4a75okB.js                            8.25 kB │ gzip:  2.37 kB
+node_modules/.nitro/vite/services/ssr/assets/pulse.functions-CSWfm96h.js                            8.34 kB │ gzip:  2.63 kB
+node_modules/.nitro/vite/services/ssr/assets/deed-extract.functions-3UaNMqM8.js                     8.52 kB │ gzip:  3.44 kB
+node_modules/.nitro/vite/services/ssr/assets/weather-panel-TT_e4wzh.js                              8.54 kB │ gzip:  2.38 kB
+node_modules/.nitro/vite/services/ssr/assets/account-DkEmB6hj.js                                    8.79 kB │ gzip:  2.60 kB
+node_modules/.nitro/vite/services/ssr/assets/map-control-dock-oW0klewC.js                           8.86 kB │ gzip:  3.02 kB
+node_modules/.nitro/vite/services/ssr/assets/pros-PY5gkWJy.js                                       8.94 kB │ gzip:  2.51 kB
+node_modules/.nitro/vite/services/ssr/assets/token-audit-Bvh2IoFa.js                                9.02 kB │ gzip:  2.68 kB
+node_modules/.nitro/vite/services/ssr/assets/output-tools-D1_vgdrR.js                               9.13 kB │ gzip:  3.24 kB
+node_modules/.nitro/vite/services/ssr/assets/cost-estimator-DEOGetxQ.js                             9.14 kB │ gzip:  3.58 kB
+node_modules/.nitro/vite/services/ssr/assets/ask-sheet-BTL5Mz03.js                                  9.42 kB │ gzip:  3.50 kB
+node_modules/.nitro/vite/services/ssr/assets/pdf-chrome-DJ5_yhPf.js                                 9.98 kB │ gzip:  4.25 kB
+node_modules/.nitro/vite/services/ssr/assets/auth-9N74rDT2.js                                      10.17 kB │ gzip:  3.03 kB
+node_modules/.nitro/vite/services/ssr/assets/compare-DcGT5q24.js                                   10.28 kB │ gzip:  2.90 kB
+node_modules/.nitro/vite/services/ssr/assets/ai-listing.functions-DdrDKqqk.js                      10.31 kB │ gzip:  4.11 kB
+node_modules/.nitro/vite/services/ssr/assets/contributions-rwynTPQX.js                             10.70 kB │ gzip:  2.68 kB
+node_modules/.nitro/vite/services/ssr/assets/pulse-Bx84pAyJ.js                                     11.24 kB │ gzip:  3.67 kB
+node_modules/.nitro/vite/services/ssr/assets/registry-CkTVDTwN.js                                  11.92 kB │ gzip:  4.48 kB
+node_modules/.nitro/vite/services/ssr/assets/geotech.functions-Drg6bTwl.js                         12.01 kB │ gzip:  4.59 kB
+node_modules/.nitro/vite/services/ssr/assets/pulse.index-9eG75rwk.js                               12.06 kB │ gzip:  3.59 kB
+node_modules/.nitro/vite/services/ssr/assets/esm-jn-8bugd.js                                       12.73 kB │ gzip:  3.77 kB
+node_modules/.nitro/vite/services/ssr/assets/cost-intel-CBjTNiMb.js                                13.29 kB │ gzip:  4.94 kB
+node_modules/.nitro/vite/services/ssr/assets/cost-intel.functions-Dc27VneA.js                      14.04 kB │ gzip:  4.51 kB
+node_modules/.nitro/vite/services/ssr/assets/county-logos-CsZzH_NL.js                              14.85 kB │ gzip:  2.42 kB
+node_modules/.nitro/vite/services/ssr/assets/partner-listing._id-C254I7Bf.js                       15.23 kB │ gzip:  4.07 kB
+node_modules/.nitro/vite/services/ssr/assets/pulse._id-CnB0rzN3.js                                 15.26 kB │ gzip:  4.27 kB
+node_modules/.nitro/vite/services/ssr/assets/scout-BlW69qmG.js                                     15.35 kB │ gzip:  4.53 kB
+node_modules/.nitro/vite/services/ssr/assets/wave4-intel.functions-CkBxCrKI.js                     15.91 kB │ gzip:  5.72 kB
+node_modules/.nitro/vite/services/ssr/assets/pulse.admin-Cuil1ms8.js                               15.92 kB │ gzip:  3.34 kB
+node_modules/.nitro/vite/services/ssr/assets/design-inspiration-D9HCzax2.js                        16.18 kB │ gzip:  6.60 kB
+node_modules/.nitro/vite/services/ssr/assets/service-pricing-DxQIO2bc.js                           16.34 kB │ gzip:  5.21 kB
+node_modules/.nitro/vite/services/ssr/assets/location-intel.functions-DqyjO37n.js                  16.38 kB │ gzip:  4.94 kB
+node_modules/.nitro/vite/services/ssr/assets/financing-y2FnQ_BK.js                                 16.71 kB │ gzip:  4.11 kB
+node_modules/.nitro/vite/services/ssr/assets/kenya-county-facts-f8yB_zku.js                        17.68 kB │ gzip:  4.81 kB
+node_modules/.nitro/vite/services/ssr/assets/professionals-BRXtZB3O.js                             17.73 kB │ gzip:  5.14 kB
+node_modules/.nitro/vite/services/ssr/assets/use-my-location-DtChVonU.js                           18.40 kB │ gzip:  6.74 kB
+node_modules/.nitro/vite/services/ssr/assets/intelligence-engine-Euyl7b-Z.js                       18.60 kB │ gzip:  6.24 kB
+node_modules/.nitro/vite/services/ssr/assets/compare-locations-C1dpIExy.js                         19.82 kB │ gzip:  5.39 kB
+node_modules/.nitro/vite/services/ssr/assets/land-transfer-Bn-Ohkw0.js                             20.21 kB │ gzip:  5.74 kB
+node_modules/.nitro/vite/services/ssr/assets/seller-tools-6gTVwDAO.js                              20.67 kB │ gzip:  5.81 kB
+node_modules/.nitro/vite/services/ssr/assets/map-view-Dpl-Zlfy.js                                  20.68 kB │ gzip:  5.50 kB
+node_modules/.nitro/vite/services/ssr/assets/build-cost-BTdNqKVw.js                                20.71 kB │ gzip:  5.82 kB
+node_modules/.nitro/vite/services/ssr/assets/pricing-DcKgh2PU.js                                   23.18 kB │ gzip:  6.17 kB
+node_modules/.nitro/vite/services/ssr/assets/pdf-dossier-D-OYzU5v.js                               24.08 kB │ gzip:  7.36 kB
+node_modules/.nitro/vite/services/ssr/assets/neighbourhood-3d-k7aFf9PT.js                          24.76 kB │ gzip:  7.74 kB
+node_modules/.nitro/vite/services/ssr/assets/geotech.functions-CidcGa3R.js                         24.87 kB │ gzip:  8.45 kB
+node_modules/.nitro/vite/services/ssr/assets/document-vault-C_IK3PP6.js                            25.21 kB │ gzip:  6.38 kB
+node_modules/.nitro/vite/services/ssr/assets/open-viewer.internal-B4QNmLzt.js                      26.49 kB │ gzip:  8.48 kB
+node_modules/.nitro/vite/services/ssr/assets/model-lab-Biz7JZwf.js                                 26.54 kB │ gzip:  7.10 kB
+node_modules/.nitro/vite/services/ssr/assets/pro-profile-BlhmVlV9.js                               27.13 kB │ gzip:  5.65 kB
+node_modules/.nitro/vite/services/ssr/assets/inspiration-panel-BoB7rRm2.js                         28.30 kB │ gzip:  9.07 kB
+node_modules/.nitro/vite/services/ssr/assets/explore-CkPrY-IF.js                                   28.71 kB │ gzip:  7.93 kB
+node_modules/.nitro/vite/services/ssr/assets/viewer.internal-C9VxW2Eq.js                           30.76 kB │ gzip: 10.04 kB
+node_modules/.nitro/vite/services/ssr/assets/ingest.server-BObIi6zG.js                             30.81 kB │ gzip: 10.54 kB
+node_modules/.nitro/vite/services/ssr/assets/dxf-architectural-drawings-Bn13cdoz.js                32.26 kB │ gzip: 10.61 kB
+node_modules/.nitro/vite/services/ssr/assets/rentals-ObWtvzIN.js                                   32.75 kB │ gzip:  8.38 kB
+node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-Ra3TyTvu.js                33.19 kB │ gzip:  5.41 kB
+node_modules/.nitro/vite/services/ssr/assets/reports-ByLdXWbr.js                                   33.23 kB │ gzip:  7.20 kB
+node_modules/.nitro/vite/services/ssr/assets/admin-CtbvfmAe.js                                     33.30 kB │ gzip:  7.66 kB
+node_modules/.nitro/vite/services/ssr/assets/clarify-QT9qNkhj.js                                   33.79 kB │ gzip:  8.51 kB
+node_modules/.nitro/vite/services/ssr/assets/sell.edit._id-BYNcZ8yt.js                             35.05 kB │ gzip:  8.46 kB
+node_modules/.nitro/vite/services/ssr/assets/dashboard-A2lQaDfW.js                                 35.12 kB │ gzip:  6.45 kB
+node_modules/.nitro/vite/services/ssr/assets/connections-ge6Rcfw-.js                               35.41 kB │ gzip:  7.75 kB
+node_modules/.nitro/vite/services/ssr/assets/sell.new-DgcQ7Vwn.js                                  35.79 kB │ gzip:  7.48 kB
+node_modules/.nitro/vite/services/ssr/assets/develop._id-DUp3MJF_.js                               37.68 kB │ gzip: 10.27 kB
+node_modules/.nitro/vite/services/ssr/assets/style-guide-BMUUeYMT.js                               39.68 kB │ gzip:  9.64 kB
+node_modules/.nitro/vite/services/ssr/assets/design-studio-o5rYrf5Q.js                             42.74 kB │ gzip: 11.60 kB
+node_modules/.nitro/vite/services/ssr/assets/plot-planner-D94zfnEW.js                              42.78 kB │ gzip: 12.10 kB
+node_modules/.nitro/vite/services/ssr/assets/county._code-B5AXjDR7.js                              43.40 kB │ gzip: 11.39 kB
+node_modules/.nitro/vite/services/ssr/assets/scout-hub-Dgb_moci.js                                 45.37 kB │ gzip: 11.22 kB
+node_modules/.nitro/vite/services/ssr/assets/passport-pdf-BEy4tMJy.js                              50.21 kB │ gzip: 17.18 kB
+node_modules/.nitro/vite/services/ssr/assets/spatial-MxKKdNiI.js                                   53.18 kB │ gzip: 14.16 kB
+node_modules/.nitro/vite/services/ssr/assets/land-intelligence-score-iffY5cYw.js                   55.45 kB │ gzip: 15.67 kB
+node_modules/.nitro/vite/services/ssr/assets/passport-GZqJDcgO.js                                  58.43 kB │ gzip: 15.36 kB
+node_modules/.nitro/vite/services/ssr/assets/server-DdzwLEIV.js                                    59.84 kB │ gzip: 15.39 kB
+node_modules/.nitro/vite/services/ssr/assets/marketplace.index-ANUN5xzM.js                         68.06 kB │ gzip: 17.55 kB
+node_modules/.nitro/vite/services/ssr/assets/pdf-architectural-drawings-BMVFvCdq.js                73.58 kB │ gzip: 20.90 kB
+node_modules/.nitro/vite/services/ssr/assets/marketplace._id-BJvO455y.js                           79.47 kB │ gzip: 16.59 kB
+node_modules/.nitro/vite/services/ssr/assets/kenya-counties-xx4vioqM.js                            81.64 kB │ gzip: 20.52 kB
+node_modules/.nitro/vite/services/ssr/assets/routes-SmvSdxBs.js                                    95.17 kB │ gzip: 24.79 kB
+node_modules/.nitro/vite/services/ssr/assets/router-C7LrT-vd.js                                   104.86 kB │ gzip: 30.56 kB
+node_modules/.nitro/vite/services/ssr/assets/project._id-Dwhu5iZj.js                              136.49 kB │ gzip: 30.48 kB
+node_modules/.nitro/vite/services/ssr/assets/intelligence-dashboard-B35hkc3g.js                   151.83 kB │ gzip: 34.51 kB
+node_modules/.nitro/vite/services/ssr/assets/title-deed-DzMJ3hMB.js                               218.33 kB │ gzip: 56.73 kB
+node_modules/.nitro/vite/services/ssr/assets/site-viewer.internal-CkDwjI86.js                     261.08 kB │ gzip: 78.40 kB
+node_modules/.nitro/vite/services/ssr/assets/three-gpu-pathtracer-E0diS8w8.js                     357.98 kB │ gzip: 79.17 kB
+
+[33m[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - tanstack-start-core:import-protection (28%)
+  - tanstack-start-core:import-protection-transform-cache (27%)
+  - vite-tsconfig-paths (25%)
+  - tanstack-router:code-splitter:compile-reference-file (8%)
+  - tanstack-router:code-splitter:compile-virtual-file (4%)
+See https://rolldown.rs/options/checks#plugintimings for more details.
+[39m
+[32m✓ built in 5.27s[39m
+[start] [nitro] Building [[35mNitro[39m] [2m(preset: `cloudflare-module`, compatibility: `2026-12-30`)[22m
+[success] [nitro] Generated public [36m.output/public[39m
+[36mvite v8.0.16 [32mbuilding nitro environment for production...[36m[39m
+[warn] `inlineDynamicImports` option is ignored because the `codeSplitting` option is specified.
+[2Ktransforming...✓ 4333 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/server/_libs/devlop.mjs                                        0.13 kB │ gzip:   0.12 kB
+.output/server/_ssr/pdf.worker.min-rIC0noZo.mjs                        0.20 kB │ gzip:   0.15 kB
+.output/server/_ssr/halisia-mark-512-Cz17-4F6.mjs                      0.21 kB │ gzip:   0.16 kB
+.output/server/_ssr/empty-plugin-adapters-D9UWiqvJ.mjs                 0.23 kB │ gzip:   0.16 kB
+.output/server/_libs/bail.mjs                                          0.25 kB │ gzip:   0.19 kB
+.output/server/_ssr/utils-C_uf36nf.mjs                                 0.29 kB │ gzip:   0.21 kB
+.output/server/_ssr/createServerRpc-Tu4ILPlO.mjs                       0.39 kB │ gzip:   0.27 kB
+.output/server/_libs/is-plain-obj.mjs                                  0.41 kB │ gzip:   0.24 kB
+.output/server/_ssr/rolldown-runtime-D7D4PA-g.mjs                      0.41 kB │ gzip:   0.29 kB
+.output/server/_ssr/route-Di7iQBCH.mjs                                 0.41 kB │ gzip:   0.26 kB
+.output/server/_ssr/marketplace-CEWb55O5.mjs                           0.42 kB │ gzip:   0.27 kB
+.output/server/_libs/radix-ui__primitive.mjs                           0.42 kB │ gzip:   0.23 kB
+.output/server/_ssr/lovable-error-reporting-4GCzfVkY.mjs               0.45 kB │ gzip:   0.30 kB
+.output/server/_ssr/project._id-Bb3IV9my.mjs                           0.49 kB │ gzip:   0.33 kB
+.output/server/_._lovable.oauth.consent-3RXvZGlQ.mjs                   0.53 kB │ gzip:   0.36 kB
+.output/server/_libs/radix-ui__react-direction.mjs                     0.59 kB │ gzip:   0.31 kB
+.output/server/_ssr/ai-narrative.functions-mfiajvdX.mjs                0.59 kB │ gzip:   0.37 kB
+.output/server/_libs/comma-separated-tokens.mjs                        0.59 kB │ gzip:   0.35 kB
+.output/server/_chunks/ssr-renderer.mjs                                0.60 kB │ gzip:   0.36 kB
+.output/server/_ssr/createSsrRpc-Cj7cu9RO.mjs                          0.60 kB │ gzip:   0.38 kB
+.output/server/_ssr/halisia-mark.png.asset-C0dqjrkq.mjs                0.61 kB │ gzip:   0.34 kB
+.output/server/_libs/estree-util-is-identifier-name.mjs                0.65 kB │ gzip:   0.38 kB
+.output/server/_ssr/search-cleanup-ukjurAV4.mjs                        0.68 kB │ gzip:   0.45 kB
+.output/server/_ssr/ai-listing.functions-9Ns4VnzV.mjs                  0.68 kB │ gzip:   0.41 kB
+.output/server/_ssr/geocode.functions-CC6GvXFp.mjs                     0.68 kB │ gzip:   0.45 kB
+.output/server/_ssr/read-aloud-yleXKn_o.mjs                            0.70 kB │ gzip:   0.43 kB
+.output/server/_ssr/partner-listing._id-B52bp5Pl.mjs                   0.70 kB │ gzip:   0.43 kB
+.output/server/_ssr/reverse-geocode.functions-DiiRXABi.mjs             0.70 kB │ gzip:   0.45 kB
+.output/server/_libs/decode-named-character-reference+[...].mjs        0.71 kB │ gzip:   0.44 kB
+.output/server/_ssr/sell.edit._id-DrLiTa9Z.mjs                         0.71 kB │ gzip:   0.46 kB
+.output/server/_libs/html-url-attributes.mjs                           0.71 kB │ gzip:   0.42 kB
+.output/server/_ssr/kenya-motif-Dz7eTBZq.mjs                           0.79 kB │ gzip:   0.51 kB
+.output/server/_ssr/county._code-LtZvUgFD.mjs                          0.81 kB │ gzip:   0.42 kB
+.output/server/_libs/tanstack__zod-adapter.mjs                         0.81 kB │ gzip:   0.36 kB
+.output/server/_ssr/useServerFn-CrZF2pjq.mjs                           0.83 kB │ gzip:   0.45 kB
+.output/server/_ssr/elevation.functions-IYQxqfmi.mjs                   0.94 kB │ gzip:   0.59 kB
+.output/server/_ssr/sample-listing-C8k5cMYI.mjs                        0.94 kB │ gzip:   0.57 kB
+.output/server/_ssr/projects-_CgvU75-.mjs                              0.96 kB │ gzip:   0.56 kB
+.output/server/_ssr/marketplace._id-B6ZXV9Jv.mjs                       0.96 kB │ gzip:   0.49 kB
+.output/server/_ssr/marketplace._id-DirxY1Bu.mjs                       0.96 kB │ gzip:   0.48 kB
+.output/server/_ssr/pulse._id-B8zmQw58.mjs                             0.99 kB │ gzip:   0.53 kB
+.output/server/_ssr/shared-report._token-D3YzDQ_Z.mjs                  1.01 kB │ gzip:   0.52 kB
+.output/server/_ssr/use-dev-mode-DyqP9r0f.mjs                          1.02 kB │ gzip:   0.56 kB
+.output/server/_libs/is-url.mjs                                        1.02 kB │ gzip:   0.54 kB
+.output/server/_ssr/start-DQfZFPtG.mjs                                 1.06 kB │ gzip:   0.57 kB
+.output/server/_ssr/leaflet-layers-map-CmdJH42m.mjs                    1.08 kB │ gzip:   0.54 kB
+.output/server/_ssr/explore-CEYMK2gI.mjs                               1.09 kB │ gzip:   0.56 kB
+.output/server/_ssr/location-intel.functions-CrXJqaiq.mjs              1.11 kB │ gzip:   0.58 kB
+.output/server/_ssr/use-auth-71IDHnyb.mjs                              1.12 kB │ gzip:   0.60 kB
+.output/server/_ssr/develop._id-DgwvlLwq.mjs                           1.13 kB │ gzip:   0.57 kB
+.output/server/_ssr/plot-planner-C9tpvAyv.mjs                          1.13 kB │ gzip:   0.61 kB
+.output/server/_ssr/format-datetime-ByzNMrp7.mjs                       1.15 kB │ gzip:   0.59 kB
+.output/server/_libs/hookable.mjs                                      1.16 kB │ gzip:   0.51 kB
+.output/server/_ssr/location-status-nhvCjzdL.mjs                       1.18 kB │ gzip:   0.53 kB
+.output/server/_ssr/spatial-BiETcOpm.mjs                               1.24 kB │ gzip:   0.66 kB
+.output/server/_ssr/use-user-persona-DGqolTV-.mjs                      1.27 kB │ gzip:   0.67 kB
+.output/server/_ssr/compare-locations-21ZWTNDN.mjs                     1.28 kB │ gzip:   0.61 kB
+.output/server/_ssr/county._code-9xkNO4ve.mjs                          1.32 kB │ gzip:   0.59 kB
+.output/server/_ssr/neighbourhood-3d-D-C3WPbz.mjs                      1.33 kB │ gzip:   0.65 kB
+.output/server/_ssr/model-lab-iWIONT7a.mjs                             1.37 kB │ gzip:   0.61 kB
+.output/server/_ssr/button-CJJgdn_C.mjs                                1.37 kB │ gzip:   0.72 kB
+.output/server/_ssr/sample-listing-badge-CL2WA9_o.mjs                  1.37 kB │ gzip:   0.65 kB
+.output/server/_ssr/house-spec-D-7iJfiu.mjs                            1.37 kB │ gzip:   0.71 kB
+.output/server/_ssr/report-B5sHk8hP.mjs                                1.40 kB │ gzip:   0.68 kB
+.output/server/_ssr/surface-B72GaOLA.mjs                               1.43 kB │ gzip:   0.74 kB
+.output/server/_ssr/section-heading-M_bwRml3.mjs                       1.48 kB │ gzip:   0.67 kB
+.output/server/_ssr/auth-C7ckIyUr.mjs                                  1.54 kB │ gzip:   0.79 kB
+.output/server/_ssr/createStart-Dt05N14y.mjs                           1.56 kB │ gzip:   0.57 kB
+.output/server/_ssr/design-studio-BUtzTbum.mjs                         1.61 kB │ gzip:   0.75 kB
+.output/server/_ssr/wave4-intel.functions-DKRKR8q_.mjs                 1.64 kB │ gzip:   0.74 kB
+.output/server/_ssr/marketplace.index-X_z570Zx.mjs                     1.77 kB │ gzip:   0.68 kB
+.output/server/_._lovable.oauth.consent-pODdALn_.mjs                   1.78 kB │ gzip:   0.82 kB
+.output/server/_ssr/scout-CsCzEzQw.mjs                                 1.79 kB │ gzip:   0.90 kB
+.output/server/_ssr/marketplace._id-B6e-VxPs.mjs                       1.80 kB │ gzip:   0.76 kB
+.output/server/_runtime.mjs                                            1.80 kB │ gzip:   0.82 kB
+.output/server/_ssr/client.server-Bw6iWMJ-.mjs                         1.80 kB │ gzip:   0.83 kB
+.output/server/_ssr/scout-pricing-Cbv3i-UR.mjs                         1.86 kB │ gzip:   0.86 kB
+.output/server/_ssr/parcel-identifier-gTNioVrR.mjs                     1.90 kB │ gzip:   1.03 kB
+.output/server/_ssr/sign-in-prompt-BQNUBWU9.mjs                        1.92 kB │ gzip:   0.97 kB
+.output/server/_ssr/passport-BD9wFmP6.mjs                              2.01 kB │ gzip:   0.85 kB
+.output/server/_ssr/elevation.functions-DktHY1Lw.mjs                   2.06 kB │ gzip:   1.00 kB
+.output/server/_ssr/use-reduced-motion-pref-B3IEMbmy.mjs               2.09 kB │ gzip:   0.90 kB
+.output/server/_ssr/status-badge-CSvezQ2h.mjs                          2.13 kB │ gzip:   0.89 kB
+.output/server/_ssr/disposal-CpiRFWxI.mjs                              2.29 kB │ gzip:   0.96 kB
+.output/server/_ssr/request-guards-8S5T4EpG.mjs                        2.30 kB │ gzip:   1.17 kB
+.output/server/_ssr/segmented-tabs-Bnl08oxw.mjs                        2.31 kB │ gzip:   1.02 kB
+.output/server/_ssr/listing-coach.functions-CqicwEcg.mjs               2.32 kB │ gzip:   1.17 kB
+.output/server/_ssr/use-voice-input-CesDI-3-.mjs                       2.34 kB │ gzip:   0.92 kB
+.output/server/_ssr/pdf-cost-estimate-C_wfiiN2.mjs                     2.41 kB │ gzip:   1.26 kB
+.output/server/_ssr/contributions-m4gdDrg6.mjs                         2.52 kB │ gzip:   1.12 kB
+.output/server/_ssr/passport-street-view.functions-CyRxicjs.mjs        2.54 kB │ gzip:   1.26 kB
+.output/server/_._lovable.oauth.consent-BAL6Hm3M.mjs                   2.59 kB │ gzip:   1.00 kB
+.output/server/_ssr/site-params-wKf5U8CT.mjs                           2.60 kB │ gzip:   1.18 kB
+.output/server/_libs/extend.mjs                                        2.60 kB │ gzip:   0.97 kB
+.output/server/_ssr/saved-items-CulRZ-R5.mjs                           2.64 kB │ gzip:   0.94 kB
+.output/server/_ssr/pdf-delivery-DY2p7fYO.mjs                          2.75 kB │ gzip:   1.22 kB
+.output/server/_ssr/confidence-indicator-B5WHvr4Y.mjs                  2.82 kB │ gzip:   1.03 kB
+.output/server/_ssr/bids-Cff863UE.mjs                                  2.83 kB │ gzip:   0.76 kB
+.output/server/_ssr/cost-intel.functions-BYg3ZDSF.mjs                  2.84 kB │ gzip:   1.44 kB
+.output/server/_ssr/pulse-image-BEnBq-UA.mjs                           2.86 kB │ gzip:   1.26 kB
+.output/server/_ssr/pin-picker-Cyz9H8QE.mjs                            2.87 kB │ gzip:   1.11 kB
+.output/server/_ssr/auth-middleware-Bn3QVY8Z.mjs                       2.90 kB │ gzip:   1.20 kB
+.output/server/_ssr/site-terrain-CRk3CJRi.mjs                          2.93 kB │ gzip:   1.29 kB
+.output/server/_ssr/device-uGntyW5r.mjs                                2.95 kB │ gzip:   1.38 kB
+.output/server/_ssr/site-buildings.functions-CP9QLfS1.mjs              2.97 kB │ gzip:   1.47 kB
+.output/server/_ssr/web-findings.functions-BfPtoIy7.mjs                3.02 kB │ gzip:   1.61 kB
+.output/server/_ssr/request-response-B7GxCXoC.mjs                      3.05 kB │ gzip:   1.05 kB
+.output/server/_ssr/ai-gateway.server-Dw09tZ4K.mjs                     3.10 kB │ gzip:   1.36 kB
+.output/server/_ssr/reverse-geocode.functions-C90AELMB.mjs             3.13 kB │ gzip:   1.51 kB
+.output/server/_ssr/pulse.functions-Fl9AbqXx.mjs                       3.15 kB │ gzip:   1.44 kB
+.output/server/_libs/class-variance-authority+clsx.mjs                 3.17 kB │ gzip:   1.24 kB
+.output/server/_ssr/geocode.functions-BiV5LFyJ.mjs                     3.18 kB │ gzip:   1.52 kB
+.output/server/_ssr/static-map-osm-CDV-s07M.mjs                        3.20 kB │ gzip:   1.41 kB
+.output/server/_ssr/save-button-C1BNUyGz.mjs                           3.24 kB │ gzip:   1.17 kB
+.output/server/_ssr/wave4-overlays.functions-CknzMYgY.mjs              3.30 kB │ gzip:   1.51 kB
+.output/server/_ssr/neighbourhood-3d.functions-DwkcEZip.mjs            3.31 kB │ gzip:   1.58 kB
+.output/server/_ssr/static-map.functions-l-N4gsOB.mjs                  3.33 kB │ gzip:   1.60 kB
+.output/server/_ssr/ssr.mjs                                            3.34 kB │ gzip:   1.46 kB
+.output/server/_ssr/dialog-3HhpKDcy.mjs                                3.54 kB │ gzip:   1.11 kB
+.output/server/_ssr/neighbourhood-3d-B4TolEox.mjs                      3.65 kB │ gzip:   1.68 kB
+.output/server/_libs/dijkstrajs.mjs                                    3.70 kB │ gzip:   1.54 kB
+.output/server/_ssr/development-studio.functions-D_C_JfzO.mjs          3.72 kB │ gzip:   1.53 kB
+.output/server/_ssr/kenya-county-list-_ffUaXCA.mjs                     3.74 kB │ gzip:   1.07 kB
+.output/server/_ssr/news-ranking-BDPA4zKq.mjs                          3.77 kB │ gzip:   1.79 kB
+.output/server/_ssr/google-maps-loader-DS09U0zF.mjs                    3.83 kB │ gzip:   1.40 kB
+.output/server/_ssr/county-metrics-C1JEsMhM.mjs                        3.85 kB │ gzip:   1.78 kB
+.output/server/_ssr/tts.server-C7u_UqQ4.mjs                            3.87 kB │ gzip:   1.62 kB
+.output/server/_ssr/properties-CIMA3Imo.mjs                            3.88 kB │ gzip:   1.14 kB
+.output/server/_ssr/map-fallback.internal-CO1vJGsV.mjs                 3.88 kB │ gzip:   1.59 kB
+.output/server/_ssr/land-price-panel-Tk5I_fzD.mjs                      3.97 kB │ gzip:   1.41 kB
+.output/server/_ssr/admin-Chb6DuzQ.mjs                                 3.98 kB │ gzip:   1.34 kB
+.output/server/_libs/babel__runtime.mjs                                4.01 kB │ gzip:   1.38 kB
+.output/server/_ssr/power-climate-B-0VmkbF.mjs                         4.03 kB │ gzip:   1.77 kB
+.output/server/_ssr/location-status-Cs_Vdmmg.mjs                       4.28 kB │ gzip:   1.40 kB
+.output/server/_ssr/passport-links-CZ7nenGm.mjs                        4.33 kB │ gzip:   1.35 kB
+.output/server/_libs/radix-ui__react-slot.mjs                          4.38 kB │ gzip:   1.38 kB
+.output/server/_ssr/build-recommendation-Bd1eQKT4.mjs                  4.44 kB │ gzip:   1.93 kB
+.output/server/_ssr/server-input-C1mYkd3y.mjs                          4.62 kB │ gzip:   1.62 kB
+.output/server/_ssr/evidence-observation-CChXCl9C.mjs                  4.70 kB │ gzip:   2.06 kB
+.output/server/_ssr/roles-y_C1LRDx.mjs                                 4.72 kB │ gzip:   1.44 kB
+.output/server/_ssr/evidence-trail-BWN0gF09.mjs                        4.78 kB │ gzip:   1.66 kB
+.output/server/_ssr/viewer-guide-8Le4DGHo.mjs                          4.83 kB │ gzip:   1.65 kB
+.output/server/_ssr/report-collections-DbEf9add.mjs                    4.85 kB │ gzip:   1.40 kB
+.output/server/_ssr/marketplace-external-Cpumvtxq.mjs                  4.96 kB │ gzip:   2.04 kB
+.output/server/_ssr/landmarks.functions-DHBMyREj.mjs                   5.08 kB │ gzip:   2.36 kB
+.output/server/_libs/react-leaflet.mjs                                 5.20 kB │ gzip:   1.59 kB
+.output/server/_ssr/privacy-CmF8PKb3.mjs                               5.20 kB │ gzip:   2.09 kB
+.output/server/_ssr/intel-snapshot.server-DhyCC0Dt.mjs                 5.26 kB │ gzip:   1.89 kB
+.output/server/_ssr/development-studio-BQiVNTnN.mjs                    5.28 kB │ gzip:   2.43 kB
+.output/server/_libs/unenv.mjs                                         5.30 kB │ gzip:   1.57 kB
+.output/server/_ssr/geocode-kenya-Ck27N7Qu.mjs                         5.38 kB │ gzip:   2.23 kB
+.output/server/_ssr/reset-password-gyG12Y9B.mjs                        5.40 kB │ gzip:   1.91 kB
+.output/server/_ssr/system-status-hIidtbmM.mjs                         5.45 kB │ gzip:   1.91 kB
+.output/server/_ssr/county-emblem-Zh207yRT.mjs                         5.47 kB │ gzip:   2.22 kB
+.output/server/_ssr/photoreal-viewer.internal-CRVHlmnl.mjs             5.49 kB │ gzip:   2.26 kB
+.output/server/_ssr/render-quality-BwEpT969.mjs                        5.53 kB │ gzip:   2.58 kB
+.output/server/_ssr/service-pricing-CIw7L3kY.mjs                       5.65 kB │ gzip:   1.68 kB
+.output/server/_ssr/ai-narrative.functions-DsuteckE.mjs                5.67 kB │ gzip:   2.47 kB
+.output/server/_ssr/listen-button-BR5v4OEV.mjs                         5.68 kB │ gzip:   2.11 kB
+.output/server/_ssr/projects-D0ANoyOY.mjs                              5.80 kB │ gzip:   2.07 kB
+.output/server/_ssr/pdf-county-compare-BEreL89n.mjs                    5.88 kB │ gzip:   2.25 kB
+.output/server/_ssr/map-frame-DSZqgzf6.mjs                             5.90 kB │ gzip:   2.16 kB
+.output/server/_ssr/map-image-quality-BWcMwyOz.mjs                     5.99 kB │ gzip:   2.79 kB
+.output/server/_ssr/insurance-ai.functions-CNGUJLJR.mjs                6.04 kB │ gzip:   2.57 kB
+.output/server/_ssr/financing-ai.functions-DDLT1sVT.mjs                6.05 kB │ gzip:   2.44 kB
+.output/server/_ssr/design-inspiration.functions-CwI4AcSV.mjs          6.07 kB │ gzip:   2.57 kB
+.output/server/_ssr/static-map-cache-BAMLRmpi.mjs                      6.13 kB │ gzip:   2.22 kB
+.output/server/_ssr/county._code-D6xfQoox.mjs                          6.13 kB │ gzip:   2.58 kB
+.output/server/_ssr/listing-coach.functions-QO2x-1GH.mjs               6.19 kB │ gzip:   2.70 kB
+.output/server/_ssr/client-BuDyShl6.mjs                                6.43 kB │ gzip:   2.38 kB
+.output/server/_ssr/context-terrain-BVOvH70-.mjs                       6.54 kB │ gzip:   2.82 kB
+.output/server/_ssr/site-context-CdwvjZOa.mjs                          6.63 kB │ gzip:   2.63 kB
+.output/server/_libs/ungap__structured-clone.mjs                       6.65 kB │ gzip:   2.03 kB
+.output/server/_libs/lovable.dev__cloud-auth-js.mjs                    6.68 kB │ gzip:   2.49 kB
+.output/server/_ssr/report-Wn_rvpcU.mjs                                6.95 kB │ gzip:   2.06 kB
+.output/server/_ssr/street-view-panel-DO7OGdN3.mjs                     7.02 kB │ gzip:   2.71 kB
+.output/server/_ssr/logo-qa-BqUO5r9c.mjs                               7.04 kB │ gzip:   2.05 kB
+.output/server/_ssr/voice-commands-BQ0JHIni.mjs                        7.34 kB │ gzip:   2.60 kB
+.output/server/_libs/tanstack__react-query.mjs                         7.35 kB │ gzip:   1.94 kB
+.output/server/_ssr/listing-wizard-CQa4yrml.mjs                        7.36 kB │ gzip:   2.65 kB
+.output/server/__23tanstack-start-server-fn-resolver-CW2U6VSY.mjs      7.41 kB │ gzip:   2.53 kB
+.output/server/_libs/@radix-ui/react-arrow+[...].mjs                   7.47 kB │ gzip:   2.38 kB
+.output/server/_ssr/projects-CGaq54d9.mjs                              7.68 kB │ gzip:   2.38 kB
+.output/server/_ssr/saved-BirnAuQv.mjs                                 7.80 kB │ gzip:   2.10 kB
+.output/server/_ssr/terrain-grid-DdQNaNN6.mjs                          7.83 kB │ gzip:   2.77 kB
+.output/server/_ssr/holo-tile-B-eZW4_5.mjs                             7.98 kB │ gzip:   2.23 kB
+.output/server/_libs/react-leaflet__core.mjs                           8.15 kB │ gzip:   1.77 kB
+.output/server/_ssr/location-validation-DjDqf1tJ.mjs                   8.24 kB │ gzip:   3.12 kB
+.output/server/_ssr/county-politics-D4a75okB.mjs                       8.30 kB │ gzip:   2.41 kB
+.output/server/_ssr/pulse.functions-CSWfm96h.mjs                       8.45 kB │ gzip:   2.69 kB
+.output/server/_ssr/timeline-panel-D-z0Ozq0.mjs                        8.47 kB │ gzip:   2.70 kB
+.output/server/_ssr/deed-extract.functions-3UaNMqM8.mjs                8.59 kB │ gzip:   3.48 kB
+.output/server/_ssr/shared-report._token-BrXUJ6n9.mjs                  9.09 kB │ gzip:   2.42 kB
+.output/server/_ssr/budget-BjGHiHh-.mjs                                9.65 kB │ gzip:   2.29 kB
+.output/server/_libs/h3-v2+srvx.mjs                                    9.72 kB │ gzip:   3.01 kB
+.output/server/_ssr/map-control-dock-oW0klewC.mjs                      9.79 kB │ gzip:   3.15 kB
+.output/server/_ssr/output-tools-D1_vgdrR.mjs                          9.79 kB │ gzip:   3.37 kB
+.output/server/_libs/@radix-ui/react-collection+[...].mjs              9.82 kB │ gzip:   2.51 kB
+.output/server/_ssr/weather-panel-TT_e4wzh.mjs                         9.82 kB │ gzip:   2.49 kB
+.output/server/_ssr/pdf-chrome-DJ5_yhPf.mjs                            9.98 kB │ gzip:   4.27 kB
+.output/server/_ssr/cost-estimator-DEOGetxQ.mjs                       10.05 kB │ gzip:   3.70 kB
+.output/server/_ssr/h-carousel-BcccxIik.mjs                           10.14 kB │ gzip:   3.46 kB
+.output/server/_ssr/account-DkEmB6hj.mjs                              10.14 kB │ gzip:   2.76 kB
+.output/server/_ssr/token-audit-Bvh2IoFa.mjs                          10.21 kB │ gzip:   2.81 kB
+.output/server/_ssr/ai-listing.functions-DdrDKqqk.mjs                 10.37 kB │ gzip:   4.15 kB
+.output/server/_ssr/ask-sheet-BTL5Mz03.mjs                            10.46 kB │ gzip:   3.65 kB
+.output/server/_ssr/pros-PY5gkWJy.mjs                                 10.50 kB │ gzip:   2.67 kB
+.output/server/_ssr/pulse-Bx84pAyJ.mjs                                11.24 kB │ gzip:   3.69 kB
+.output/server/_ssr/auth-9N74rDT2.mjs                                 11.36 kB │ gzip:   3.18 kB
+.output/server/_ssr/registry-CkTVDTwN.mjs                             11.88 kB │ gzip:   4.49 kB
+.output/server/_libs/fflate.mjs                                       11.88 kB │ gzip:   4.39 kB
+.output/server/_ssr/geotech.functions-Drg6bTwl.mjs                    11.94 kB │ gzip:   4.59 kB
+.output/server/_ssr/compare-DcGT5q24.mjs                              11.99 kB │ gzip:   3.05 kB
+.output/server/_ssr/esm-jn-8bugd.mjs                                  12.05 kB │ gzip:   3.72 kB
+.output/server/_ssr/contributions-rwynTPQX.mjs                        12.48 kB │ gzip:   2.83 kB
+.output/server/_libs/tanstack__history.mjs                            12.50 kB │ gzip:   3.70 kB
+.output/server/_libs/supabase__functions-js+tslib.mjs                 13.21 kB │ gzip:   3.65 kB
+.output/server/_ssr/cost-intel-CBjTNiMb.mjs                           13.33 kB │ gzip:   4.97 kB
+.output/server/_ssr/pulse.index-9eG75rwk.mjs                          13.75 kB │ gzip:   3.73 kB
+.output/server/_ssr/cost-intel.functions-Dc27VneA.mjs                 14.12 kB │ gzip:   4.56 kB
+.output/server/_libs/h3+rou3+srvx.mjs                                 14.21 kB │ gzip:   4.23 kB
+.output/server/_libs/regenerator-runtime.mjs                          14.59 kB │ gzip:   3.76 kB
+.output/server/_ssr/county-logos-CsZzH_NL.mjs                         14.88 kB │ gzip:   2.45 kB
+.output/server/_ssr/wave4-intel.functions-CkBxCrKI.mjs                15.90 kB │ gzip:   5.74 kB
+.output/server/_ssr/design-inspiration-D9HCzax2.mjs                   16.20 kB │ gzip:   6.62 kB
+.output/server/_ssr/service-pricing-DxQIO2bc.mjs                      16.38 kB │ gzip:   5.24 kB
+.output/server/_ssr/location-intel.functions-DqyjO37n.mjs             16.45 kB │ gzip:   4.99 kB
+.output/server/_libs/echarts-for-react+[...].mjs                      16.91 kB │ gzip:   4.22 kB
+.output/server/_ssr/scout-BlW69qmG.mjs                                17.30 kB │ gzip:   4.67 kB
+.output/server/_ssr/pulse._id-CnB0rzN3.mjs                            17.32 kB │ gzip:   4.41 kB
+.output/server/_ssr/partner-listing._id-C254I7Bf.mjs                  17.50 kB │ gzip:   4.23 kB
+.output/server/_ssr/kenya-county-facts-f8yB_zku.mjs                   17.73 kB │ gzip:   4.84 kB
+.output/server/_ssr/professionals-BRXtZB3O.mjs                        17.78 kB │ gzip:   5.17 kB
+.output/server/_ssr/use-my-location-DtChVonU.mjs                      18.74 kB │ gzip:   6.84 kB
+.output/server/_ssr/pulse.admin-Cuil1ms8.mjs                          18.89 kB │ gzip:   3.51 kB
+.output/server/_ssr/intelligence-engine-Euyl7b-Z.mjs                  19.07 kB │ gzip:   6.45 kB
+.output/server/_ssr/financing-y2FnQ_BK.mjs                            19.31 kB │ gzip:   4.28 kB
+.output/server/_ssr/map-view-Dpl-Zlfy.mjs                             22.07 kB │ gzip:   5.64 kB
+.output/server/_ssr/compare-locations-C1dpIExy.mjs                    22.29 kB │ gzip:   5.57 kB
+.output/server/_ssr/seller-tools-6gTVwDAO.mjs                         22.59 kB │ gzip:   5.96 kB
+.output/server/_libs/sonner.mjs                                       22.67 kB │ gzip:   4.93 kB
+.output/server/_ssr/land-transfer-Bn-Ohkw0.mjs                        22.72 kB │ gzip:   5.92 kB
+.output/server/_ssr/build-cost-BTdNqKVw.mjs                           22.81 kB │ gzip:   5.97 kB
+.output/server/_ssr/pdf-dossier-D-OYzU5v.mjs                          24.09 kB │ gzip:   7.38 kB
+.output/server/_ssr/geotech.functions-CidcGa3R.mjs                    24.76 kB │ gzip:   8.45 kB
+.output/server/_libs/tesseract.js+unenv.mjs                           25.61 kB │ gzip:   7.04 kB
+.output/server/_libs/@floating-ui/dom+[...].mjs                       25.85 kB │ gzip:   6.56 kB
+.output/server/_libs/@floating-ui/core+[...].mjs                      25.89 kB │ gzip:   6.36 kB
+.output/server/_ssr/pricing-DcKgh2PU.mjs                              26.20 kB │ gzip:   6.33 kB
+.output/server/_ssr/neighbourhood-3d-k7aFf9PT.mjs                     26.56 kB │ gzip:   7.84 kB
+.output/server/_ssr/document-vault-C_IK3PP6.mjs                       27.46 kB │ gzip:   6.54 kB
+.output/server/_ssr/open-viewer.internal-B4QNmLzt.mjs                 27.55 kB │ gzip:   8.67 kB
+.output/server/_libs/@tanstack/router-core+[...].mjs                  29.60 kB │ gzip:   7.99 kB
+.output/server/_ssr/model-lab-Biz7JZwf.mjs                            29.71 kB │ gzip:   7.19 kB
+.output/server/_ssr/inspiration-panel-BoB7rRm2.mjs                    30.09 kB │ gzip:   9.18 kB
+.output/server/_ssr/pro-profile-BlhmVlV9.mjs                          30.42 kB │ gzip:   5.84 kB
+.output/server/_ssr/ingest.server-BObIi6zG.mjs                        30.72 kB │ gzip:  10.56 kB
+.output/server/_libs/@floating-ui/react-dom+[...].mjs                 31.20 kB │ gzip:   7.97 kB
+.output/server/_ssr/viewer.internal-C9VxW2Eq.mjs                      31.31 kB │ gzip:  10.20 kB
+.output/server/_ssr/explore-CkPrY-IF.mjs                              32.00 kB │ gzip:   8.11 kB
+.output/server/_ssr/dxf-architectural-drawings-Bn13cdoz.mjs           32.26 kB │ gzip:  10.63 kB
+.output/server/_tanstack-start-manifest_v-Ra3TyTvu.mjs                33.25 kB │ gzip:   5.44 kB
+.output/server/_libs/character-entities.mjs                           35.30 kB │ gzip:  12.27 kB
+.output/server/_ssr/rentals-ObWtvzIN.mjs                              35.82 kB │ gzip:   8.54 kB
+.output/server/_ssr/clarify-QT9qNkhj.mjs                              36.46 kB │ gzip:   8.66 kB
+.output/server/_ssr/admin-CtbvfmAe.mjs                                37.42 kB │ gzip:   7.83 kB
+.output/server/_ssr/reports-ByLdXWbr.mjs                              37.42 kB │ gzip:   7.43 kB
+.output/server/_libs/supabase__supabase-js.mjs                        38.27 kB │ gzip:  11.21 kB
+.output/server/_ssr/sell.edit._id-BYNcZ8yt.mjs                        38.83 kB │ gzip:   8.61 kB
+.output/server/_ssr/connections-ge6Rcfw-.mjs                          40.34 kB │ gzip:   8.00 kB
+.output/server/_ssr/sell.new-DgcQ7Vwn.mjs                             40.74 kB │ gzip:   7.67 kB
+.output/server/_ssr/develop._id-DUp3MJF_.mjs                          40.91 kB │ gzip:  10.41 kB
+.output/server/_ssr/dashboard-A2lQaDfW.mjs                            41.24 kB │ gzip:   6.67 kB
+.output/server/_ssr/style-guide-BMUUeYMT.mjs                          44.43 kB │ gzip:   9.79 kB
+.output/server/_ssr/plot-planner-D94zfnEW.mjs                         45.95 kB │ gzip:  12.27 kB
+.output/server/_ssr/design-studio-o5rYrf5Q.mjs                        46.72 kB │ gzip:  11.75 kB
+.output/server/_ssr/county._code-B5AXjDR7.mjs                         47.78 kB │ gzip:  11.60 kB
+.output/server/_ssr/passport-pdf-BEy4tMJy.mjs                         50.08 kB │ gzip:  17.21 kB
+.output/server/_libs/supabase__phoenix.mjs                            50.54 kB │ gzip:  12.76 kB
+.output/server/_ssr/scout-hub-Dgb_moci.mjs                            51.02 kB │ gzip:  11.45 kB
+.output/server/_libs/pngjs.mjs                                        56.27 kB │ gzip:  11.69 kB
+.output/server/_ssr/spatial-MxKKdNiI.mjs                              57.78 kB │ gzip:  14.36 kB
+.output/server/_ssr/server-DdzwLEIV.mjs                               58.97 kB │ gzip:  15.35 kB
+.output/server/_ssr/land-intelligence-score-iffY5cYw.mjs              59.45 kB │ gzip:  15.87 kB
+.output/server/_libs/@radix-ui/react-dropdown-menu+[...].mjs          62.49 kB │ gzip:  12.39 kB
+.output/server/_ssr/passport-GZqJDcgO.mjs                             64.58 kB │ gzip:  15.59 kB
+.output/server/_libs/tanstack__query-core.mjs                         65.73 kB │ gzip:  13.89 kB
+.output/server/_libs/hast-util-to-jsx-runtime+[...].mjs               67.96 kB │ gzip:  17.37 kB
+.output/server/_libs/@radix-ui/react-dialog+[...].mjs                 70.17 kB │ gzip:  16.90 kB
+.output/server/_libs/mdast-util-to-hast+[...].mjs                     71.54 kB │ gzip:  15.01 kB
+.output/server/_ssr/pdf-architectural-drawings-BMVFvCdq.mjs           73.63 kB │ gzip:  20.94 kB
+.output/server/_libs/dompurify.mjs                                    74.30 kB │ gzip:  20.29 kB
+.output/server/_ssr/marketplace.index-ANUN5xzM.mjs                    74.91 kB │ gzip:  17.86 kB
+.output/server/_libs/react-markdown+[...].mjs                         78.22 kB │ gzip:  18.78 kB
+.output/server/_libs/supabase__realtime-js+unenv.mjs                  78.36 kB │ gzip:  20.05 kB
+.output/server/_libs/qrcode.mjs                                       78.37 kB │ gzip:  18.90 kB
+.output/server/_ssr/kenya-counties-xx4vioqM.mjs                       81.89 kB │ gzip:  20.63 kB
+.output/server/_libs/tailwind-merge.mjs                               85.65 kB │ gzip:  15.21 kB
+.output/server/_ssr/marketplace._id-BJvO455y.mjs                      88.57 kB │ gzip:  16.89 kB
+.output/server/index.mjs                                              89.30 kB │ gzip:  19.80 kB
+.output/server/_libs/lucide-react.mjs                                103.43 kB │ gzip:  18.84 kB
+.output/server/_libs/supabase__postgrest-js.mjs                      105.41 kB │ gzip:  21.66 kB
+.output/server/_ssr/routes-SmvSdxBs.mjs                              106.92 kB │ gzip:  25.26 kB
+.output/server/_ssr/router-C7LrT-vd.mjs                              107.56 kB │ gzip:  30.66 kB
+.output/server/_libs/@supabase/storage-js+[...].mjs                  119.50 kB │ gzip:  22.34 kB
+.output/server/_libs/fast-png+iobuffer+pako.mjs                      142.95 kB │ gzip:  32.94 kB
+.output/server/_ssr/project._id-Dwhu5iZj.mjs                         148.19 kB │ gzip:  31.00 kB
+.output/server/_libs/gsap.mjs                                        152.35 kB │ gzip:  40.80 kB
+.output/server/_ssr/intelligence-dashboard-B35hkc3g.mjs              170.54 kB │ gzip:  35.28 kB
+.output/server/_libs/mdast-util-from-markdown+[...].mjs              191.26 kB │ gzip:  36.41 kB
+.output/server/_ssr/title-deed-DzMJ3hMB.mjs                          233.85 kB │ gzip:  57.71 kB
+.output/server/_libs/leaflet.mjs                                     242.42 kB │ gzip:  54.53 kB
+.output/server/_ssr/site-viewer.internal-CkDwjI86.mjs                266.85 kB │ gzip:  78.79 kB
+.output/server/_libs/supabase__auth-js+tslib.mjs                     303.21 kB │ gzip:  60.60 kB
+.output/server/_libs/html2canvas.mjs                                 318.29 kB │ gzip:  63.04 kB
+.output/server/_libs/canvg+[...].mjs                                 323.80 kB │ gzip:  71.28 kB
+.output/server/_libs/framer-motion.mjs                               337.74 kB │ gzip:  88.32 kB
+.output/server/_ssr/three-gpu-pathtracer-E0diS8w8.mjs                348.62 kB │ gzip:  78.22 kB
+.output/server/_libs/node-fetch.mjs                                  374.16 kB │ gzip:  87.92 kB
+.output/server/_libs/jspdf.mjs                                       477.30 kB │ gzip: 124.30 kB
+.output/server/_libs/pdfjs-dist.mjs                                  582.13 kB │ gzip: 128.66 kB
+.output/server/_libs/@tanstack/react-router+[...].mjs                753.40 kB │ gzip: 159.65 kB
+.output/server/_libs/docx.mjs                                        792.54 kB │ gzip: 170.54 kB
+.output/server/_libs/@lovable.dev/mcp-js+[...].mjs                 1,341.79 kB │ gzip: 300.31 kB
+.output/server/_libs/three.mjs                                     1,868.38 kB │ gzip: 384.68 kB
+.output/server/_libs/echarts+tslib+zrender.mjs                     2,676.04 kB │ gzip: 637.80 kB
+
+[32m✓ built in 2.44s[39m
+[info] [nitro] Using auto generated worker name: `davidglobpay-halisia-ai-fd0d9ed9`
+[info] Generated [36m.output/server/wrangler.json[39m
+[info] Generated [36m.wrangler/deploy/config.json[39m
+[info] Generated [36m.output/public/_headers[39m
+[info] Generated [36m.output/nitro.json[39m
+[success] [nitro] You can preview this build using `npx vite preview`
+[success] [nitro] You can deploy this build using `npx nitro deploy --prebuilt`
+exit 0
