@@ -1215,7 +1215,7 @@ export function codeChecks(o: DrawingSetInput): CodeCheck[] {
     const sched = openingSchedule(m.walls).filter((q) => q.kind === "window");
     for (const q of sched) {
       const head = q.sill + q.height - m.floor;
-      push({ para: "165(2)(b)", rule: "Top of window above floor", item: `Window ${q.mark}`, required: ">= 2.10 m", found: `${f2(head)} m`, ok: head >= 2.1 - 1e-6 });
+      push({ para: "165(2)(b)", rule: "Top of window above floor", item: `Window ${q.mark}`, required: ">= 2.10 m", found: `${f2(head)} m above finished floor`, ok: head >= 2.1 - 1e-6 });
     }
   }
   return out;
