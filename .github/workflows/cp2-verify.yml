@@ -1,0 +1,49 @@
+name: cp-verify
+on:
+  push:
+    branches: [claude/cp2-verify-20261230]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - name: Format the changed files
+        run: |
+          mkdir -p out/fmt out/logs
+          FILES="src/lib/dxf-writer.ts src/lib/dxf-architectural-drawings.ts tests/unit/dxf-architectural-drawings.test.ts src/components/halisia/model-lab/site/site-viewer.internal.tsx src/lib/pdf-architectural-drawings.ts"
+          bunx prettier --write $FILES
+          for f in $FILES; do mkdir -p out/fmt/$(dirname $f); cp $f out/fmt/$f; done
+      - name: Lint
+        continue-on-error: true
+        run: bunx eslint src/lib/dxf-writer.ts src/lib/dxf-architectural-drawings.ts tests/unit/dxf-architectural-drawings.test.ts src/components/halisia/model-lab/site/site-viewer.internal.tsx src/lib/pdf-architectural-drawings.ts --max-warnings=0 2>&1 | tee out/logs/lint.txt
+      - name: Typecheck
+        continue-on-error: true
+        run: bun run typecheck 2>&1 | tee out/logs/typecheck.txt
+      - name: Unit tests
+        continue-on-error: true
+        run: bunx vitest run tests/unit/dxf-architectural-drawings.test.ts tests/unit/pdf-architectural-drawings.test.ts 2>&1 | tee out/logs/vitest.txt
+      - name: Generate fixture DXFs
+        continue-on-error: true
+        run: bunx vitest run tests/unit/zz-dxf-gen.test.ts 2>&1 | tee out/logs/gen.txt
+      - name: Open with ezdxf and render sheets
+        continue-on-error: true
+        run: |
+          pip install -q ezdxf matplotlib
+          python tests/capture/dxf_check.py || true 2>&1 | tee out/logs/ezdxf.txt
+      - name: Build (production)
+        continue-on-error: true
+        run: bunx vite build --mode production > out/logs/build.txt 2>&1; echo "exit $?" >> out/logs/build.txt; tail -5 out/logs/build.txt
+      - name: Publish results
+        run: |
+          cd out
+          git init -q && git checkout -q -b out
+          git config user.email "ci@example.invalid" && git config user.name "ci"
+          git add -A && git commit -qm "cp verify ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:claude/cp2-out-${{ github.run_id }}
