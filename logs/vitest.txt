@@ -1,0 +1,11 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.10 [39m[90m/home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9[39m
+
+ [32m✓[39m tests/unit/pdf-architectural-drawings.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 199[2mms[22m[39m
+ [32m✓[39m tests/unit/dxf-architectural-drawings.test.ts [2m([22m[2m38 tests[22m[2m)[22m[32m 294[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m49 passed[39m[22m[90m (49)[39m
+[2m   Start at [22m 03:09:42
+[2m   Duration [22m 1.88s[2m (transform 387ms, setup 150ms, import 903ms, tests 493ms, environment 1.32s)[22m
+
