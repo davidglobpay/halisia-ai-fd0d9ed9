@@ -1,0 +1,10 @@
+
+/home/runner/work/halisia-ai-fd0d9ed9/halisia-ai-fd0d9ed9/tests/unit/zz-dxf-gen.test.ts
+   3:9   error  Replace `·architectBrief,·buildDrawingDxf,·drawingChecks,·drawingQuantities·` with `⏎··architectBrief,⏎··buildDrawingDxf,⏎··drawingChecks,⏎··drawingQuantities,⏎`                                                                                                                                                                                                                                                                              prettier/prettier
+  21:16  error  Replace `·widthM:·15.24,·depthM:·30.48,·rotationDeg:·k·===·"c40"·?·20·:·0,·houseX:·0,·houseZ:·-3,·houseRotationDeg:·k·===·"c40"·?·20·:·0` with `⏎··········widthM:·15.24,⏎··········depthM:·30.48,⏎··········rotationDeg:·k·===·"c40"·?·20·:·0,⏎··········houseX:·0,⏎··········houseZ:·-3,⏎··········houseRotationDeg:·k·===·"c40"·?·20·:·0,⏎·······`                                                                                          prettier/prettier
+  24:19  error  Replace ``out/dxf/${k}-brief.txt`,·architectBrief({·...o,·plot:·{·widthM:·15.24,·depthM:·30.48,·rotationDeg:·0,·houseX:·0,·houseZ:·-3,·houseRotationDeg:·0·}·})` with `⏎······`out/dxf/${k}-brief.txt`,⏎······architectBrief({⏎········...o,⏎········plot:·{⏎··········widthM:·15.24,⏎··········depthM:·30.48,⏎··········rotationDeg:·0,⏎··········houseX:·0,⏎··········houseZ:·-3,⏎··········houseRotationDeg:·0,⏎········},⏎······}),⏎····`  prettier/prettier
+  25:19  error  Replace ``out/dxf/${k}.json`,·JSON.stringify({·checks:·drawingChecks(o),·q:·drawingQuantities(o)·},·null,·1)` with `⏎······`out/dxf/${k}.json`,⏎······JSON.stringify({·checks:·drawingChecks(o),·q:·drawingQuantities(o)·},·null,·1),⏎····`                                                                                                                                                                                                    prettier/prettier
+
+✖ 4 problems (4 errors, 0 warnings)
+  4 errors and 0 warnings potentially fixable with the `--fix` option.
+

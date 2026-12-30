@@ -1,0 +1,12 @@
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+Ignoring fixed x limits to fulfill fixed data aspect with adjustable data limits.
+m3gable.dxf version AC1009 errors 0 fixes 0 layers 24 blocks ['HAL-DOOR', 'HAL-WINDOW', 'HAL-NORTH'] {'POLYLINE': 144, 'LINE': 293, 'TEXT': 693, 'INSERT': 17, 'CIRCLE': 29}
+TOTAL_ERRORS 0

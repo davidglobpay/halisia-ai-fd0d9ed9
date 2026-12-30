@@ -1,0 +1,3 @@
+$ tsgo --noEmit
+src/lib/dxf-architectural-drawings.ts(1389,72): error TS2345: Argument of type 'string' is not assignable to parameter of type '{ name: string; }'.
+error: script "typecheck" exited with code 1
