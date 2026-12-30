@@ -39,6 +39,9 @@ import {
   type ScheduleItem,
 } from "@/lib/pdf-architectural-drawings";
 import { DxfDocument, type DxfEntities, type TextAlign } from "@/lib/dxf-writer";
+import type { PlotOnSite } from "@/components/halisia/model-lab/site/site-params";
+
+export type { PlotOnSite };
 
 type Pt = [number, number];
 
@@ -65,6 +68,7 @@ export const LAYERS = [
   { name: "A-SCHD", color: 7, desc: "Schedules and quantity tables" },
   { name: "A-FNDN", color: 34, lineType: "HIDDEN", desc: "Footings, pads and ground beams" },
   { name: "A-SECT-FILL", color: 8, desc: "Slab, hardcore and fill in sections" },
+  { name: "C-PLOT", color: 3, lineType: "DASHED", desc: "Plot outline from Plot Planner (not a survey)" },
   { name: "A-TTLB", color: 7, desc: "Sheet frames and title blocks" },
 ] as const;
 
@@ -92,7 +96,22 @@ export const SHEETS = [
   { no: "A-401", title: "Foundation plan" },
   { no: "A-601", title: "Door, window and room schedules; quantities" },
   { no: "A-602", title: "Indicative building code checks" },
+  { no: "A-603", title: "Review notes and sign-off for the architect" },
 ] as const;
+
+/** Added after A-102 when the house comes with its plot from Plot Planner. */
+export const SITE_SHEET = { no: "A-103", title: "Site plan: the house on its plot" } as const;
+
+type SheetDef = { no: string; title: string };
+
+export type DxfDrawingInput = DrawingSetInput & { plot?: PlotOnSite | null };
+
+/** The sheets this drawing set holds, in order. */
+export function sheetList(o: DxfDrawingInput): SheetDef[] {
+  const out: SheetDef[] = [...SHEETS];
+  if (o.plot) out.splice(3, 0, SITE_SHEET);
+  return out;
+}
 
 const LIMIT = [
   "CONCEPT DRAFT - NOT FOR CONSTRUCTION",
@@ -122,6 +141,7 @@ function frame(
   title: string,
   o: DrawingSetInput,
   index: number,
+  count: number,
 ): Sheet {
   const e = doc.model;
   const oy = 0;
@@ -163,7 +183,7 @@ function frame(
   text(T, "SHEET", tx + 5, y, 2);
   y -= 9;
   text(T, no, tx + 5, y, 7);
-  text(T, `${index + 1} of ${SHEETS.length}`, W - M - 5, y, 2.5, "right");
+  text(T, `${index + 1} of ${count}`, W - M - 5, y, 2.5, "right");
   y -= 7;
   text(T, title, tx + 5, y, 3);
   y -= 6;
@@ -765,7 +785,7 @@ const NOT_CHECKED = [
 
 /* ------------------------------------------------------- cover, schedules */
 
-function sheetCover(sh: Sheet, o: DrawingSetInput, checks: DrawingCheck[], code: CodeCheck[]) {
+function sheetCover(sh: Sheet, o: DxfDrawingInput, checks: DrawingCheck[], code: CodeCheck[]) {
   const t = sh.text;
   let y = AREA.y + AREA.h - 8;
   t("A-ANNO-NOTE", "CONCEPT DRAWING SET (EDITABLE CAD)", AREA.x, y, 6);
@@ -786,7 +806,7 @@ function sheetCover(sh: Sheet, o: DrawingSetInput, checks: DrawingCheck[], code:
   y -= 12;
   t("A-ANNO-NOTE", "SHEETS", AREA.x, y, 3.4);
   y -= 6;
-  for (const q of SHEETS) {
+  for (const q of sheetList(o)) {
     t("A-ANNO-NOTE", `${q.no}   ${q.title}`, AREA.x + 4, y, 2.6);
     y -= 4.6;
   }
@@ -1343,7 +1363,372 @@ function sheetCode(sh: Sheet, code: CodeCheck[]) {
 /* ------------------------------------------------------------------ main */
 
 /** Build the editable drawing set as DXF text (AutoCAD R12, millimetres). */
-export function buildDrawingDxf(o: DrawingSetInput): string {
+/* ------------------------------------------------------------ site plan */
+
+type XZ = { x: number; z: number };
+
+/** Same rotation sense as Plot Planner's placements. */
+function turn(q: XZ, deg: number): XZ {
+  const a = (deg * Math.PI) / 180;
+  const c = Math.cos(a);
+  const sn = Math.sin(a);
+  return { x: q.x * c - q.z * sn, z: q.x * sn + q.z * c };
+}
+
+/** The footprint pieces drawn on the site plan, house-local metres. */
+function siteFootprint(m: Model, o: DrawingSetInput): PlanRect[] {
+  const ground = o.outlines.filter((r) => r.level === 0);
+  const base: PlanRect[] = ground.length
+    ? ground
+    : [{ x0: -m.L / 2, x1: m.L / 2, z0: -m.W / 2, z1: m.W / 2, level: 0 }];
+  const outside = o.rooms.filter((r) => r.level === 0 && isOutsideRoom(r.name));
+  return [...base, ...outside];
+}
+
+export type SiteGaps = {
+  /** Smallest gap from the house to each plot edge, metres (negative: crosses it). */
+  front: number;
+  back: number;
+  left: number;
+  right: number;
+  inside: boolean;
+  /** Footprint area over plot area, per cent (outside stairs excluded). */
+  coveragePct: number;
+  plotAreaM2: number;
+};
+
+type EdgeName = "front" | "back" | "left" | "right";
+
+/** Plot-local corner of the house nearest each edge, and the gap there. */
+function nearestToEdges(m: Model, o: DrawingSetInput, plot: PlotOnSite) {
+  const hw = plot.widthM / 2;
+  const hd = plot.depthM / 2;
+  const corners: XZ[] = [];
+  for (const r of siteFootprint(m, o))
+    for (const [x, z] of [
+      [r.x0, r.z0],
+      [r.x1, r.z0],
+      [r.x1, r.z1],
+      [r.x0, r.z1],
+    ]) {
+      const w = turn({ x, z }, plot.houseRotationDeg);
+      corners.push(turn({ x: w.x + plot.houseX, z: w.z + plot.houseZ }, -plot.rotationDeg));
+    }
+  const gapOf: Record<EdgeName, (q: XZ) => number> = {
+    front: (q) => q.z + hd,
+    back: (q) => hd - q.z,
+    left: (q) => q.x + hw,
+    right: (q) => hw - q.x,
+  };
+  const out = {} as Record<EdgeName, { gap: number; at: XZ }>;
+  for (const k of Object.keys(gapOf) as EdgeName[]) {
+    let best = corners[0];
+    for (const q of corners) if (gapOf[k](q) < gapOf[k](best)) best = q;
+    out[k] = { gap: gapOf[k](best), at: best };
+  }
+  return out;
+}
+
+/** Gaps between the drawn house and the plot edges, for the site plan sheet. */
+export function siteGaps(o: DxfDrawingInput): SiteGaps | null {
+  const plot = o.plot;
+  if (!plot) return null;
+  const m = model(o);
+  const n = nearestToEdges(m, o, plot);
+  const r1 = (v: number) => Math.round(v * 10) / 10;
+  const foot = siteFootprint(m, o)
+    .filter((r) => !("name" in r))
+    .reduce((a, r) => a + (r.x1 - r.x0) * (r.z1 - r.z0), 0);
+  const plotAreaM2 = plot.widthM * plot.depthM;
+  const g = { front: r1(n.front.gap), back: r1(n.back.gap), left: r1(n.left.gap), right: r1(n.right.gap) };
+  return {
+    ...g,
+    inside: Math.min(g.front, g.back, g.left, g.right) >= 0,
+    coveragePct: Math.round((foot / plotAreaM2) * 1000) / 10,
+    plotAreaM2: Math.round(plotAreaM2 * 10) / 10,
+  };
+}
+
+/** Paper size of the site plan view, metres, for choosing its scale. */
+function siteSpan(m: Model, o: DrawingSetInput, plot: PlotOnSite) {
+  const pts: XZ[] = [];
+  const hw = plot.widthM / 2;
+  const hd = plot.depthM / 2;
+  for (const [x, z] of [
+    [-hw, -hd],
+    [hw, -hd],
+    [hw, hd],
+    [-hw, hd],
+  ])
+    pts.push(turn({ x, z }, plot.rotationDeg));
+  for (const r of siteFootprint(m, o))
+    for (const [x, z] of [
+      [r.x0, r.z0],
+      [r.x1, r.z1],
+      [r.x0, r.z1],
+      [r.x1, r.z0],
+    ]) {
+      const w = turn({ x, z }, plot.houseRotationDeg);
+      pts.push({ x: w.x + plot.houseX, z: w.z + plot.houseZ });
+    }
+  const xs = pts.map((q) => q.x);
+  const zs = pts.map((q) => q.z);
+  return {
+    minX: Math.min(...xs),
+    maxX: Math.max(...xs),
+    minZ: Math.min(...zs),
+    maxZ: Math.max(...zs),
+  };
+}
+
+const SITE_NOTES = [
+  "The plot outline is drawn from the size chosen in Plot Planner around the selected map point,",
+  "not from a survey or the land registry. No legal boundary, beacon or title is shown.",
+  "Gaps are measured on this drawing from the nearest corner of the house to each plot edge.",
+  "Check the county's building lines (setbacks), plot coverage and plot ratio before relying on them.",
+];
+
+function sheetSite(sh: Sheet, m: Model, o: DxfDrawingInput) {
+  const plot = o.plot;
+  if (!plot) return;
+  const { e, s, p, text } = sh;
+  const span = siteSpan(m, o, plot);
+  const notesH = 38;
+  const cx = AREA.x + AREA.w / 2;
+  const cy = AREA.y + notesH + (AREA.h - notesH) / 2;
+  const midX = (span.minX + span.maxX) / 2;
+  const midZ = (span.minZ + span.maxZ) / 2;
+  // Plot-centred world metres (x east, z south) to model millimetres, north up.
+  const P = (q: XZ): Pt => {
+    const c = p(cx, cy);
+    return [c[0] + mm(q.x - midX), c[1] - mm(q.z - midZ)];
+  };
+  const fromPlot = (q: XZ) => P(turn(q, plot.rotationDeg));
+  const fromHouse = (x: number, z: number) => {
+    const w = turn({ x, z }, plot.houseRotationDeg);
+    return P({ x: w.x + plot.houseX, z: w.z + plot.houseZ });
+  };
+  const hw = plot.widthM / 2;
+  const hd = plot.depthM / 2;
+  // Plot outline, and the road side (front) marked outside it.
+  const pc: XZ[] = [
+    { x: -hw, z: -hd },
+    { x: hw, z: -hd },
+    { x: hw, z: hd },
+    { x: -hw, z: hd },
+  ];
+  e.polyline("C-PLOT", pc.map(fromPlot), true);
+  const road = 1.2;
+  e.line("C-PLOT", fromPlot({ x: -hw, z: -hd - road }), fromPlot({ x: hw, z: -hd - road }));
+  const ra = fromPlot({ x: -hw, z: -hd });
+  const rb = fromPlot({ x: hw, z: -hd });
+  const ang = (Math.atan2(rb[1] - ra[1], rb[0] - ra[0]) * 180) / Math.PI;
+  const upright = ang > 90 || ang < -90 ? ang + 180 : ang;
+  e.text(
+    "A-ANNO-NOTE",
+    "ROAD SIDE (FRONT, AS SET IN PLOT PLANNER)",
+    fromPlot({ x: 0, z: -hd - road - 1.2 }),
+    2.4 * s,
+    "center",
+    Math.round(upright * 10) / 10,
+  );
+  const wl = fromPlot({ x: 0, z: hd + 1.2 });
+  e.text("A-ANNO-NOTE", `PLOT ${plot.widthM.toFixed(1)} x ${plot.depthM.toFixed(1)} m (CHOSEN, NOT SURVEYED)`, wl, 2.4 * s, "center");
+
+  // The house footprint.
+  for (const r of siteFootprint(m, o)) {
+    const layer = "name" in r ? "A-WALL-INT" : "A-WALL-EXT";
+    e.polyline(
+      layer,
+      [
+        fromHouse(r.x0, r.z0),
+        fromHouse(r.x1, r.z0),
+        fromHouse(r.x1, r.z1),
+        fromHouse(r.x0, r.z1),
+      ],
+      true,
+    );
+  }
+  const hc = fromHouse(0, 0);
+  e.text("A-AREA-IDEN", "HOUSE", [hc[0], hc[1] + 1.2 * s], 3 * s, "center");
+  e.text(
+    "A-AREA-IDEN",
+    `${m.L.toFixed(1)} x ${m.W.toFixed(1)} m`,
+    [hc[0], hc[1] - 3 * s],
+    2.2 * s,
+    "center",
+  );
+
+  // Gap from the nearest corner to each edge, square to that edge.
+  const n = nearestToEdges(m, o, plot);
+  const foot: Record<EdgeName, (q: XZ) => XZ> = {
+    front: (q) => ({ x: q.x, z: -hd }),
+    back: (q) => ({ x: q.x, z: hd }),
+    left: (q) => ({ x: -hw, z: q.z }),
+    right: (q) => ({ x: hw, z: q.z }),
+  };
+  const tick = 1.2 * s;
+  for (const k of Object.keys(foot) as EdgeName[]) {
+    const a = fromPlot(n[k].at);
+    const b = fromPlot(foot[k](n[k].at));
+    e.line("A-ANNO-DIMS", a, b);
+    for (const q of [a, b]) e.line("A-ANNO-DIMS", [q[0] - tick, q[1] - tick], [q[0] + tick, q[1] + tick]);
+    const mid: Pt = [(a[0] + b[0]) / 2 + 1.5 * s, (a[1] + b[1]) / 2 + 1.5 * s];
+    e.text("A-ANNO-DIMS", `${k.toUpperCase()} ${n[k].gap.toFixed(1)} m`, mid, 2.2 * s, "left");
+  }
+
+  e.insert("A-ANNO-NOTE", "HAL-NORTH", p(AREA.x + AREA.w - 10, AREA.y + AREA.h - 14), 14 * s, 14 * s);
+  viewTitle(sh, "1", "Site plan", AREA.x + 2, AREA.y + notesH - 6);
+
+  const g = siteGaps(o);
+  let y = AREA.y + notesH - 16;
+  if (g) {
+    text(
+      "A-ANNO-NOTE",
+      `Plot ${g.plotAreaM2} m2; the house covers ${g.coveragePct}% of it. Gaps: front ${g.front.toFixed(1)} m, back ${g.back.toFixed(1)} m, left ${g.left.toFixed(1)} m, right ${g.right.toFixed(1)} m.${g.inside ? "" : " THE HOUSE CROSSES THE PLOT EDGE."}`,
+      AREA.x + 2,
+      y,
+      2.3,
+    );
+    y -= 4.4;
+  }
+  for (const l of SITE_NOTES) {
+    text("A-ANNO-NOTE", l, AREA.x + 2, y, 2.1);
+    y -= 3.8;
+  }
+}
+
+/* ------------------------------------------------- architect hand-off */
+
+/** What the drawing set leaves to licensed professionals. */
+export const NOT_COVERED = [
+  "Boundary and topographic survey of the actual plot (licensed surveyor).",
+  "Soil investigation, and structural design and calculations (registered engineer).",
+  "Water, drainage or septic, electrical and fire safety design.",
+  "Full National Building Code 2024 check, including stairs, access and fire escape.",
+  "County planning and building plan approval, and any NCA or NEMA steps that apply.",
+] as const;
+
+export const REVIEW_ITEMS = [
+  "Room layout, sizes and heights",
+  "Doors, windows, light and ventilation",
+  "Items flagged BELOW on sheet A-602",
+  "Site plan against the survey and county building lines",
+  "Foundation and structure, with the engineer",
+  "Roof, services and finishes",
+] as const;
+
+/**
+ * A plain-text brief to send to an architect with the DXF: what the set is,
+ * what it assumes, what it flags and what it leaves out. Built from the
+ * drawing only; nothing is generated by an AI model.
+ */
+export function architectBrief(o: DxfDrawingInput): string {
+  const q = drawingQuantities(o);
+  const code = codeChecks(o);
+  const t = codeTally(code);
+  const g = siteGaps(o);
+  const lines = [
+    `Concept house for review: ${o.title}`,
+    o.place ? `Site point: ${o.place} (map point, not a surveyed position)` : null,
+    `Drawn ${o.issued} by HALISIA from its 3D concept house. Concept draft, not for construction.`,
+    "",
+    "What I am sending",
+    `- Editable CAD drawings (DXF, millimetres, ${sheetList(o).length} A3 sheets on named layers): ${sheetList(o)
+      .map((s) => s.no)
+      .join(", ")}.`,
+    `- Floor area about ${q.floorAreaM2.toFixed(1)} m2; ${q.doors} doors, ${q.windows} windows; wall height ${q.wallHeightM.toFixed(2)} m.`,
+    `- Suggested foundation: ${o.foundation.name}.`,
+    g && o.plot
+      ? `- Plot ${o.plot.widthM.toFixed(1)} x ${o.plot.depthM.toFixed(1)} m as chosen in Plot Planner (not surveyed). Gaps to the edges: front ${g.front.toFixed(1)} m, back ${g.back.toFixed(1)} m, left ${g.left.toFixed(1)} m, right ${g.right.toFixed(1)} m; coverage ${g.coveragePct}%.`
+      : null,
+    "",
+    `Indicative National Building Code 2024 checks (sheet A-602): ${t.meets} meet, ${t.below} below, ${t.notAssessed} not assessed.`,
+    ...code
+      .filter((c) => c.status === "below")
+      .map((c) => `- Below: ${c.item}, para. ${c.para} ${c.rule}: needs ${c.required}, drawn ${c.found}.`),
+    "",
+    "Not covered, please advise",
+    ...NOT_COVERED.map((l) => `- ${l}`),
+    "",
+    "Please review",
+    ...REVIEW_ITEMS.map((l) => `- ${l}`),
+    "",
+    "Sheet A-603 has space for your comments and sign-off.",
+  ];
+  return lines.filter((l): l is string => l !== null).join("\n");
+}
+
+function sheetReview(sh: Sheet, o: DxfDrawingInput, code: CodeCheck[]) {
+  const { e, p, text } = sh;
+  let y = AREA.y + AREA.h - 6;
+  text("A-ANNO-NOTE", "REVIEW NOTES FOR THE ARCHITECT", AREA.x, y, 3.6);
+  y -= 6;
+  for (const l of [
+    "This set was drawn by software from a 3D concept house. It shows a layout, sizes and a foundation suggestion",
+    "to start a design from. It is not a design, a survey or an approval, and is not for construction.",
+  ]) {
+    text("A-ANNO-NOTE", l, AREA.x, y, 2.3);
+    y -= 4.2;
+  }
+  y -= 3;
+  const below = code.filter((c) => c.status === "below");
+  text("A-ANNO-NOTE", `FLAGGED ON SHEET A-602 (${below.length})`, AREA.x, y, 2.8);
+  y -= 5;
+  for (const c of below.slice(0, 8)) {
+    text("A-ANNO-NOTE", `- ${c.item}: ${c.rule} (para. ${c.para}) needs ${c.required}, drawn ${c.found}`, AREA.x + 2, y, 2.1);
+    y -= 3.8;
+  }
+  if (below.length > 8) {
+    text("A-ANNO-NOTE", `- and ${below.length - 8} more on sheet A-602`, AREA.x + 2, y, 2.1);
+    y -= 3.8;
+  }
+  if (!below.length) {
+    text("A-ANNO-NOTE", "- None of the indicative checks read below the Code figures.", AREA.x + 2, y, 2.1);
+    y -= 3.8;
+  }
+  y -= 3;
+  text("A-ANNO-NOTE", "NOT COVERED BY THIS SET", AREA.x, y, 2.8);
+  y -= 5;
+  for (const l of NOT_COVERED) {
+    text("A-ANNO-NOTE", `- ${l}`, AREA.x + 2, y, 2.1);
+    y -= 3.8;
+  }
+  if (!o.plot) {
+    text("A-ANNO-NOTE", "- Site plan: open the house from Plot Planner to add one.", AREA.x + 2, y, 2.1);
+    y -= 3.8;
+  }
+  y -= 3;
+  text("A-ANNO-NOTE", "REVIEW CHECKLIST", AREA.x, y, 2.8);
+  y -= 5;
+  const box = 3;
+  for (const l of REVIEW_ITEMS) {
+    e.rect("A-SCHD", ...p(AREA.x + 2, y - 0.6), ...p(AREA.x + 2 + box, y - 0.6 + box));
+    text("A-ANNO-NOTE", l, AREA.x + 8, y, 2.2);
+    text("A-ANNO-NOTE", "Notes:", AREA.x + 110, y, 2.2);
+    e.line("A-SCHD", p(AREA.x + 122, y - 0.6), p(AREA.x + AREA.w, y - 0.6));
+    y -= 5.4;
+  }
+  // Sign-off panel along the bottom.
+  const top = AREA.y + 34;
+  e.rect("A-SCHD", ...p(AREA.x, AREA.y), ...p(AREA.x + AREA.w, top));
+  text("A-ANNO-NOTE", "ARCHITECT'S REVIEW", AREA.x + 3, top - 5, 2.8);
+  const fields = [
+    "Reviewed by",
+    "Registration no. (BORAQS)",
+    "Date",
+    "Result: [ ] proceed to design   [ ] revise   [ ] not suitable",
+  ];
+  let fy = top - 11;
+  for (const f of fields) {
+    text("A-ANNO-NOTE", f, AREA.x + 3, fy, 2.2);
+    if (!f.startsWith("Result")) e.line("A-SCHD", p(AREA.x + 48, fy - 0.6), p(AREA.x + 150, fy - 0.6));
+    fy -= 6;
+  }
+  text("A-ANNO-NOTE", "Comments", AREA.x + 158, top - 11, 2.2);
+}
+
+export function buildDrawingDxf(o: DxfDrawingInput): string {
   const m = model(o);
   const doc = new DxfDocument();
   for (const l of LAYERS)
@@ -1365,22 +1750,33 @@ export function buildDrawingDxf(o: DrawingSetInput): string {
   const sSect = Math.max(dxfScale(Math.max(m.L, m.W) + 9, 2 * deep + 8), sPlan);
   const sFound = dxfScale(planW, planH + 6);
   const code = codeChecks(o);
-  const scales = [sPlan, sPlan, sRoof, sElev, sElev, sSect, sFound, sPlan, sPlan];
+  const sSite = o.plot
+    ? (() => {
+        const sp = siteSpan(m, o, o.plot);
+        return dxfScale(sp.maxX - sp.minX + 8, sp.maxZ - sp.minZ + 6, AREA.w, AREA.h - 38);
+      })()
+    : sPlan;
+  const parts: Array<[SheetDef, number, (sh: Sheet) => void]> = [
+    [SHEETS[0], sPlan, (sh) => sheetCover(sh, o, drawingChecks(o), code)],
+    [SHEETS[1], sPlan, (sh) => sheetPlan(sh, m, o)],
+    [SHEETS[2], sRoof, (sh) => sheetRoof(sh, m, o)],
+    ...(o.plot
+      ? [[SITE_SHEET, sSite, (sh: Sheet) => sheetSite(sh, m, o)] as [SheetDef, number, (sh: Sheet) => void]]
+      : []),
+    [SHEETS[3], sElev, (sh) => sheetElevations(sh, m, o, ["south", "north"])],
+    [SHEETS[4], sElev, (sh) => sheetElevations(sh, m, o, ["east", "west"])],
+    [SHEETS[5], sSect, (sh) => sheetSections(sh, m, o)],
+    [SHEETS[6], sFound, (sh) => sheetFoundation(sh, m, o)],
+    [SHEETS[7], sPlan, (sh) => sheetSchedules(sh, m, o)],
+    [SHEETS[8], sPlan, (sh) => sheetCode(sh, code)],
+    [SHEETS[9], sPlan, (sh) => sheetReview(sh, o, code)],
+  ];
   const gap = 50; // paper mm between sheets
   let ox = 0;
-  const sheets = SHEETS.map((q, i) => {
-    const sh = frame(doc, ox, scales[i], q.no, q.title, o, i);
-    ox += (PAPER.w + gap) * scales[i];
-    return sh;
+  parts.forEach(([q, sc, draw], i) => {
+    const sh = frame(doc, ox, sc, q.no, q.title, o, i, parts.length);
+    ox += (PAPER.w + gap) * sc;
+    draw(sh);
   });
-  sheetCover(sheets[0], o, drawingChecks(o), code);
-  sheetPlan(sheets[1], m, o);
-  sheetRoof(sheets[2], m, o);
-  sheetElevations(sheets[3], m, o, ["south", "north"]);
-  sheetElevations(sheets[4], m, o, ["east", "west"]);
-  sheetSections(sheets[5], m, o);
-  sheetFoundation(sheets[6], m, o);
-  sheetSchedules(sheets[7], m, o);
-  sheetCode(sheets[8], code);
   return doc.toString();
 }

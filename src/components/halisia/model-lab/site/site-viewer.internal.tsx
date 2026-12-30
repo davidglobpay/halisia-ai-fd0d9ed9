@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
@@ -1424,41 +1425,46 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
 
   const [dxfState, setDxfState] = useState<"idle" | "busy" | "done">("idle");
   const [codeTallyMsg, setCodeTallyMsg] = useState<string | null>(null);
-  const saveDxf = useCallback(async () => {
+  const drawingInput = useCallback(() => {
     const e = eng.current;
-    if (!e?.built || !e.plan) return;
+    if (!e?.built || !e.plan) return null;
+    const h = e.built;
+    return {
+      title: `${typologyName(params.typology)} · ${structureLabel(params.structure)}${
+        h.levels > 1 ? " (stacked two high)" : ""
+      }`,
+      place:
+        params.lat !== null && params.lng !== null
+          ? `${params.lat.toFixed(6)}, ${params.lng.toFixed(6)}`
+          : null,
+      issued: new Date().toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }),
+      structure: h.structure,
+      lengthM: h.lengthM,
+      widthM: h.widthM,
+      heightM: h.heightM,
+      levels: h.levels,
+      units: h.units,
+      rooms: h.rooms,
+      outlines: h.outlines,
+      drawing: h.drawing,
+      style: h.style,
+      foundation: e.plan,
+      dropM: e.dropM,
+      plot: params.plot,
+    };
+  }, [params]);
+  const saveDxf = useCallback(async () => {
+    const input = drawingInput();
+    if (!input) return;
     setDxfState("busy");
     setFileError(null);
     try {
-      const h = e.built;
       const { buildDrawingDxf, codeChecks, codeTally } =
         await import("@/lib/dxf-architectural-drawings");
-      const input = {
-        title: `${typologyName(params.typology)} · ${structureLabel(params.structure)}${
-          h.levels > 1 ? " (stacked two high)" : ""
-        }`,
-        place:
-          params.lat !== null && params.lng !== null
-            ? `${params.lat.toFixed(6)}, ${params.lng.toFixed(6)}`
-            : null,
-        issued: new Date().toLocaleDateString("en-GB", {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-        }),
-        structure: h.structure,
-        lengthM: h.lengthM,
-        widthM: h.widthM,
-        heightM: h.heightM,
-        levels: h.levels,
-        units: h.units,
-        rooms: h.rooms,
-        outlines: h.outlines,
-        drawing: h.drawing,
-        style: h.style,
-        foundation: e.plan,
-        dropM: e.dropM,
-      };
       const dxf = buildDrawingDxf(input);
       const t = codeTally(codeChecks(input));
       deliverBlob(new Blob([dxf], { type: "application/dxf" }), `${fileBase}-drawings.dxf`);
@@ -1472,7 +1478,24 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
         `The CAD drawings could not be made: ${(err as Error)?.message ?? "unknown error"}`,
       );
     }
-  }, [fileBase, params]);
+  }, [drawingInput, fileBase]);
+  const [briefState, setBriefState] = useState<"idle" | "done">("idle");
+  const saveBrief = useCallback(async () => {
+    const input = drawingInput();
+    if (!input) return;
+    setFileError(null);
+    try {
+      const { architectBrief } = await import("@/lib/dxf-architectural-drawings");
+      const brief = architectBrief(input);
+      deliverBlob(
+        new Blob([brief.replace(/\n/g, "\r\n")], { type: "text/plain" }),
+        `${fileBase}-architect-brief.txt`,
+      );
+      setBriefState("done");
+    } catch (err) {
+      setFileError(`The brief could not be made: ${(err as Error)?.message ?? "unknown error"}`);
+    }
+  }, [drawingInput, fileBase]);
 
   const savePack = useCallback(async () => {
     const e = eng.current;
@@ -2009,11 +2032,49 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
       <p className="text-xs text-muted-foreground">
         The site pack has three views, a measured floor plan, the foundation suggestion and the cost
         from the price database. The GLB opens in Windows 3D Viewer, Blender, SketchUp or online GLB
-        viewers. The DXF is the same drawing set as editable CAD (plan, roof, four elevations,
-        sections, foundation plan, schedules, quantities and indicative building code checks on
-        named layers) for AutoCAD, BricsCAD, LibreCAD, QCAD or FreeCAD: a concept draft for your
-        architect, not approved plans.
+        viewers. The DXF is the same drawing set as editable CAD (plan, roof,
+        {params.plot ? " site plan on your plot," : ""} four elevations, sections, foundation plan,
+        schedules, quantities, indicative building code checks and a review sheet for your
+        architect, on named layers) for AutoCAD, BricsCAD, LibreCAD, QCAD or FreeCAD: a concept
+        draft for your architect, not approved plans.
+        {params.plot
+          ? ""
+          : " Open this house from Plot Planner to add a site plan with the gaps to your plot edges."}
       </p>
+      <div
+        className="rounded-md border border-border p-3 text-xs"
+        data-testid="site-architect-handoff"
+      >
+        <p className="font-medium">Ask an architect to review it</p>
+        <p className="mt-1 text-muted-foreground">
+          Send the DXF with the brief: it lists what the drawings show, the items the code checks
+          flag, and what they leave to a surveyor, engineer and the county. Sheet A-603 has a
+          checklist and space for the architect&apos;s sign-off.
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <KitButton
+            size="sm"
+            onClick={() => void saveBrief()}
+            disabled={!info}
+            data-testid="site-architect-brief"
+          >
+            Brief for an architect (text)
+          </KitButton>
+          <Link
+            to="/connections"
+            search={{ category: "architect" }}
+            className="underline"
+            data-testid="site-find-architect"
+          >
+            Find an architect in Connections
+          </Link>
+        </div>
+        {briefState === "done" && (
+          <p role="status" className="mt-2" data-testid="site-architect-brief-done">
+            Brief saved. Send it with the .dxf file to the architect you choose.
+          </p>
+        )}
+      </div>
       {dxfState === "done" && (
         <p role="status" className="text-xs" data-testid="site-dxf-done">
           CAD drawings saved. Open the .dxf in any CAD program; every sheet is marked as a concept

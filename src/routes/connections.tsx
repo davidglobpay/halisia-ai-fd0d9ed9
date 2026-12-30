@@ -60,11 +60,17 @@ export const Route = createFileRoute("/connections")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  validateSearch: (s: Record<string, unknown>): { category?: ProCategory } => ({
+    category: PRO_CATEGORIES.some((c) => c.value === s.category)
+      ? (s.category as ProCategory)
+      : undefined,
+  }),
   component: ConnectionsPage,
 });
 
 function ConnectionsPage() {
-  const [category, setCategory] = useState<ProCategory | "all">("all");
+  const search = Route.useSearch();
+  const [category, setCategory] = useState<ProCategory | "all">(search.category ?? "all");
   const [q, setQ] = useState("");
   const [active, setActive] = useState<ProProfile | null>(null);
   const { user } = useAuth();

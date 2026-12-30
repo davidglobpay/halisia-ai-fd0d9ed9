@@ -809,11 +809,18 @@ function PlotPlannerPage() {
               {!building && (SITE_STRUCTURES as readonly string[]).includes(structure) && (
                 <Link
                   to="/model-lab"
-                  search={siteModeSearch(typology, structure, point)}
+                  search={siteModeSearch(typology, structure, point, null, {
+                    widthM: plot.widthM,
+                    depthM: plot.depthM,
+                    rotationDeg: plotPlacement.rotationDeg,
+                    houseX: house.x - plotPlacement.x,
+                    houseZ: house.z - plotPlacement.z,
+                    houseRotationDeg: house.rotationDeg,
+                  })}
                   className="underline"
                   data-testid="pp-walk-link"
                 >
-                  Walk through it in 3D, with foundation, rooms and site pack PDF
+                  Walk through it in 3D, with foundation, rooms, site pack PDF and CAD drawings on this plot
                 </Link>
               )}
             </p>
