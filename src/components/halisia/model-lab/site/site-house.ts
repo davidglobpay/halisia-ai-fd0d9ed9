@@ -1758,18 +1758,25 @@ function buildMasonry(typology: string, floorAreaM2: number | null, style: Desig
     ).castShadow = false;
 
   // Outside walls with windows from the rooms behind them, and the front door.
+  // Heights below are above the finished floor; FLOOR lifts them onto it.
+  // Widths grow with the room so the glass meets the National Building Code
+  // 2024: at least a tenth of a habitable room's floor (para. 143(1)) and 10%
+  // of a bathroom's (para. 301(1)); window tops at least 2.1 m (165(2)(b)).
+  const areaOf = (r: Rect) => (r.x1 - r.x0) * (r.z1 - r.z0);
+  const widthFor = (r: Rect, share: number, height: number, min: number) =>
+    Math.max(min, Math.ceil(((areaOf(r) * share) / height) * 20) / 20);
   const win = (r: Rect, width = large ? 2.6 : 1.5): Opening => ({
     at: (r.x0 + r.x1) / 2,
-    width: Math.min(width, r.x1 - r.x0 - 0.8),
-    bottom: large ? 0.4 : 0.9,
-    top: large ? 2.4 : 2.1,
+    width: Math.min(widthFor(r, 0.1, large ? 2.0 : 1.2, width), r.x1 - r.x0 - 0.8),
+    bottom: FLOOR + (large ? 0.4 : 0.9),
+    top: FLOOR + (large ? 2.4 : 2.1),
     glass: true,
   });
   const small = (r: Rect): Opening => ({
     at: (r.x0 + r.x1) / 2,
-    width: 0.6,
-    bottom: 1.5,
-    top: 2.1,
+    width: Math.min(widthFor(r, 0.1, 0.6, 0.6), r.x1 - r.x0 - 0.8),
+    bottom: FLOOR + 1.5,
+    top: FLOOR + 2.1,
     glass: true,
   });
   const northOps: Opening[] = [];
@@ -1781,14 +1788,14 @@ function buildMasonry(typology: string, floorAreaM2: number | null, style: Desig
     else if (r.type === "living" || r.type === "living_kitchen" || r.type === "bedsit") {
       const w = r.x1 - r.x0;
       doorX = r.x1 - 1.0;
-      list.push({ at: doorX, width: 1.0, bottom: 0, top: 2.1 });
-      const ww = Math.min(large ? 3.4 : 2.0, w - 2.6);
+      list.push({ at: doorX, width: 1.0, bottom: 0, top: FLOOR + 2.1 });
+      const ww = Math.min(widthFor(r, 0.1, large ? 2.1 : 1.2, large ? 3.4 : 2.0), w - 2.6);
       if (ww >= 0.8)
         list.push({
           at: r.x0 + 0.4 + ww / 2,
           width: ww,
-          bottom: large ? 0.3 : 0.9,
-          top: large ? 2.4 : 2.1,
+          bottom: FLOOR + (large ? 0.3 : 0.9),
+          top: FLOOR + (large ? 2.4 : 2.1),
           glass: true,
         });
     } else list.push(win(r));
@@ -1805,7 +1812,7 @@ function buildMasonry(typology: string, floorAreaM2: number | null, style: Desig
     inside: 1,
     openings: northOps.map((o) => ({
       ...o,
-      bottom: Math.max(0, o.bottom - 0.1),
+      bottom: o.bottom > 0 ? o.bottom - 0.1 : 0,
       top: o.top - 0.1,
     })),
   });
@@ -1821,7 +1828,7 @@ function buildMasonry(typology: string, floorAreaM2: number | null, style: Desig
     inside: -1,
     openings: southOps.map((o) => ({
       ...o,
-      bottom: Math.max(0, o.bottom - 0.1),
+      bottom: o.bottom > 0 ? o.bottom - 0.1 : 0,
       top: o.top - 0.1,
     })),
   });
@@ -1848,23 +1855,25 @@ function buildMasonry(typology: string, floorAreaM2: number | null, style: Desig
       openings: endRooms(sx).map((r) => ({
         at: (r.z0 + r.z1) / 2,
         width: Math.min(large ? 2.0 : 1.2, r.z1 - r.z0 - 0.8),
-        bottom: large ? 0.3 : 0.8,
-        top: large ? 2.3 : 2.0,
+        bottom: FLOOR - 0.1 + (large ? 0.3 : 0.9),
+        top: FLOOR - 0.1 + (large ? 2.4 : 2.1),
         glass: true,
       })),
     });
 
   // Inside walls: corridor walls with doorways, then partitions between rooms.
   const PT = 0.1;
+  // Wall-local (walls start on the slab at 0.1 m): a 2.1 m clear door above the floor finish.
+  const DOOR_TOP = FLOOR - 0.1 + 2.1;
   const doorFor = (r: LaidRoom): Opening => {
     const w = r.x1 - r.x0;
     if (r.type === "living" || r.type === "living_kitchen" || r.type === "bedsit")
-      return { at: (r.x0 + r.x1) / 2, width: Math.max(0.9, w - 1.2), bottom: 0, top: 2.1 };
+      return { at: (r.x0 + r.x1) / 2, width: Math.max(0.9, w - 1.2), bottom: 0, top: DOOR_TOP };
     if (r.type === "kitchen")
-      return { at: (r.x0 + r.x1) / 2, width: Math.min(1.4, w - 0.6), bottom: 0, top: 2.1 };
+      return { at: (r.x0 + r.x1) / 2, width: Math.min(1.4, w - 0.6), bottom: 0, top: DOOR_TOP };
     // Bedroom doors sit off-centre, away from the wardrobe corner.
     const at = r.type === "bedroom" ? r.x0 + Math.min(0.9, w / 2) : (r.x0 + r.x1) / 2;
-    return { at, width: r.type === "bath" ? 0.75 : 0.85, bottom: 0, top: 2.1 };
+    return { at, width: r.type === "bath" ? 0.75 : 0.85, bottom: 0, top: DOOR_TOP };
   };
   const northRooms = rooms.filter((r) => r.strip === "n");
   const southRooms = rooms.filter((r) => r.strip === "s");
