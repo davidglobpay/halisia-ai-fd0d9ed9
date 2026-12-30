@@ -1772,13 +1772,19 @@ function buildMasonry(typology: string, floorAreaM2: number | null, style: Desig
     top: FLOOR + (large ? 2.4 : 2.1),
     glass: true,
   });
-  const small = (r: Rect): Opening => ({
-    at: (r.x0 + r.x1) / 2,
-    width: Math.min(widthFor(r, 0.1, 0.6, 0.6), r.x1 - r.x0 - 0.8),
-    bottom: FLOOR + 1.5,
-    top: FLOOR + 2.1,
-    glass: true,
-  });
+  // A narrow bathroom can't take a wider window, so it gets a taller one
+  // (sill no lower than 1.2 m) until the glass reaches 10% of its floor.
+  const small = (r: Rect): Opening => {
+    const width = Math.min(widthFor(r, 0.1, 0.6, 0.6), r.x1 - r.x0 - 0.8);
+    const height = Math.min(0.9, Math.max(0.6, Math.ceil(((areaOf(r) * 0.1) / width) * 20) / 20));
+    return {
+      at: (r.x0 + r.x1) / 2,
+      width,
+      bottom: FLOOR + 2.1 - height,
+      top: FLOOR + 2.1,
+      glass: true,
+    };
+  };
   const northOps: Opening[] = [];
   const southOps: Opening[] = [];
   let doorX = 0;
