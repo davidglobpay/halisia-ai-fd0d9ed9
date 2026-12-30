@@ -1422,6 +1422,51 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     }
   }, [fileBase]);
 
+  const [dxfState, setDxfState] = useState<"idle" | "busy" | "done">("idle");
+  const saveDxf = useCallback(async () => {
+    const e = eng.current;
+    if (!e?.built || !e.plan) return;
+    setDxfState("busy");
+    setFileError(null);
+    try {
+      const h = e.built;
+      const { buildDrawingDxf } = await import("@/lib/dxf-architectural-drawings");
+      const dxf = buildDrawingDxf({
+        title: `${typologyName(params.typology)} · ${structureLabel(params.structure)}${
+          h.levels > 1 ? " (stacked two high)" : ""
+        }`,
+        place:
+          params.lat !== null && params.lng !== null
+            ? `${params.lat.toFixed(6)}, ${params.lng.toFixed(6)}`
+            : null,
+        issued: new Date().toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        }),
+        structure: h.structure,
+        lengthM: h.lengthM,
+        widthM: h.widthM,
+        heightM: h.heightM,
+        levels: h.levels,
+        units: h.units,
+        rooms: h.rooms,
+        outlines: h.outlines,
+        drawing: h.drawing,
+        style: h.style,
+        foundation: e.plan,
+        dropM: e.dropM,
+      });
+      deliverBlob(new Blob([dxf], { type: "application/dxf" }), `${fileBase}-drawings.dxf`);
+      setDxfState("done");
+    } catch (err) {
+      setDxfState("idle");
+      setFileError(
+        `The CAD drawings could not be made: ${(err as Error)?.message ?? "unknown error"}`,
+      );
+    }
+  }, [fileBase, params]);
+
   const savePack = useCallback(async () => {
     const e = eng.current;
     if (!e?.built || !e.plan) return;
@@ -1923,6 +1968,14 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
         </KitButton>
         <KitButton
           size="sm"
+          onClick={() => void saveDxf()}
+          disabled={dxfState === "busy" || !info}
+          data-testid="site-dxf"
+        >
+          {dxfState === "busy" ? "Drawing…" : "Editable CAD drawings (DXF)"}
+        </KitButton>
+        <KitButton
+          size="sm"
           onClick={() => void saveGlb()}
           disabled={glbState === "busy" || !info}
           data-testid="site-glb"
@@ -1949,8 +2002,16 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
       <p className="text-xs text-muted-foreground">
         The site pack has three views, a measured floor plan, the foundation suggestion and the cost
         from the price database. The GLB opens in Windows 3D Viewer, Blender, SketchUp or online GLB
-        viewers.
+        viewers. The DXF is the same drawing set as editable CAD (plan, roof, four elevations,
+        schedules and quantities on named layers) for AutoCAD, BricsCAD, LibreCAD, QCAD or FreeCAD:
+        a concept draft for your architect, not approved plans.
       </p>
+      {dxfState === "done" && (
+        <p role="status" className="text-xs" data-testid="site-dxf-done">
+          CAD drawings saved. Open the .dxf in any CAD program; every sheet is marked as a concept
+          draft for review by a registered architect.
+        </p>
+      )}
       {packState === "done" && (
         <p role="status" className="text-xs">
           Site pack ready. If it did not save on its own, tap Save on the card that appeared.

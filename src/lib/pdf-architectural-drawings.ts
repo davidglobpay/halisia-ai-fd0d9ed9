@@ -148,7 +148,7 @@ export function openingSchedule(walls: DrawnWall[]): ScheduleItem[] {
   });
 }
 
-function openingKind(w: DrawnWall, o: Op): ScheduleItem["kind"] {
+export function openingKind(w: DrawnWall, o: Op): ScheduleItem["kind"] {
   if (o.glass) return "window";
   // A wide gap in an inside wall is an open archway, not a door.
   if (!w.exterior && o.width > 1.45) return "opening";
@@ -456,7 +456,7 @@ function keyList(doc: jsPDF, items: string[], x: number, y: number, w: number, s
 
 /* -------------------------------------------------------------- geometry */
 
-type Model = {
+export type Model = {
   L: number;
   W: number;
   walls: DrawnWall[];
@@ -501,7 +501,7 @@ function containerWalls(outlines: PlanRect[]): DrawnWall[] {
   return out;
 }
 
-function model(o: DrawingSetInput): Model {
+export function model(o: DrawingSetInput): Model {
   const masonry = !!o.drawing;
   const levelH = masonry ? o.drawing!.wallHeightM : o.heightM / Math.max(1, o.levels);
   return {
@@ -799,7 +799,7 @@ function sheetPlan(c: Ctx, m: Model) {
   );
 }
 
-function sectionAX(o: DrawingSetInput): number {
+export function sectionAX(o: DrawingSetInput): number {
   // Through the middle of the room nearest the centre, so the cut misses partitions.
   const r = [...o.rooms.filter((q) => q.level === 0)].sort(
     (a, b) => Math.abs((a.x0 + a.x1) / 2) - Math.abs((b.x0 + b.x1) / 2),
@@ -807,7 +807,7 @@ function sectionAX(o: DrawingSetInput): number {
   return r ? (r.x0 + r.x1) / 2 + Math.min(0.4, (r.x1 - r.x0) / 4) : 0;
 }
 
-function sectionBZ(m: Model, o: DrawingSetInput): number {
+export function sectionBZ(m: Model, o: DrawingSetInput): number {
   const south = o.rooms.filter((q) => q.level === 0 && q.z0 >= -0.01);
   if (south.length) return south[0].z0 + (south[0].z1 - south[0].z0) * 0.3;
   return m.W / 4;
@@ -815,17 +815,17 @@ function sectionBZ(m: Model, o: DrawingSetInput): number {
 
 /* ------------------------------------------------------------ elevations */
 
-type Face = "south" | "north" | "east" | "west";
+export type Face = "south" | "north" | "east" | "west";
 
 /** Horizontal coordinate on an elevation, metres, left to right as seen. */
-function faceU(face: Face, x: number, z: number) {
+export function faceU(face: Face, x: number, z: number) {
   if (face === "south") return x;
   if (face === "north") return -x;
   if (face === "east") return -z;
   return z;
 }
 
-function roofProfile(m: Model, face: Face): Array<[number, number]> {
+export function roofProfile(m: Model, face: Face): Array<[number, number]> {
   const long = face === "south" || face === "north";
   const e = m.roof.eaveM;
   const halfL = m.L / 2 + e;
