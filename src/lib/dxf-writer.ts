@@ -251,7 +251,10 @@ export class DxfDocument {
       g(3, p.desc);
       g(72, 65);
       g(73, p.dashes.length);
-      g(40, p.dashes.reduce((s, d) => s + Math.abs(d), 0));
+      g(
+        40,
+        p.dashes.reduce((s, d) => s + Math.abs(d), 0),
+      );
       for (const d of p.dashes) g(49, d);
     }
     g(0, "ENDTAB");
