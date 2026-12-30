@@ -1,0 +1,52 @@
+name: cp3-verify
+on:
+  push:
+    branches: [claude/cp3-verify-20261230]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - name: Format the changed files
+        run: |
+          mkdir -p out/fmt out/logs
+          git fetch -q origin codex/reconciled-release-20261015 || true
+          FILES=$(git diff --name-only FETCH_HEAD...HEAD -- src tests | grep -E '\.(ts|tsx)$' | grep -v zz-dxf-gen)
+          echo "$FILES" > out/logs/files.txt
+          bunx prettier --write $FILES
+          for f in $FILES; do mkdir -p out/fmt/$(dirname $f); cp $f out/fmt/$f; done
+      - name: Lint
+        continue-on-error: true
+        run: bunx eslint . --max-warnings=0 > out/logs/lint.txt 2>&1; echo "exit $?" >> out/logs/lint.txt
+      - name: Typecheck
+        continue-on-error: true
+        run: bun run typecheck > out/logs/typecheck.txt 2>&1; echo "exit $?" >> out/logs/typecheck.txt
+      - name: Unit tests
+        continue-on-error: true
+        run: bunx vitest run > out/logs/vitest.txt 2>&1; echo "exit $?" >> out/logs/vitest.txt
+      - name: Open with ezdxf and render sheets
+        continue-on-error: true
+        run: |
+          mkdir -p out/dxf
+          ls out/dxf
+          pip install -q ezdxf matplotlib
+          python tests/capture/dxf_check.py > out/logs/ezdxf.txt 2>&1 || true
+      - name: Build (production)
+        continue-on-error: true
+        run: bunx vite build --mode production > out/logs/build.txt 2>&1; echo "exit $?" >> out/logs/build.txt
+      - name: Publish results
+        run: |
+          cd out
+          git init -q && git checkout -q -b out
+          git config user.email "ci@example.invalid" && git config user.name "ci"
+          git add -A && git commit -qm "cp3 verify ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:claude/cp3-out-${{ github.run_id }}
