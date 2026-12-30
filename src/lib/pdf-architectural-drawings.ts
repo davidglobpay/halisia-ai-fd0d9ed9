@@ -1135,7 +1135,7 @@ function sheetElevations(c: Ctx, m: Model, pair: [Face, Face], no: string, first
 /* -------------------------------------------------------------- sections */
 
 /** Walls cut by a section line and their heights. */
-function cutWalls(m: Model, axis: "x" | "z", at: number) {
+export function cutWalls(m: Model, axis: "x" | "z", at: number) {
   // A section across the width (A-A at x = at) cuts the x-walls; B-B (z = at) cuts the z-walls.
   return m.walls
     .filter((w) => w.axis === axis && at >= w.from - 1e-6 && at <= w.to + 1e-6)
