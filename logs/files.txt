@@ -1,0 +1,10 @@
+src/components/halisia/model-lab/site/site-params.ts
+src/components/halisia/model-lab/site/site-viewer.internal.tsx
+src/lib/dxf-architectural-drawings.ts
+src/lib/pdf-architectural-drawings.ts
+src/routes/connections.tsx
+src/routes/model-lab.tsx
+src/routes/plot-planner.tsx
+tests/unit/dxf-architectural-drawings.test.ts
+tests/unit/dxf-site-plan.test.ts
+tests/unit/zz-dxf-gen.test.ts

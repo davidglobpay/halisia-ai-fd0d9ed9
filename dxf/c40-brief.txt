@@ -1,0 +1,28 @@
+Concept house for review: Fixture c40
+Site point: -1.583568, 36.918865 (map point, not a surveyed position)
+Drawn 30 Dec 2026 by HALISIA from its 3D concept house. Concept draft, not for construction.
+
+What I am sending
+- Editable CAD drawings (DXF, millimetres, 11 A3 sheets on named layers): A-000, A-101, A-102, A-103, A-201, A-202, A-301, A-401, A-601, A-602, A-603.
+- Floor area about 84.8 m2; 0 doors, 0 windows; wall height 5.79 m.
+- Suggested foundation: Concrete pad footings.
+- Plot 15.2 x 30.5 m as chosen in Plot Planner (not surveyed). Gaps to the edges: front 9.8 m, back 14.6 m, left 0.3 m, right 1.5 m; coverage 12.8%.
+
+Indicative National Building Code 2024 checks (sheet A-602): 10 meet, 0 below, 9 not assessed.
+
+Not covered, please advise
+- Boundary and topographic survey of the actual plot (licensed surveyor).
+- Soil investigation, and structural design and calculations (registered engineer).
+- Water, drainage or septic, electrical and fire safety design.
+- Full National Building Code 2024 check, including stairs, access and fire escape.
+- County planning and building plan approval, and any NCA or NEMA steps that apply.
+
+Please review
+- Room layout, sizes and heights
+- Doors, windows, light and ventilation
+- Items flagged BELOW on sheet A-602
+- Site plan against the survey and county building lines
+- Foundation and structure, with the engineer
+- Roof, services and finishes
+
+Sheet A-603 has space for your comments and sign-off.
