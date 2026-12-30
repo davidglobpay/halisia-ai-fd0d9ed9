@@ -1423,6 +1423,7 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
   }, [fileBase]);
 
   const [dxfState, setDxfState] = useState<"idle" | "busy" | "done">("idle");
+  const [codeTallyMsg, setCodeTallyMsg] = useState<string | null>(null);
   const saveDxf = useCallback(async () => {
     const e = eng.current;
     if (!e?.built || !e.plan) return;
@@ -1430,8 +1431,10 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
     setFileError(null);
     try {
       const h = e.built;
-      const { buildDrawingDxf } = await import("@/lib/dxf-architectural-drawings");
-      const dxf = buildDrawingDxf({
+      const { buildDrawingDxf, codeChecks, codeTally } = await import(
+        "@/lib/dxf-architectural-drawings"
+      );
+      const input = {
         title: `${typologyName(params.typology)} · ${structureLabel(params.structure)}${
           h.levels > 1 ? " (stacked two high)" : ""
         }`,
@@ -1456,8 +1459,13 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
         style: h.style,
         foundation: e.plan,
         dropM: e.dropM,
-      });
+      };
+      const dxf = buildDrawingDxf(input);
+      const t = codeTally(codeChecks(input));
       deliverBlob(new Blob([dxf], { type: "application/dxf" }), `${fileBase}-drawings.dxf`);
+      setCodeTallyMsg(
+        `Indicative National Building Code 2024 checks: ${t.meets} meet, ${t.below} below, ${t.notAssessed} not assessed (details on sheet A-602).`,
+      );
       setDxfState("done");
     } catch (err) {
       setDxfState("idle");
@@ -2003,13 +2011,15 @@ export default function SiteViewer({ params }: { params: SiteParams }) {
         The site pack has three views, a measured floor plan, the foundation suggestion and the cost
         from the price database. The GLB opens in Windows 3D Viewer, Blender, SketchUp or online GLB
         viewers. The DXF is the same drawing set as editable CAD (plan, roof, four elevations,
-        schedules and quantities on named layers) for AutoCAD, BricsCAD, LibreCAD, QCAD or FreeCAD:
-        a concept draft for your architect, not approved plans.
+        sections, foundation plan, schedules, quantities and indicative building code checks on
+        named layers) for AutoCAD, BricsCAD, LibreCAD, QCAD or FreeCAD: a concept draft for your
+        architect, not approved plans.
       </p>
       {dxfState === "done" && (
         <p role="status" className="text-xs" data-testid="site-dxf-done">
           CAD drawings saved. Open the .dxf in any CAD program; every sheet is marked as a concept
           draft for review by a registered architect.
+          {codeTallyMsg ? ` ${codeTallyMsg}` : ""}
         </p>
       )}
       {packState === "done" && (
