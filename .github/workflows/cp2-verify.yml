@@ -36,7 +36,7 @@ jobs:
         continue-on-error: true
         run: |
           pip install -q ezdxf matplotlib
-          python tests/capture/dxf_check.py || true 2>&1 | tee out/logs/ezdxf.txt
+          python tests/capture/dxf_check.py > out/logs/ezdxf.txt 2>&1 || true
       - name: Build (production)
         continue-on-error: true
         run: bunx vite build --mode production > out/logs/build.txt 2>&1; echo "exit $?" >> out/logs/build.txt; tail -5 out/logs/build.txt
