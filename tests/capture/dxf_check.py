@@ -1,5 +1,6 @@
 import glob, sys, os
 import ezdxf
+from ezdxf import recover
 from ezdxf.addons.drawing import RenderContext, Frontend
 from ezdxf.addons.drawing.matplotlib import MatplotlibBackend
 import matplotlib
@@ -7,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 bad = 0
 for f in sorted(glob.glob("out/dxf/*.dxf")):
-    doc, auditor = ezdxf.recover.readfile(f)
+    doc, auditor = recover.readfile(f)
     errs = len(auditor.errors); fixes = len(auditor.fixes)
     msp = doc.modelspace()
     kinds = {}
