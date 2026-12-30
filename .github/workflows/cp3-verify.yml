@@ -20,7 +20,7 @@ jobs:
         run: |
           mkdir -p out/fmt out/logs
           git fetch -q origin codex/reconciled-release-20261015 || true
-          FILES=$(git diff --name-only FETCH_HEAD...HEAD -- src tests | grep -E '\.(ts|tsx)$' | grep -v zz-dxf-gen)
+          FILES=$(git diff --name-only FETCH_HEAD...HEAD -- src tests | grep -E '\.(ts|tsx)$' )
           echo "$FILES" > out/logs/files.txt
           bunx prettier --write $FILES
           for f in $FILES; do mkdir -p out/fmt/$(dirname $f); cp $f out/fmt/$f; done
